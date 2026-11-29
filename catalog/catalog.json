@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 84,
+ "catalog_version": 85,
  "featured": [
   "age-of-chics"
  ],
@@ -703,7 +703,7 @@
    "name": "EX SAFARIA",
    "repo": "ex-safaria",
    "genre": "Web · Browser · Apps",
-   "tagline": "EX SAFARIA V1.7 — The Browser That Never Dies. A full-screen Windows browser with Instant Start, EX Extras and a classic toolbar.",
+   "tagline": "EX SAFARIA V1.7.1 — The Browser That Never Dies. A full-screen Windows browser with Instant Start, EX Extras and a classic toolbar.",
    "description": "EX SAFARIA is a full-screen Windows browser by EX Inc. It opens in a locked full-screen window (exit from the menu). The toolbar has Home, tabs, Private, SafeLock, Arcade, Snake and Split Screen, plus EX Extras such as REX ENGINE, EX ARCTIC, EX MAIL, EX ZEN 6.1, Flashscore, Miscord, Neo Cursor, JOOM and INZOI CANVAS. Settings include Instant Start, optional Google Connect for this profile, downloads and cache. Start-page search uses DuckDuckGo. Needs the Microsoft Edge WebView2 Runtime (Setup installs it if it's missing). Per-user install, no admin needed, plus a portable exe. ©2026 EX Inc./HYPERION DIGITAL ©2026",
    "features": [
     "Locked full-screen Windows browser (exit from the menu)",
@@ -723,9 +723,10 @@
    "folder": "EX SAFARIA",
    "portable": [
     "EX SAFARIA.exe",
-    "EX-SAFARIA-Portable-1.7.exe"
+    "EX-SAFARIA-Portable-1.7.exe",
+    "EX-SAFARIA-Portable-1.7.1.exe"
    ],
-   "version": "1.7",
+   "version": "1.7.1",
    "app_id": "{D4D219C0-3ACF-4106-9FEB-63144CE21C5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-safaria/main/latest.json",
    "art": {
@@ -1741,9 +1742,11 @@
   "EX.CREATOR.STUDIO.Setup.1.5.6.exe": 73160358,
   "EX.CREATOR.STUDIO.Portable.1.5.6.exe": 105760791,
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
-  "EX-SAFARIA-Portable-1.7.exe": 3525632
+  "EX-SAFARIA-Portable-1.7.exe": 3525632,
+  "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
+  "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-11-29T20:32:23Z",
+ "updated": "2026-11-29T20:42:18Z",
  "rows": [
   {
    "id": "GAMES",
