@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 83,
+ "catalog_version": 84,
  "featured": [
   "age-of-chics"
  ],
@@ -694,6 +694,72 @@
     "shot6.jpg": {
      "size": 207917,
      "sha256": "d14e526159a537c08d5babfa76200e76552d7bc8a6ada4f41dd111d936f83f2a"
+    }
+   }
+  },
+  {
+   "id": "ex-safaria",
+   "row": "APPS",
+   "name": "EX SAFARIA",
+   "repo": "ex-safaria",
+   "genre": "Web · Browser · Apps",
+   "tagline": "EX SAFARIA V1.7 — The Browser That Never Dies. A full-screen Windows browser with Instant Start, EX Extras and a classic toolbar.",
+   "description": "EX SAFARIA is a full-screen Windows browser by EX Inc. It opens in a locked full-screen window (exit from the menu). The toolbar has Home, tabs, Private, SafeLock, Arcade, Snake and Split Screen, plus EX Extras such as REX ENGINE, EX ARCTIC, EX MAIL, EX ZEN 6.1, Flashscore, Miscord, Neo Cursor, JOOM and INZOI CANVAS. Settings include Instant Start, optional Google Connect for this profile, downloads and cache. Start-page search uses DuckDuckGo. Needs the Microsoft Edge WebView2 Runtime (Setup installs it if it's missing). Per-user install, no admin needed, plus a portable exe. ©2026 EX Inc./HYPERION DIGITAL ©2026",
+   "features": [
+    "Locked full-screen Windows browser (exit from the menu)",
+    "Tabs, Home, Private, SafeLock, Arcade, Snake and Split Screen",
+    "EX Extras: REX ENGINE, EX ARCTIC, EX MAIL, EX ZEN 6.1, Flashscore, Miscord, Neo Cursor, JOOM and INZOI CANVAS",
+    "Instant Start, bookmarks, downloads and Settings",
+    "Optional Google Connect for this profile (Gmail, YouTube, Drive)",
+    "Start-page search with DuckDuckGo",
+    "Setup installs the Microsoft Edge WebView2 Runtime if it's missing",
+    "Per-user install, no admin needed, plus a portable exe"
+   ],
+   "publisher": "EX Inc./HYPERION DIGITAL",
+   "developer": "EX Inc./HYPERION DIGITAL",
+   "release": "2026",
+   "reg": "{D4D219C0-3ACF-4106-9FEB-63144CE21C5F}_is1",
+   "exe": "EX SAFARIA.exe",
+   "folder": "EX SAFARIA",
+   "portable": [
+    "EX SAFARIA.exe",
+    "EX-SAFARIA-Portable-1.7.exe"
+   ],
+   "version": "1.7",
+   "app_id": "{D4D219C0-3ACF-4106-9FEB-63144CE21C5F}",
+   "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-safaria/main/latest.json",
+   "art": {
+    "capsule.jpg": {
+     "size": 42401,
+     "sha256": "6289e94db2e082181278e622edb1e7e736f97022fd66dc4cef0cea722ef1ff01"
+    },
+    "cover.jpg": {
+     "size": 197111,
+     "sha256": "bd15625d8c30adb25c15f5145b940f636f7492a0cd181262b1b341a8ec5799eb"
+    },
+    "hero.jpg": {
+     "size": 91766,
+     "sha256": "f6ca074f591eb252e2df280868ead4fc5c954d240e0029258a71691a06ab1bde"
+    },
+    "hero_bg.jpg": {
+     "size": 60088,
+     "sha256": "cd0b8aed90ed5e653b8c17ef89a88548e95a13665f51f84f45311ef0f8bf106d"
+    },
+    "icon.png": {
+     "size": 55675,
+     "sha256": "4fb651ea50ddbdeaf45e8d58c8a6f87fb78a1b1feaeeb1eec6e61a192796ee38"
+    },
+    "shot0.jpg": {
+     "size": 47773,
+     "sha256": "161ed38b6b1c696ff0e3263fef2cc10145b7a3c79594be426bff78e7ddc5cae8"
+    },
+    "shot1.jpg": {
+     "size": 90714,
+     "sha256": "4447c9e001659ac320d8cadc63dd2ee7124959e19ecc0dd51473421fa714b112"
+    },
+    "shot2.jpg": {
+     "size": 63829,
+     "sha256": "55bed30ff5fd6d12ed31e87742c48de00923cdf24cca61a23ab89e4d30570e18"
     }
    }
   },
@@ -1673,9 +1739,11 @@
   "REX-7-ENGINE-REAL-EX-Setup-1.0.3.exe": 60689852,
   "REX-7-ENGINE-REAL-EX-Portable-1.0.3.exe": 85190159,
   "EX.CREATOR.STUDIO.Setup.1.5.6.exe": 73160358,
-  "EX.CREATOR.STUDIO.Portable.1.5.6.exe": 105760791
+  "EX.CREATOR.STUDIO.Portable.1.5.6.exe": 105760791,
+  "EX-SAFARIA-Setup-1.7.exe": 6421201,
+  "EX-SAFARIA-Portable-1.7.exe": 3525632
  },
- "updated": "2026-11-28T18:49:18Z",
+ "updated": "2026-11-29T20:32:23Z",
  "rows": [
   {
    "id": "GAMES",
