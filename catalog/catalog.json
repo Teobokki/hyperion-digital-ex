@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "catalog_version": 87,
+ "catalog_version": 88,
  "featured": [
-  "age-of-chics"
+  "ex-safaria"
  ],
  "titles": [
   {
@@ -1746,7 +1746,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-11-30T19:26:16Z",
+ "updated": "2026-11-30T22:19:11Z",
  "rows": [
   {
    "id": "GAMES",
@@ -1782,5 +1782,5 @@
  "library_pinned": [
   "age-of-chics"
  ],
- "spotlight": "ex-safaria"
+ "spotlight": "age-of-chics"
 }
