@@ -1,10 +1,10 @@
 {
-  "version": "3.1",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.1",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.1/HYPERION.DIGITAL.EX.Setup.3.1.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.1/HYPERION.DIGITAL.EX.Setup.3.1.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.1/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "b0bf84cbcc764776d8fccba8fdef927034e00788ca73bdd217e5baa7fd2ae2b1",
-  "released": "2026-11-24",
-  "notes": "On a title's store page, when the release lists both a Setup installer and a portable exe at the same version, you now get Install Desktop and Get Portable. Get Portable downloads the standalone exe, checks its SHA-256, and saves it to Downloads. AGE OF CHICS™ BY HYPERION 2.5.1 shows both builds this way. The H icon, Desktop shortcut and portable-on-Desktop Setup, and the AGE OF CHICS featured/library pin, are unchanged."
+  "version": "3.2",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.2",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Setup.3.2.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Setup.3.2.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "f35c5db4b4406d799f0c801caa7450491c4319c9eef06042c87282b50bbe5659",
+  "released": "2026-12-04",
+  "notes": "Compact layout with smaller cards and tiles, a new flat EX colour scheme, PEAR age ratings under the copyright notice on every store page, a collapsible content notice (EN/RO), and a fix so the Updates (n) count stays current."
 }
