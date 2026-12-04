@@ -2244,7 +2244,25 @@ def smoke(win, out_dir, phase):
     steps = []
     def at(t, f):
         steps.append((t, f))
-    if phase == "gu":
+    if phase == "compact":
+        # layout comparison shots: Home top / scrolled / bottom, Library, one app page (HDX_SMOKE=compact)
+        pre = os.environ.get("HDX_SHOT_PREFIX", "")
+        at(1000, lambda: (win.resize(1440, 900), win.go("store")))
+        def sc(y):
+            win.pages["store"].sc.verticalScrollBar().setValue(y)
+        def info():
+            st = win.pages["store"]; sp = st.spotlight; fc = st.featured
+            L("home content h", st.sc.widget().height(), "spotlight h", sp.height(), "featured h", fc.height(), "viewport h", st.sc.viewport().height(),
+              "cards", len(st.cards), "first card size", st.cards[0].width(), st.cards[0].height() if st.cards else 0, "topbar h", win.findChild(QFrame, "topbar").height())
+        at(10000, lambda: (info(), shot(pre + "home_top.png")))
+        at(10600, lambda: (sc(620), shot(pre + "home_scrolled.png")))
+        at(11200, lambda: (sc(99999), shot(pre + "home_bottom.png")))
+        at(11800, lambda: win.open_library(os.environ.get("HDX_SMOKE_APP", "age-of-chics")))
+        at(13000, lambda: shot(pre + "library.png"))
+        at(13600, lambda: win.open_product(os.environ.get("HDX_SMOKE_APP", "age-of-chics")))
+        at(15000, lambda: (L("product content h", win.pages["product"].sc.widget().height()), shot(pre + "app_page.png")))
+        at(15600, lambda: win.close())
+    elif phase == "gu":
         def comp(name):
             base = win.grab(); p = win.gu_panel
             if p and p.isVisible():
