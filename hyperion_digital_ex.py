@@ -1077,6 +1077,17 @@ class ProductPage(QWidget):
         about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(14, 10, 14, 10); al.setSpacing(4)
         al.addWidget(lbl("ABOUT THIS " + (row.get("noun") or ("GAME" if a["category"] == GAMES else "APP")), "h2"))
         d = lbl(a["about"], None, True); d.setStyleSheet("font-size:12px;color:#d3d7d3;line-height:130%"); al.addWidget(d)
+        ar = a.get("age_rating")        # 3.2: optional catalog age rating, shown small directly under the copyright line
+        self.rating_box = None
+        if isinstance(ar, dict) and ar.get("label"):
+            rb = QWidget(); rh = QHBoxLayout(rb); rh.setContentsMargins(0, 2, 0, 0); rh.setSpacing(8)
+            rp = pix(art(aid, ar["image"])) if ar.get("image") else QPixmap()
+            if not rp.isNull():
+                bi = QLabel(); bi.setPixmap(rp.scaled(56, 56, Qt.KeepAspectRatio, Qt.SmoothTransformation)); bi.setFixedSize(56, 56); bi.setStyleSheet("background:transparent"); rh.addWidget(bi)
+            rc = QVBoxLayout(); rc.setSpacing(0)
+            rt = lbl(ar["label"]); rt.setStyleSheet("font-size:13px;font-weight:800;background:transparent"); rc.addWidget(rt)
+            rs = lbl("Age rating", "small"); rs.setStyleSheet("background:transparent"); rc.addWidget(rs)
+            rh.addLayout(rc); rh.addStretch(1); al.addWidget(rb); self.rating_box = rb
         al.addSpacing(3); al.addWidget(lbl("FEATURES", "h2"))
         for f in a["features"]:
             fl = lbl("\u2022  " + f, None, True); fl.setStyleSheet("font-size:12px;color:#d3d7d3"); al.addWidget(fl)
@@ -2289,7 +2300,20 @@ def smoke(win, out_dir, phase):
         at(13000, lambda: shot(pre + "library.png"))
         at(13600, lambda: win.open_product(os.environ.get("HDX_SMOKE_APP", "age-of-chics")))
         at(15000, lambda: (L("product content h", win.pages["product"].sc.widget().height()), shot(pre + "app_page.png")))
-        at(15600, lambda: win.close())
+        def rating():
+            aid = os.environ.get("HDX_SMOKE_APP", "age-of-chics"); t = win.svc.catalog[aid]
+            L("live catalog has age_rating:", bool(t.get("age_rating")))
+            if not t.get("age_rating"):       # live catalog doesn't carry the field yet: inject the same entry locally for the screenshot
+                import shutil
+                d = os.path.join(win.svc.cat_dir, "art", aid); os.makedirs(d, exist_ok=True)
+                shutil.copy(res("assets", "apps", aid, "rating_pear18.png"), os.path.join(d, "rating_pear18.png"))
+                t["age_rating"] = {"label": "PEAR 18", "image": "rating_pear18.png"}
+                L("injected age_rating locally")
+            win.pages["product"].show_app(aid)
+            rb = win.pages["product"].rating_box
+            QTimer.singleShot(500, lambda: (win.pages["product"].sc.verticalScrollBar().setValue(win.pages["product"].sc.verticalScrollBar().value() + 0), win.pages["product"].sc.ensureWidgetVisible(rb, 0, 260), QTimer.singleShot(400, lambda: shot(pre + "app_page_rating.png"))))
+        at(16200, rating)
+        at(17800, lambda: win.close())
     elif phase == "gu":
         def comp(name):
             base = win.grab(); p = win.gu_panel

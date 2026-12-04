@@ -162,6 +162,10 @@ def validate_title(t, rows=None):
     out.setdefault("genre", out["category"]); out.setdefault("tagline", ""); out.setdefault("about", out["tagline"])
     f = t.get("features", [])
     out["features"] = [x for x in f if isinstance(x, str) and len(x) < 400][:20] if isinstance(f, list) else []
+    ar = t.get("age_rating")           # 3.2 (optional): {"label": "PEAR 18", "image": "rating_pear18.png"}; older stores ignore it
+    if isinstance(ar, dict) and isinstance(ar.get("label"), str) and 0 < len(ar["label"]) <= 24:
+        img = ar.get("image"); img = img.replace("\\", "/").rsplit("/", 1)[-1] if isinstance(img, str) else None
+        out["age_rating"] = {"label": ar["label"], "image": img if img and RE_ART.match(img) else None}
     art = t.get("art", {})
     if not isinstance(art, dict):
         raise ValueError("art")

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 88,
+ "catalog_version": 89,
  "featured": [
   "ex-safaria"
  ],
@@ -1599,6 +1599,10 @@
      "size": 84254,
      "sha256": "72cc07a6ce2df09a3065e5ce76c1b3f1976328c44024b94aba29c5b6e1a93806"
     },
+    "rating_pear18.png": {
+     "size": 16170,
+     "sha256": "f7c472db43c1e703b52ade2b7ae35239666734fcbdf35720873906df31ba66ae"
+    },
     "shot0.jpg": {
      "size": 44181,
      "sha256": "07e5c9bdb36ea262aa222a3e9e02681068ba4478f6cfe1f03320ba848144705f"
@@ -1619,6 +1623,10 @@
      "size": 55289,
      "sha256": "4e62ed1f285cc412d5ada314e6e27691dcf69e03f819f32f1413b02d0c68ae92"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 18",
+    "image": "rating_pear18.png"
    }
   }
  ],
@@ -1746,7 +1754,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-11-30T22:19:11Z",
+ "updated": "2026-12-04T17:09:09Z",
  "rows": [
   {
    "id": "GAMES",
