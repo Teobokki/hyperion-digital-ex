@@ -45,6 +45,10 @@
      "size": 146643,
      "sha256": "a1d7fe9cd3d7934aaf8bcc65027a389a87be8f763b6e5a2fc55c3566f094543c"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 190741,
      "sha256": "b513eb5ad986420743286bc31133ede4d5d0f78c93e6594db0f86c08405270b5"
@@ -69,6 +73,10 @@
      "size": 258146,
      "sha256": "6f714af23912b3ba082684dcee2ae3a1f7be54a90369a726ed38dad9401e80a2"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -114,6 +122,10 @@
      "size": 160595,
      "sha256": "deeb90f488304a7d55eb1af17f4b9ca0d20316caae8344d4132a50840283ed36"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 427382,
      "sha256": "44707d6d66984da453094ee78745b91c4b34d8c291e080e16e26656026547f1f"
@@ -142,6 +154,10 @@
      "size": 112822,
      "sha256": "63dd1d19a68d7244c7bf3337332bca9ae5e2727c33866810a07bc00eca0a5ca4"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -188,6 +204,10 @@
      "size": 134619,
      "sha256": "01c41023be874d9bc3770423b76e1fcf6b50fe00cf8328bcb7100a8c0171eb58"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 302284,
      "sha256": "7a9e0b35e10800145b53c612436191aa737a7eed50b95c6db19e83d883ce1981"
@@ -216,6 +236,10 @@
      "size": 226488,
      "sha256": "bd5b8ad4146656dcaeee17b8bc22aac5f768aec436ba9c61f6b1f3673533922a"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -270,6 +294,10 @@
      "size": 139947,
      "sha256": "da71e2e45a7a0f35c7522b65a2eb49de28ab449c335a804a912f5109309f29b5"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 272043,
      "sha256": "684b6c46c74931def7e7878b1db12b096650f30298c28bec2f412e34ec16b22a"
@@ -302,6 +330,10 @@
      "size": 207649,
      "sha256": "fe2adb675a761a50322b9b2d8378234f766329420091d4ab9613efd3e83d926d"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -351,6 +383,10 @@
      "size": 102272,
      "sha256": "0b64aa0baa3aa9d9ea8e23015c9ef8e0605ad8c34d327f2a5fb6238fe850f523"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 155922,
      "sha256": "01f5465999b3f884ee8bfc36a9ace1c726898cb6d107a198249c2c3c77c1f9d8"
@@ -375,6 +411,10 @@
      "size": 127719,
      "sha256": "340b76a42d5d385f55c41c9f220e7344453d438732a9a00c9dd5ff73b7095b8b"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -427,6 +467,10 @@
      "size": 132753,
      "sha256": "1fea9cfd8ff3bb80fde8ce7a3c66c3a8c490468bed83d77b585c185e47add176"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 151438,
      "sha256": "6d9435043275ab185488cb744f3742b67852c8467f7887e38cb22cfe93a410ca"
@@ -459,6 +503,10 @@
      "size": 165114,
      "sha256": "87ca9f212704cc5621f395f1a4ff4e1a4567e688965b2d929c06bceba0a9baae"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -513,6 +561,10 @@
      "size": 110391,
      "sha256": "7e695fb67915598bfdec7a3f5bcba6b3ccfd35bdcf5c5642ff7555615e4a7988"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 186822,
      "sha256": "a3c594e688cb7740181179e49a5665e28f147d1a65cb4e1a2d80f3000314845a"
@@ -529,6 +581,10 @@
      "size": 162246,
      "sha256": "4cf38ac64ae20bc38f065d6de29595ee088328dc0a88775258db2b139b3901ac"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -584,6 +640,10 @@
      "size": 155369,
      "sha256": "06101cacdc198404706069aab0c94bc0216e659ddb231e5d518d8a8d1f7ef255"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 133225,
      "sha256": "9a6727a3232f55efadcbf7f895939ca958fa01ed13717492d99973e092f9cc98"
@@ -612,6 +672,10 @@
      "size": 194436,
      "sha256": "4db6bc6fe47ec2c7526a9819b16ce4ee9002e64b6fd672cdfcfe392b7d00e1ff"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -667,6 +731,10 @@
      "size": 139489,
      "sha256": "40c5e88f68317fed16052d47dcb4c9f33971b434cfb87e6cf75bca3db6e44daf"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 106091,
      "sha256": "4420f5d77bd0081844b25b8531b2067a9ea3bd5c4f883e09b717cedffb76ba84"
@@ -695,6 +763,10 @@
      "size": 207917,
      "sha256": "d14e526159a537c08d5babfa76200e76552d7bc8a6ada4f41dd111d936f83f2a"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -750,6 +822,10 @@
      "size": 55675,
      "sha256": "4fb651ea50ddbdeaf45e8d58c8a6f87fb78a1b1feaeeb1eec6e61a192796ee38"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 47773,
      "sha256": "161ed38b6b1c696ff0e3263fef2cc10145b7a3c79594be426bff78e7ddc5cae8"
@@ -762,6 +838,10 @@
      "size": 63829,
      "sha256": "55bed30ff5fd6d12ed31e87742c48de00923cdf24cca61a23ab89e4d30570e18"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -809,6 +889,10 @@
      "size": 86349,
      "sha256": "6969629fbfc15b2afdeb9bb41b46054738e2937347c3541619286a8d018a46d1"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 163291,
      "sha256": "0d0c5ca839c5aa7cfd56e1d09b7f943919e36c58eced325800bbb38dd7b36b3d"
@@ -821,6 +905,10 @@
      "size": 90925,
      "sha256": "2d12b29219d8b852f2a0fff08b44fbf013e9351eb3f35b18b3508b0f95665744"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -857,6 +945,10 @@
      "size": 49289,
      "sha256": "3b70c02667881883b1212a9063380b344914fe34dcb5e11af8778b85a1ec9b78"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 87445,
      "sha256": "3b2159d2f24ac96fe36799a0a6ce386045e1c96400b591b861bffb6a78105edf"
@@ -865,6 +957,10 @@
      "size": 54683,
      "sha256": "461123da78c09b3a55019923c33f7f48cca5298534d365fc50a0bc2443e5c083"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -910,6 +1006,10 @@
      "size": 14314,
      "sha256": "0dbe57dcfbac46ed13c1cc32a8d6552fd974c952f542e03ef1cb1c4e42f793c7"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 120024,
      "sha256": "44b93591682514a8623a6131c21978beb7aab9c4f718f29127a6fd7c9ab2921b"
@@ -942,6 +1042,10 @@
      "size": 143592,
      "sha256": "673b4e6f32585319e199b2d31dd96fa747ec2af2f47a4a696bceb1ac66b7eeb4"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -979,10 +1083,18 @@
      "size": 17616,
      "sha256": "21113511b65d4f91da0a12f8ab6f771ba67d3663f68c97fd0f4971935f5a0d3e"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 44125,
      "sha256": "811bc0fe3fc1ef716010c189c812a486f5f3fd0de4e3013935ae42cb0119c571"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1019,10 +1131,18 @@
      "size": 17265,
      "sha256": "cb19da0bd95c33c9f6686b0cd728888d7c42fcbb6745d073c97a11dfab9b3b47"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 20669,
      "sha256": "3a3adea0b470812138c44a2688a0223ce7daa252c550382ba2516f1a57e34b9e"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1059,10 +1179,18 @@
      "size": 2742,
      "sha256": "07a2b1478f5622274b3d43ca27281a3100a8e0d42c334f8b4515e8ec13971e2a"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 13064,
      "sha256": "d0df8beacf947a532df877827e55c959ede0e6fd9a857818cd9f125252efffd5"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1106,6 +1234,10 @@
      "size": 64530,
      "sha256": "8dd6fa9c253ec4b526da6121db77d9c89bbe97a1114700c4b97e11415ccbe763"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 225055,
      "sha256": "2f72b52fb6488d889ae4a4dd64705a4c96a1824b10a0b82758b70cfd4b9168a0"
@@ -1126,6 +1258,10 @@
      "size": 88182,
      "sha256": "e3292c4dc12064cea8dafdd056c9ca10571e02d2e6190bf2f8de0a8fc7212279"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1173,6 +1309,10 @@
      "size": 119632,
      "sha256": "0d91f1a90c1ea2ffcf4711121867c1ca21757105ef4c7aec896c96553eb8ea53"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 183600,
      "sha256": "f45cfc9d1d5c9dbc4bb5a42043c84adc60343754c71f2012f0b706d67224ad5d"
@@ -1189,6 +1329,10 @@
      "size": 143653,
      "sha256": "5c36cee49dc5d32583061c50823525a1f691fea412ece05e18e6486e41feae1d"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1238,6 +1382,10 @@
      "size": 60424,
      "sha256": "8c46e599b18d5e46fb04395119e27b1b0355a9de11553c9ea811670a64c57de5"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 149365,
      "sha256": "97156c3070a5064a12ce5fea0226fb4e06b920ebeba16929cc884ea1e703d0d4"
@@ -1250,6 +1398,10 @@
      "size": 135746,
      "sha256": "cec921a9797b82f02d40da5dd20861d7b6735cc2f2aba46dbe03909f11127436"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1304,6 +1456,10 @@
      "size": 92844,
      "sha256": "56dca3dc85ac756597cf452763c278d37ff6272565844267cadd3c90f4c77a0c"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 62886,
      "sha256": "c498eb6a2a6dd1938afa150aaf5062ff08593b79df921970e8b564657612bb67"
@@ -1316,6 +1472,10 @@
      "size": 76272,
      "sha256": "405085cd732708825a4337f54b31726e0ff4711226c958aa85725e66e20b256a"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1369,6 +1529,10 @@
      "size": 39703,
      "sha256": "13f0e926bce8f029b2a704fb94c8616bc49684c8e1b32f6f0a95a00e1ecaac5f"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 192877,
      "sha256": "45e66cae6db27bb912646c9316b25af1cc5efdfdccb8328a82d50a554fb4c305"
@@ -1405,6 +1569,10 @@
      "size": 68577,
      "sha256": "9c18af880f2666b85f8a6c96b59bc4336c0519e69ab0f62a826798b7ff16a009"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1458,6 +1626,10 @@
      "size": 41758,
      "sha256": "e39cefdcb6dd2aaefcaeb05085bac05ff30250727137572cb8f064fa3bcb4849"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 94282,
      "sha256": "3a6aae52112cf788548f99af43dfcaedb3abc912c345eb9e5ebf40a07137c2f3"
@@ -1474,6 +1646,10 @@
      "size": 139876,
      "sha256": "a9c4c60305ef00f04e8ede1435431c95cbd158d15d92136eefd7460769a52513"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1527,6 +1703,10 @@
      "size": 4619,
      "sha256": "55bbd8681fddd1ef03577c4dfa74a7a849a69d60a3a5f14f9613c9c44b4c4003"
     },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
     "shot0.jpg": {
      "size": 70248,
      "sha256": "8cd500eb3e29036e206821f983c4cd9f9a42a56940d5887674aa6c5a40da9838"
@@ -1543,6 +1723,10 @@
      "size": 49983,
      "sha256": "f832bcf2a5d1e86e836744eac308499b9baae6ceae7e480ea53612143dda091d"
     }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
    }
   },
   {
@@ -1754,7 +1938,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-04T17:09:09Z",
+ "updated": "2026-12-04T17:19:31Z",
  "rows": [
   {
    "id": "GAMES",
