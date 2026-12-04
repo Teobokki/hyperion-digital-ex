@@ -17,8 +17,8 @@ PUBLISHER = "EX Inc./HYPERION DIGITAL"
 COPYRIGHT = "\u00a92026 EX Inc./HYPERION DIGITAL \u00a92026"
 RELEASES = "https://github.com/Teobokki/hyperion-digital-ex/releases/latest"
 
-BG = "#0e1319"; BG2 = "#131a22"; PANEL = "#18212b"; PANEL2 = "#1f2a36"; LINE = "#2a3746"
-FG = "#e8eef5"; MUTED = "#8fa1b3"; ACCENT = "#5cb8ff"; GREEN = "#6fbf2a"; GREEN2 = "#4f9a14"; ORANGE = "#f0a63a"; RED = "#e5534b"
+BG = "#0e0f0e"; BG2 = "#161816"; PANEL = "#161816"; PANEL2 = "#1f221f"; LINE = "#2c302c"
+FG = "#eceeec"; MUTED = "#9a9f9a"; ACCENT = "#50af32"; GREEN = "#50af32"; GREEN2 = "#50af32"; ORANGE = "#d9a441"; RED = "#e5534b"
 
 
 def res(*p):
@@ -108,13 +108,17 @@ def cover_pix(p, w, h, radius=0):
 
 def spotlight_pix(aid, w, h):
     """Full-width spotlight art: hero.jpg fitted whole (nothing cropped) on a dark fill."""
-    out = QPixmap(w, h); out.fill(QColor(8, 12, 18))
+    out = QPixmap(w, h); out.fill(QColor(14, 15, 14))
     hero_path = art(aid, "hero.jpg")
     p = pix(hero_path) if os.path.exists(hero_path) else QPixmap()
     if p.isNull():
         return out
     s = p.scaled(w, h, Qt.KeepAspectRatio, Qt.SmoothTransformation)
     qp = QPainter(out); qp.setRenderHint(QPainter.SmoothPixmapTransform)
+    if s.width() < w - 2:           # 3.2: compact card is wider than the art - fill the bars with a soft, dimmed blur of the same art (flat, no glow)
+        tiny = cover_pix(p, max(16, w // 30), max(8, h // 30))
+        qp.drawPixmap(0, 0, tiny.scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
+        qp.fillRect(0, 0, w, h, QColor(14, 15, 14, 110))
     qp.drawPixmap((w - s.width()) // 2, (h - s.height()) // 2, s); qp.end()
     return out
 
@@ -123,53 +127,53 @@ QSS = f"""
 * {{ font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', 'MS Gothic', 'Arial'; color: {FG}; }}
 QMainWindow, #root {{ background: {BG}; }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
-QScrollBar:vertical {{ background: {BG}; width: 10px; margin: 0; }}
-QScrollBar::handle:vertical {{ background: #2c3a49; border-radius: 5px; min-height: 30px; }}
+QScrollBar:vertical {{ background: {BG}; width: 8px; margin: 0; }}
+QScrollBar::handle:vertical {{ background: #3a3f3a; border-radius: 4px; min-height: 30px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; }}
 QScrollBar:horizontal {{ background: {BG}; height: 10px; }}
-QScrollBar::handle:horizontal {{ background: #2c3a49; border-radius: 5px; }}
-#topbar {{ background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #17202b, stop:1 #111821); border-bottom: 1px solid {LINE}; }}
-#brand {{ font-size: 17px; font-weight: 800; letter-spacing: 2px; }}
-#brandsub {{ font-size: 17px; font-weight: 300; letter-spacing: 2px; color: {ACCENT}; }}
-QPushButton#nav {{ background: transparent; border: none; font-size: 14px; font-weight: 700; color: {MUTED}; padding: 8px 8px; }}
+QScrollBar::handle:horizontal {{ background: #3a3f3a; border-radius: 5px; }}
+#topbar {{ background: {BG2}; border-bottom: 1px solid {LINE}; }}
+#brand {{ font-size: 14px; font-weight: 800; letter-spacing: 1px; }}
+#brandsub {{ font-size: 14px; font-weight: 300; letter-spacing: 1px; color: {ACCENT}; }}
+QPushButton#nav {{ background: transparent; border: none; font-size: 12px; font-weight: 700; color: {MUTED}; padding: 4px 5px; }}
 QPushButton#nav:hover {{ color: {FG}; }}
 QPushButton#nav[active="true"] {{ color: {ACCENT}; border-bottom: 2px solid {ACCENT}; }}
-QLineEdit {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 6px; padding: 7px 10px; color: {FG}; selection-background-color: {ACCENT}; }}
+QLineEdit {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 5px; padding: 4px 8px; font-size: 12px; color: {FG}; selection-background-color: {ACCENT}; }}
 QLineEdit:focus {{ border: 1px solid {ACCENT}; }}
-QPushButton {{ background: {PANEL2}; border: 1px solid {LINE}; border-radius: 5px; padding: 7px 14px; font-weight: 600; }}
-QPushButton:hover {{ background: #283646; }}
-QPushButton:disabled {{ color: #6b7a89; }}
-QPushButton#primary {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 {GREEN}, stop:1 {GREEN2}); border: none; font-size: 15px; font-weight: 800; letter-spacing: 1px; padding: 10px 26px; color: white; }}
-QPushButton#primary:disabled {{ background: #2a3a4c; color: #b7c6d6; }}
-QPushButton#primary[mode="playing"]:disabled {{ background: #2f7a40; color: #d8ffc8; }}
-QPushButton#primary:hover {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #82d93a, stop:1 #5cb01a); }}
-QPushButton#primary[mode="update"] {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #4aa8ff, stop:1 #2f7fd6); }}
-QPushButton#primary[mode="busy"] {{ background: #2a3a4c; color: {MUTED}; }}
-QPushButton#primary[mode="playing"] {{ background: #2f7a40; color: #d8ffc8; }}
+QPushButton {{ background: {PANEL2}; border: 1px solid {LINE}; border-radius: 5px; padding: 4px 10px; font-size: 12px; font-weight: 600; }}
+QPushButton:hover {{ background: #2a2e2a; }}
+QPushButton:disabled {{ color: #6f756f; }}
+QPushButton#primary {{ background: {GREEN}; border: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; padding: 6px 16px; color: #0e0f0e; }}
+QPushButton#primary:disabled {{ background: #2a2e2a; color: #b9beb9; }}
+QPushButton#primary[mode="playing"]:disabled {{ background: #2e6b1f; color: #e4f7da; }}
+QPushButton#primary:hover {{ background: #62c043; }}
+QPushButton#primary[mode="update"] {{ background: {PANEL2}; border: 1px solid {GREEN}; color: {GREEN}; }}
+QPushButton#primary[mode="busy"] {{ background: #2a2e2a; color: {MUTED}; }}
+QPushButton#primary[mode="playing"] {{ background: #2e6b1f; color: #e4f7da; }}
 QPushButton#ghost {{ background: transparent; border: 1px solid {LINE}; color: {MUTED}; }}
 QPushButton#ghost:hover {{ color: {FG}; border-color: {ACCENT}; }}
 QPushButton#link {{ background: transparent; border: none; color: {ACCENT}; padding: 2px; font-weight: 600; }}
-QPushButton#badge {{ background: #13261a; border: 1px solid #2d6b3c; border-radius: 13px; padding: 4px 12px; font-weight: 700; color: #9be57c; }}
+QPushButton#badge {{ background: #142016; border: 1px solid #3a7f26; border-radius: 11px; padding: 2px 10px; font-size: 11px; font-weight: 700; color: #86d36a; }}
 QPushButton#badge[off="true"] {{ background: #2a1717; border-color: #6b2d2d; color: #f29a9a; }}
-QPushButton#update {{ background: #2f7fd6; border: none; border-radius: 13px; padding: 4px 12px; font-weight: 700; }}
-QProgressBar {{ background: #0b1016; border: 1px solid {LINE}; border-radius: 4px; height: 10px; text-align: center; font-size: 10px; }}
-QProgressBar::chunk {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #3d8fe0, stop:1 {ACCENT}); border-radius: 3px; }}
-#h1 {{ font-size: 30px; font-weight: 800; }}
-#h2 {{ font-size: 13px; font-weight: 800; letter-spacing: 2px; color: {MUTED}; }}
+QPushButton#update {{ background: {GREEN}; color: #0e0f0e; border: none; border-radius: 11px; padding: 2px 10px; font-size: 11px; font-weight: 700; }}
+QProgressBar {{ background: #0a0b0a; border: 1px solid {LINE}; border-radius: 4px; height: 8px; text-align: center; font-size: 10px; }}
+QProgressBar::chunk {{ background: {GREEN}; border-radius: 3px; }}
+#h1 {{ font-size: 22px; font-weight: 800; }}
+#h2 {{ font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: {MUTED}; }}
 #muted {{ color: {MUTED}; }}
-#small {{ color: {MUTED}; font-size: 11px; }}
+#small {{ color: {MUTED}; font-size: 10px; }}
 #card {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 8px; }}
 #card:hover {{ background: {PANEL2}; border: 1px solid {ACCENT}; }}
 #panel {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 8px; }}
 #infobox {{ background: rgba(0,0,0,0.25); border-radius: 6px; }}
 QListWidget {{ background: {BG2}; border: none; outline: none; }}
-QListWidget::item {{ padding: 6px 8px; border-radius: 4px; color: {MUTED}; }}
-QListWidget::item:selected {{ background: #24364a; color: {FG}; }}
-QListWidget::item:hover {{ background: #1a2633; color: {FG}; }}
-#footer {{ background: #0a0e13; border-top: 1px solid {LINE}; }}
-QCheckBox, QComboBox {{ font-size: 13px; }}
-QComboBox {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 5px; padding: 6px 10px; }}
-QComboBox QAbstractItemView {{ background: {PANEL}; selection-background-color: #24364a; }}
+QListWidget::item {{ padding: 3px 6px; font-size: 12px; border-radius: 4px; color: {MUTED}; }}
+QListWidget::item:selected {{ background: #252a25; color: {FG}; }}
+QListWidget::item:hover {{ background: #1c201c; color: {FG}; }}
+#footer {{ background: #0a0b0a; border-top: 1px solid {LINE}; }}
+QCheckBox, QComboBox {{ font-size: 12px; }}
+QComboBox {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 5px; padding: 4px 8px; }}
+QComboBox QAbstractItemView {{ background: {PANEL}; selection-background-color: #252a25; }}
 QMessageBox {{ background: {PANEL}; }}
 QToolTip {{ background: {PANEL2}; color: {FG}; border: 1px solid {LINE}; }}
 """
@@ -205,18 +209,18 @@ class ActionBar(QWidget):
     def __init__(self, ui, aid, big=True, uninstall=True, editions=False):
         super().__init__()
         self.ui, self.svc, self.aid = ui, ui.svc, aid; self.allow_uninst = uninstall; self.editions = editions
-        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(6)
-        row = QHBoxLayout(); row.setSpacing(8)
+        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(3)
+        row = QHBoxLayout(); row.setSpacing(6)
         self.main = QPushButton("INSTALL"); self.main.setObjectName("primary"); self.main.setCursor(Qt.PointingHandCursor)
-        self.main.setMinimumWidth((300 if editions else 170) if big else 120); self.main.clicked.connect(self.on_main)
+        self.main.setMinimumWidth((240 if editions else 150) if big else 110); self.main.clicked.connect(self.on_main)
         self.port = QPushButton("Get Portable"); self.port.setObjectName("ghost"); self.port.setCursor(Qt.PointingHandCursor)
-        self.port.setMinimumWidth((260 if editions else 170) if big else 120); self.port.clicked.connect(self.on_portable)
+        self.port.setMinimumWidth((210 if editions else 150) if big else 110); self.port.clicked.connect(self.on_portable)
         self.pause = QPushButton("Pause"); self.pause.setObjectName("ghost"); self.pause.clicked.connect(self.on_pause)
         self.cancel = QPushButton("Cancel"); self.cancel.setObjectName("ghost"); self.cancel.clicked.connect(lambda: self.svc.cancel(self.aid))
         self.uninst = QPushButton("Uninstall"); self.uninst.setObjectName("ghost"); self.uninst.clicked.connect(self.on_uninstall)
         row.addWidget(self.main); row.addWidget(self.port); row.addWidget(self.pause); row.addWidget(self.cancel); row.addStretch(1); row.addWidget(self.uninst)
         v.addLayout(row)
-        self.bar = QProgressBar(); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(10)
+        self.bar = QProgressBar(); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(8)
         self.info = lbl("", "small", True)
         v.addWidget(self.bar); v.addWidget(self.info)
         self.refresh()
@@ -330,7 +334,7 @@ class Hero(QWidget):
         self.btn = QPushButton("View in store", self); self.btn.setObjectName("primary"); self.btn.clicked.connect(lambda: self.open_app.emit(self.ids[self.i]))
         self.l = QPushButton("\u2039", self); self.r = QPushButton("\u203A", self)
         for b, d in ((self.l, -1), (self.r, 1)):
-            b.setFixedSize(40, 64); b.setStyleSheet("QPushButton{background:rgba(0,0,0,0.35);border:none;font-size:30px;border-radius:6px} QPushButton:hover{background:rgba(92,184,255,0.45)}")
+            b.setFixedSize(40, 64); b.setStyleSheet("QPushButton{background:rgba(0,0,0,0.35);border:none;font-size:30px;border-radius:6px} QPushButton:hover{background:rgba(80,175,50,0.60)}")
             b.clicked.connect(lambda _=False, d=d: self.go(self.i + d))
             b.setVisible(len(ids) > 1)
         if len(ids) <= 1:
@@ -368,7 +372,7 @@ class Hero(QWidget):
             draw(self.ids[self.prev], 1.0)
         draw(self.ids[self.i], self.t if self.prev is not None else 1.0)
         qp.setOpacity(1)
-        g = QLinearGradient(0, 0, w * 0.75, 0); g.setColorAt(0, QColor(8, 12, 18, 235)); g.setColorAt(0.55, QColor(8, 12, 18, 120)); g.setColorAt(1, QColor(8, 12, 18, 0))
+        g = QLinearGradient(0, 0, w * 0.75, 0); g.setColorAt(0, QColor(14, 15, 14, 235)); g.setColorAt(0.55, QColor(14, 15, 14, 120)); g.setColorAt(1, QColor(14, 15, 14, 0))
         qp.fillRect(0, 0, w, h, g)
         g2 = QLinearGradient(0, h * 0.6, 0, h); g2.setColorAt(0, QColor(0, 0, 0, 0)); g2.setColorAt(1, QColor(0, 0, 0, 160)); qp.fillRect(0, 0, w, h, g2)
         a = self.ui.svc.catalog[self.ids[self.i]]
@@ -377,10 +381,10 @@ class Hero(QWidget):
         qp.drawText(56, 148, ("FEATURED  ·  " + a["category"]).upper())
         qp.setPen(QColor(FG)); f = QFont("Segoe UI", 30); f.setWeight(QFont.Black); qp.setFont(f)
         qp.drawText(54, 196, a["name"])
-        f = QFont("Segoe UI", 12); qp.setFont(f); qp.setPen(QColor("#c9d6e3"))
+        f = QFont("Segoe UI", 12); qp.setFont(f); qp.setPen(QColor("#d3d7d3"))
         qp.drawText(QRectF(56, 212, min(560, w - 120), 70), Qt.TextWordWrap, a["tagline"])
         st = self.ui.svc.status(a["id"])
-        qp.setPen(QColor("#9be57c" if st in ("play", "playing") else MUTED)); f = QFont("Segoe UI", 10); f.setBold(True); qp.setFont(f)
+        qp.setPen(QColor("#86d36a" if st in ("play", "playing") else MUTED)); f = QFont("Segoe UI", 10); f.setBold(True); qp.setFont(f)
         qp.drawText(56, 292, {"play": "IN YOUR LIBRARY", "playing": "PLAYING NOW", "update": "UPDATE AVAILABLE"}.get(st, "FREE  ·  v" + self.ui.svc.latest_version(a["id"])))
         n = len(self.ids); x0 = w / 2 - n * 11
         for k in (range(n) if n > 1 else []):
@@ -396,10 +400,10 @@ class Banner(QWidget):
         super().__init__()
         self.img = QPixmap(res("assets", "featured_banner_user.jpg")); self.bg = QPixmap(res("assets", "featured_banner_bg.jpg"))
         self.setCursor(Qt.PointingHandCursor); self.setToolTip("Browse games")
-        self.setMinimumHeight(360); self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed); self.hover = False
+        self.setMinimumHeight(220); self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed); self.hover = False
 
     def resizeEvent(self, e):
-        h = int(min(600, max(360, self.width() * 0.42)))
+        h = int(min(300, max(220, self.width() * 0.21)))
         if self.height() != h:
             self.setFixedHeight(h)
 
@@ -437,12 +441,12 @@ class DreamVineCard(QFrame):
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.img = pix(art(aid, "hero.jpg"))
         self.setCursor(Qt.PointingHandCursor); self.setToolTip("Open %s in the store" % a["name"]); self.hover = False
-        v = QVBoxLayout(self); v.setContentsMargins(56, 40, 56, 40); v.setSpacing(10); v.addStretch(1)
-        k = lbl("FEATURED  \u00b7  " + a["category"].upper()); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:12px" % ACCENT); v.addWidget(k)
-        t = lbl(a["name"]); t.setStyleSheet("background:transparent;font-size:40px;font-weight:900;color:%s" % FG); v.addWidget(t)
-        d = lbl(a["tagline"], None, True); d.setMaximumWidth(620); d.setStyleSheet("background:transparent;color:#dbe6f0;font-size:15px"); v.addWidget(d)
-        self.ver = lbl(""); self.ver.setStyleSheet("background:transparent;color:%s;font-weight:700;font-size:12px" % MUTED); v.addWidget(self.ver)
-        self.bar = ActionBar(ui, aid, uninstall=False); self.bar.setMaximumWidth(620); self.bar.setStyleSheet("QLabel{background:transparent}")  # keep the app-wide #primary (Library) button style
+        v = QVBoxLayout(self); v.setContentsMargins(32, 14, 32, 14); v.setSpacing(4); v.addStretch(1)
+        k = lbl("FEATURED  \u00b7  " + a["category"].upper()); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
+        t = lbl(a["name"]); t.setStyleSheet("background:transparent;font-size:28px;font-weight:900;color:%s" % FG); v.addWidget(t)
+        d = lbl(a["tagline"], None, True); d.setMaximumWidth(560); d.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); v.addWidget(d)
+        self.ver = lbl(""); self.ver.setStyleSheet("background:transparent;color:%s;font-weight:700;font-size:10px" % MUTED); v.addWidget(self.ver)
+        self.bar = ActionBar(ui, aid, uninstall=False); self.bar.setMaximumWidth(520); self.bar.setStyleSheet("QLabel{background:transparent}")  # keep the app-wide #primary (Library) button style
         v.addWidget(self.bar)
         self.refresh()
 
@@ -465,7 +469,7 @@ class DreamVineCard(QFrame):
         w, h = self.width(), self.height()
         path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), 10, 10); qp.setClipPath(path)
         qp.drawPixmap(0, 0, hero_pix(self.aid, w, h))
-        g = QLinearGradient(0, 0, w * 0.8, 0); g.setColorAt(0, QColor(8, 12, 18, 235)); g.setColorAt(0.6, QColor(8, 12, 18, 140)); g.setColorAt(1, QColor(8, 12, 18, 0))
+        g = QLinearGradient(0, 0, w * 0.8, 0); g.setColorAt(0, QColor(14, 15, 14, 235)); g.setColorAt(0.6, QColor(14, 15, 14, 140)); g.setColorAt(1, QColor(14, 15, 14, 0))
         qp.fillRect(0, 0, w, h, g)
         qp.setClipping(False)
         qp.setPen(QPen(QColor(ACCENT if self.hover else LINE), 2)); qp.setBrush(Qt.NoBrush)
@@ -488,13 +492,13 @@ class HalfFeaturedCard(QFrame):
         self.setCursor(Qt.PointingHandCursor)
         self.setToolTip("Open %s in the store" % a.get("name", aid))
         self.hover = False
-        v = QVBoxLayout(self); v.setContentsMargins(28, 28, 24, 24); v.setSpacing(8); v.addStretch(1)
+        v = QVBoxLayout(self); v.setContentsMargins(18, 12, 16, 12); v.setSpacing(3); v.addStretch(1)
         k = lbl("FEATURED  \u00b7  " + (a.get("category") or "Games").upper())
-        k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
-        t = lbl(a.get("name") or aid); t.setStyleSheet("background:transparent;font-size:26px;font-weight:900;color:%s" % FG); t.setWordWrap(True); v.addWidget(t)
+        k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:10px" % ACCENT); v.addWidget(k)
+        t = lbl(a.get("name") or aid); t.setStyleSheet("background:transparent;font-size:20px;font-weight:900;color:%s" % FG); t.setWordWrap(True); v.addWidget(t)
         d = lbl(a.get("tagline") or "", None, True); d.setWordWrap(True)
-        d.setStyleSheet("background:transparent;color:#dbe6f0;font-size:13px"); v.addWidget(d)
-        self.ver = lbl(""); self.ver.setStyleSheet("background:transparent;color:%s;font-weight:700;font-size:11px" % MUTED); v.addWidget(self.ver)
+        d.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); v.addWidget(d)
+        self.ver = lbl(""); self.ver.setStyleSheet("background:transparent;color:%s;font-weight:700;font-size:10px" % MUTED); v.addWidget(self.ver)
         self.bar = ActionBar(ui, aid, uninstall=False)
         self.bar.setStyleSheet("QLabel{background:transparent}")
         v.addWidget(self.bar)
@@ -521,10 +525,10 @@ class HalfFeaturedCard(QFrame):
         w, h = self.width(), self.height()
         qp.drawPixmap(0, 0, hero_pix(self.aid, w, h) if self.aid in self.ui.svc.catalog else QPixmap(w, h))
         g = QLinearGradient(0, 0, w * 0.85, 0)
-        g.setColorAt(0, QColor(8, 12, 18, 235)); g.setColorAt(0.7, QColor(8, 12, 18, 140)); g.setColorAt(1, QColor(8, 12, 18, 0))
+        g.setColorAt(0, QColor(14, 15, 14, 235)); g.setColorAt(0.7, QColor(14, 15, 14, 140)); g.setColorAt(1, QColor(14, 15, 14, 0))
         qp.fillRect(0, 0, w, h, g)
         if self.hover:
-            qp.fillRect(0, 0, w, h, QColor(92, 184, 255, 28))
+            qp.fillRect(0, 0, w, h, QColor(255, 255, 255, 16))
 
 
 class SplitFeaturedCard(QWidget):
@@ -585,19 +589,19 @@ class FeaturedCarousel(QWidget):
         else:
             banner.setParent(self); banner.hide()
         self.stack.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(8); v.addWidget(self.stack)
-        row = QHBoxLayout(); row.setSpacing(8); row.addStretch(1)
+        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(4); v.addWidget(self.stack)
+        row = QHBoxLayout(); row.setSpacing(6); row.addStretch(1)
         self.l = QPushButton("\u2039"); self.r = QPushButton("\u203A"); self.dots = []
         for b, d in ((self.l, -1), (self.r, 1)):
-            b.setFixedSize(36, 28); b.setCursor(Qt.PointingHandCursor)
-            b.setStyleSheet("QPushButton{background:rgba(255,255,255,0.08);border:none;font-size:20px;border-radius:5px;padding:0} QPushButton:hover{background:rgba(92,184,255,0.45)}")
+            b.setFixedSize(30, 22); b.setCursor(Qt.PointingHandCursor)
+            b.setStyleSheet("QPushButton{background:rgba(255,255,255,0.08);border:none;font-size:20px;border-radius:5px;padding:0} QPushButton:hover{background:rgba(80,175,50,0.60)}")
             b.clicked.connect(lambda _=False, d=d: self.go(self.stack.currentIndex() + d))
         row.addWidget(self.l)
         for k in range(self.stack.count()):
             dt = QPushButton(); dt.setCursor(Qt.PointingHandCursor); dt.clicked.connect(lambda _=False, k=k: self.go(k)); self.dots.append(dt); row.addWidget(dt)
         row.addWidget(self.r)
-        self.paused = False; self.pp = QPushButton("\u23F8"); self.pp.setToolTip("Pause rotation"); self.pp.setFixedSize(28, 28); self.pp.setCursor(Qt.PointingHandCursor)
-        self.pp.setStyleSheet("QPushButton{background:rgba(255,255,255,0.08);border:none;font-size:13px;border-radius:5px;padding:0} QPushButton:hover{background:rgba(92,184,255,0.45)}")
+        self.paused = False; self.pp = QPushButton("\u23F8"); self.pp.setToolTip("Pause rotation"); self.pp.setFixedSize(22, 22); self.pp.setCursor(Qt.PointingHandCursor)
+        self.pp.setStyleSheet("QPushButton{background:rgba(255,255,255,0.08);border:none;font-size:13px;border-radius:5px;padding:0} QPushButton:hover{background:rgba(80,175,50,0.60)}")
         self.pp.clicked.connect(self.toggle); row.addWidget(self.pp); row.addStretch(1); v.addLayout(row)
         self.timer = QTimer(self, interval=8000, timeout=lambda: self.go(self.stack.currentIndex() + 1)); self.timer.start()
         if self.stack.count() <= 1:      # a single card (including a split of two titles): no arrows, dots, pause or rotation
@@ -607,7 +611,7 @@ class FeaturedCarousel(QWidget):
         self.go(0)
 
     def resizeEvent(self, e):
-        h = int(min(600, max(360, self.width() * 0.42)))
+        h = int(min(300, max(220, self.width() * 0.21)))
         self.stack.setFixedHeight(h); self.banner.setFixedHeight(h)
         for g in self.games:
             g.setFixedHeight(h)
@@ -643,7 +647,7 @@ def fit_pix(p, w, h, radius=0, bg=None):
     out = QPixmap(w, h); out.fill(Qt.transparent)
     qp = QPainter(out); qp.setRenderHint(QPainter.Antialiasing); qp.setRenderHint(QPainter.SmoothPixmapTransform)
     path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), radius, radius); qp.setClipPath(path)
-    qp.fillRect(0, 0, w, h, QColor(bg or "#06080c"))
+    qp.fillRect(0, 0, w, h, QColor(bg or "#080908"))
     if not p.isNull():
         s = p.scaled(w, h, Qt.KeepAspectRatio, Qt.SmoothTransformation); qp.drawPixmap((w - s.width()) // 2, (h - s.height()) // 2, s)
     qp.end()
@@ -655,7 +659,7 @@ def soon_cover(aid):
 
 
 def soon_tag(aid):
-    t = lbl(SOON[aid].get("status", "COMING SOON")); t.setStyleSheet("background:%s;color:#0e1319;font-weight:900;font-size:11px;border-radius:4px;padding:3px 10px" % ORANGE)
+    t = lbl(SOON[aid].get("status", "COMING SOON")); t.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:10px;border-radius:3px;padding:2px 8px" % ORANGE)
     t.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed); t.ensurePolished(); t.setMinimumWidth(t.sizeHint().width() + 4)
     return t
 
@@ -664,17 +668,17 @@ class SoonCard(QFrame):
     """Store card for an upcoming (not installable) game."""
     clicked = Signal(str)
 
-    def __init__(self, ui, aid, w=300):
+    def __init__(self, ui, aid, w=216):
         super().__init__()
         self.ui, self.aid = ui, aid; a = SOON[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
-        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 10); v.setSpacing(6)
+        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
         img = QLabel(); img.setPixmap(fit_pix(soon_cover(aid), w - 2, int((w - 2) * 0.5625), 7)); v.addWidget(img)
-        col = QVBoxLayout(); col.setContentsMargins(12, 2, 12, 0); col.setSpacing(2)
-        t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:14px;background:transparent"); col.addWidget(t)
+        col = QVBoxLayout(); col.setContentsMargins(8, 0, 8, 0); col.setSpacing(1)
+        t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:12px;background:transparent"); col.addWidget(t)
         g = lbl(a["genre"], "small"); g.setStyleSheet("background:transparent"); col.addWidget(g)
         v.addLayout(col)
-        row = QHBoxLayout(); row.setContentsMargins(12, 0, 12, 0); row.addWidget(soon_tag(aid)); row.addStretch(1); v.addLayout(row)
+        row = QHBoxLayout(); row.setContentsMargins(8, 0, 8, 0); row.addWidget(soon_tag(aid)); row.addStretch(1); v.addLayout(row)
 
     def refresh(self):
         pass
@@ -710,7 +714,7 @@ def soon_panel(ui, aid, v):
         t = lbl(a["name"], None, True); t.setStyleSheet("font-size:34px;font-weight:900"); col.addWidget(t)
         g = lbl(a["category"] + "  \u00b7  " + a["genre"], "small"); g.setStyleSheet("color:%s" % ACCENT); col.addWidget(g)
         col.addWidget(lbl("Publisher: %s\nDeveloper: %s\nRelease date: %s" % (a["publisher"], a["developer"], a.get("release", "To be announced")), "muted"))
-        d = lbl(a["tagline"], None, True); d.setStyleSheet("font-size:15px;color:#dbe6f0"); col.addWidget(d)
+        d = lbl(a["tagline"], None, True); d.setStyleSheet("font-size:15px;color:#e2e5e2"); col.addWidget(d)
         ab = lbl(a["about"], "muted", True); ab.setMaximumWidth(640); col.addWidget(ab)
         br = QHBoxLayout()
         br.addWidget(lbl("Not available to download yet.", "small")); br.addStretch(1); col.addLayout(br)
@@ -722,22 +726,22 @@ def soon_panel(ui, aid, v):
 class Card(QFrame):
     clicked = Signal(str)
 
-    def __init__(self, ui, aid, w=300):
+    def __init__(self, ui, aid, w=216):
         super().__init__()
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
-        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 10); v.setSpacing(6)
+        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
         img = QLabel(); img.setPixmap(capsule_pix(aid, w - 2, int((w - 2) * 0.5625), 7)); v.addWidget(img)
-        row = QHBoxLayout(); row.setContentsMargins(12, 2, 12, 0)
-        ic = QLabel(); ic.setPixmap(pix(art(aid, "icon.png")).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)); row.addWidget(ic)
+        row = QHBoxLayout(); row.setContentsMargins(8, 0, 8, 0); row.setSpacing(6)
+        ic = QLabel(); ic.setPixmap(pix(art(aid, "icon.png")).scaled(26, 26, Qt.KeepAspectRatio, Qt.SmoothTransformation)); row.addWidget(ic)
         col = QVBoxLayout(); col.setSpacing(0)
-        t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:14px;background:transparent"); col.addWidget(t)
+        t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:12px;background:transparent"); col.addWidget(t)
         g = lbl(a["genre"], "small"); g.setStyleSheet("background:transparent"); col.addWidget(g)
         row.addLayout(col, 1)
         if ui.svc.is_new(aid):
-            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e1319;font-weight:900;font-size:11px;border-radius:4px;padding:2px 8px" % GREEN); row.addWidget(nb, 0, Qt.AlignTop)
+            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:3px;padding:1px 6px" % GREEN); row.addWidget(nb, 0, Qt.AlignTop)
         v.addLayout(row)
-        self.status = lbl("", "small"); self.status.setContentsMargins(12, 0, 12, 0); v.addWidget(self.status)
+        self.status = lbl("", "small"); self.status.setContentsMargins(8, 0, 8, 0); v.addWidget(self.status)
         self.refresh()
 
     def refresh(self):
@@ -746,7 +750,7 @@ class Card(QFrame):
                "update": "\u2B06 Update to v%s" % self.ui.svc.latest_version(self.aid), "playing": "\u25B6 Playing now"}.get(s)
         if not txt:
             j = self.ui.svc.job_for(self.aid); txt = "%s %d%%" % (s.capitalize(), int(j.fraction * 100)) if j else s
-        col = {"play": "#9be57c", "playing": "#9be57c", "update": ACCENT}.get(s, MUTED if s == "install" else ORANGE)
+        col = {"play": "#86d36a", "playing": "#86d36a", "update": ACCENT}.get(s, MUTED if s == "install" else ORANGE)
         self.status.setText(txt); self.status.setStyleSheet("background:transparent;color:%s;font-weight:600" % col)
 
     def mousePressEvent(self, e):
@@ -767,20 +771,20 @@ class BookCard(QFrame):
     """1.1.12: store card in book proportions (front cover, 2:3) for portrait rows such as EBOOKS"""
     clicked = Signal(str)
 
-    def __init__(self, ui, aid, w=204):
+    def __init__(self, ui, aid, w=148):
         super().__init__()
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
-        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 10); v.setSpacing(6)
+        v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
         img = QLabel(); img.setPixmap(book_pix(aid, "front", w - 2, int((w - 2) * 1.5), 7)); v.addWidget(img)
-        col = QVBoxLayout(); col.setContentsMargins(12, 2, 12, 0); col.setSpacing(0)
-        t = lbl(a["name"], None, True); t.setStyleSheet("font-weight:800;font-size:13px;background:transparent"); col.addWidget(t)
+        col = QVBoxLayout(); col.setContentsMargins(8, 0, 8, 0); col.setSpacing(0)
+        t = lbl(a["name"], None, True); t.setStyleSheet("font-weight:800;font-size:11px;background:transparent"); col.addWidget(t)
         g = lbl(a["genre"], "small", True); g.setStyleSheet("background:transparent"); col.addWidget(g)
         if ui.svc.is_new(aid):
-            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e1319;font-weight:900;font-size:11px;border-radius:4px;padding:2px 8px" % GREEN)
+            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:3px;padding:1px 6px" % GREEN)
             nb.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed); col.addWidget(nb)
         v.addLayout(col)
-        self.status = lbl("", "small"); self.status.setContentsMargins(12, 0, 12, 0); v.addWidget(self.status)
+        self.status = lbl("", "small"); self.status.setContentsMargins(8, 0, 8, 0); v.addWidget(self.status)
         self.refresh()
 
     def refresh(self):
@@ -803,7 +807,7 @@ class RecCard(QFrame):
         col = QVBoxLayout(); col.setContentsMargins(0, 16, 0, 16); col.setSpacing(8)
         t = lbl(a["name"]); t.setStyleSheet("font-weight:900;font-size:22px;background:transparent"); col.addWidget(t)
         g = lbl(a["category"] + "  \u00b7  " + a["genre"], "small"); g.setStyleSheet("background:transparent;color:%s" % ACCENT); col.addWidget(g)
-        d = lbl(a["tagline"], None, True); d.setStyleSheet("background:transparent;color:#c9d6e3;font-size:13px"); col.addWidget(d)
+        d = lbl(a["tagline"], None, True); d.setStyleSheet("background:transparent;color:#d3d7d3;font-size:13px"); col.addWidget(d)
         strip = QHBoxLayout(); strip.setSpacing(8)
         for p in shots(aid)[1:5]:
             s = QLabel(); s.setPixmap(cover_pix(pix(p), 200, 113, 5)); s.setStyleSheet("background:transparent"); strip.addWidget(s)
@@ -838,17 +842,17 @@ class SpotlightCard(QFrame):
         self.hover = False
         self.setCursor(Qt.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.box = QVBoxLayout(self); self.box.setContentsMargins(40, 24, 40, 24); self.box.setSpacing(8)
+        self.box = QVBoxLayout(self); self.box.setContentsMargins(28, 10, 28, 10); self.box.setSpacing(3)
         self.box.addStretch(1)
         self.kind = lbl("SPOTLIGHT")
-        self.kind.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:12px" % ACCENT)
+        self.kind.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT)
         self.box.addWidget(self.kind)
         self.bar = None
         self.refresh()
 
     def resizeEvent(self, e):
         # Match the 1600x600 hero so the wordmark and UI shot are not cropped; cap so the Featured heading stays on a 900px Home.
-        h = int(min(520, max(300, round(self.width() * 600 / 1600))))
+        h = int(min(280, max(200, round(self.width() * 0.19))))
         if self.height() != h:
             self.setFixedHeight(h)
 
@@ -863,7 +867,7 @@ class SpotlightCard(QFrame):
                 self.kind.setText("SPOTLIGHT  \u00b7  " + (a.get("category") or "Apps").upper())
                 self.setToolTip("Open %s in the store" % a.get("name", aid))
                 self.bar = ActionBar(self.ui, aid, uninstall=False)
-                self.bar.setMaximumWidth(420)
+                self.bar.setMaximumWidth(360)
                 self.bar.setStyleSheet("QLabel{background:transparent}")
                 self.box.addWidget(self.bar)
             else:
@@ -893,7 +897,7 @@ class SpotlightCard(QFrame):
             qp.fillRect(0, 0, w, h, QColor(PANEL))
         # Bottom fade only, so the Install button is readable without covering the left wordmark or the UI shot.
         g = QLinearGradient(0, h * 0.55, 0, h)
-        g.setColorAt(0, QColor(0, 0, 0, 0)); g.setColorAt(1, QColor(8, 12, 18, 200))
+        g.setColorAt(0, QColor(0, 0, 0, 0)); g.setColorAt(1, QColor(14, 15, 14, 200))
         qp.fillRect(0, 0, w, h, g)
         qp.setClipping(False)
         qp.setPen(QPen(QColor(ACCENT if self.hover else LINE), 2)); qp.setBrush(Qt.NoBrush)
@@ -904,7 +908,7 @@ class StorePage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(36, 24, 36, 30); v.setSpacing(16)
+        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(8)
         self.spotlight = SpotlightCard(ui)
         self.spotlight.clicked.connect(ui.open_product)
         v.addWidget(self.spotlight)
@@ -912,6 +916,7 @@ class StorePage(QWidget):
         self.banner = Banner(); self.banner.clicked.connect(self.scroll_to_games)
         self.featured = FeaturedCarousel(ui, self.banner); v.addWidget(self.featured)
         self.cards = []
+        self.grids = []
         self.sections = {}
         for row in ui.svc.rows():               # 1.1.12: sections come from catalog.json "rows"
             cat, title = row["label"], row["title"]
@@ -924,17 +929,40 @@ class StorePage(QWidget):
             if row.get("subtitle"):
                 hdr.addSpacing(10); sl = lbl(row["subtitle"], "small"); hdr.addWidget(sl)
             hdr.addStretch(1)
-            v.addSpacing(10); v.addLayout(hdr)
-            grid = QGridLayout(); grid.setHorizontalSpacing(16); grid.setVerticalSpacing(16)
-            per = 6 if row["card"] == "portrait" else 4
+            v.addSpacing(2); v.addLayout(hdr)
+            grid = QGridLayout(); grid.setHorizontalSpacing(10); grid.setVerticalSpacing(10)
+            per = 6 if row["card"] == "portrait" else 6
+            sec = []
             for k, aid in enumerate(ids):
                 kind = SoonCard if aid in SOON else (BookCard if row["card"] == "portrait" else Card)
-                c = kind(ui, aid); c.clicked.connect(ui.open_product); grid.addWidget(c, k // per, k % per, Qt.AlignLeft | Qt.AlignTop); self.cards.append(c)
+                c = kind(ui, aid); c.clicked.connect(ui.open_product); grid.addWidget(c, k // per, k % per, Qt.AlignLeft | Qt.AlignTop); self.cards.append(c); sec.append(c)
             grid.setColumnStretch(per, 1)
+            self.grids.append([grid, sec, per])
             v.addLayout(grid)
         v.addStretch(1)
         self.sc = scroll(inner)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(self.sc)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e); self.reflow()
+
+    def reflow(self):
+        """3.2: as many tiles per row as the window fits (the old fixed 4 per row left a wide gap on the right)"""
+        avail = self.width() - 40 - 10
+        for g in self.grids:
+            grid, cs, cur = g
+            if not cs:
+                continue
+            per = max(2, (avail + 10) // (cs[0].width() + 10))
+            if per == cur:
+                continue
+            for c in cs:
+                grid.removeWidget(c)
+            for k, c in enumerate(cs):
+                grid.addWidget(c, k // per, k % per, Qt.AlignLeft | Qt.AlignTop)
+            for col in range(max(cur, per) + 2):
+                grid.setColumnStretch(col, 0)
+            grid.setColumnStretch(per, 1); g[2] = per
 
     def scroll_to_games(self):
         self.ui.go("store")
@@ -953,7 +981,7 @@ class SearchPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(36, 24, 36, 30); self.v.setSpacing(10)
+        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(20, 10, 20, 14); self.v.setSpacing(10)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(scroll(inner))
 
     def set_query(self, q):
@@ -983,7 +1011,7 @@ class ProductPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui; self.aid = None; self.bar = None
-        self.inner = QWidget(); self.v = QVBoxLayout(self.inner); self.v.setContentsMargins(36, 20, 36, 30); self.v.setSpacing(14)
+        self.inner = QWidget(); self.v = QVBoxLayout(self.inner); self.v.setContentsMargins(20, 8, 20, 14); self.v.setSpacing(8)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); self.sc = scroll(self.inner); lay.addWidget(self.sc)
 
     def show_app(self, aid):
@@ -1000,31 +1028,31 @@ class ProductPage(QWidget):
         crumbs.addWidget(lbl("  /  %s  /  %s" % ("All " + a["category"], a["name"]), "small")); crumbs.addStretch(1)
         self.v.addLayout(crumbs)
         self.v.addWidget(lbl(a["name"], "h1"))
-        body = QHBoxLayout(); body.setSpacing(20)
+        body = QHBoxLayout(); body.setSpacing(14)
         # gallery
-        gal = QVBoxLayout(); gal.setSpacing(8)
+        gal = QVBoxLayout(); gal.setSpacing(5)
         self.shots = shots(aid); self.si = 0
-        self.big = ClickLabel(); self.big.setFixedSize(800, 450); self.big.setStyleSheet("background:#000;border-radius:6px"); gal.addWidget(self.big)
-        thumbs = QHBoxLayout(); thumbs.setSpacing(6); self.thumbs = []
+        self.big = ClickLabel(); self.big.setFixedSize(640, 360); self.big.setStyleSheet("background:#000;border-radius:6px"); gal.addWidget(self.big)
+        thumbs = QHBoxLayout(); thumbs.setSpacing(4); self.thumbs = []
         for k, p in enumerate(self.shots):
-            t = ClickLabel(); t.setPixmap(cover_pix(pix(p), 122, 69, 4)); t.setFixedSize(126, 73); t.setCursor(Qt.PointingHandCursor)
+            t = ClickLabel(); t.setPixmap(cover_pix(pix(p), 92, 52, 3)); t.setFixedSize(96, 56); t.setCursor(Qt.PointingHandCursor)
             t.clicked.connect(lambda k=k: self.pick(k)); thumbs.addWidget(t); self.thumbs.append(t)
         thumbs.addStretch(1); gal.addLayout(thumbs)
         self.big.clicked.connect(lambda: self.pick(self.si + 1))
         body.addLayout(gal)
         # side
-        side = QVBoxLayout(); side.setSpacing(10)
+        side = QVBoxLayout(); side.setSpacing(6)
         row = svc.row_of(aid)
         if row["card"] == "portrait":             # 1.1.12: books show the front and the back cover
             pair = QHBoxLayout(); pair.setSpacing(10)
             for sd, cap_t in (("front", "FRONT COVER"), ("back", "BACK COVER")):
                 cc = QVBoxLayout(); cc.setSpacing(3)
-                ci = QLabel(); ci.setPixmap(book_pix(aid, sd, 165, 248, 5)); cc.addWidget(ci); cc.addWidget(lbl(cap_t, "small")); pair.addLayout(cc)
+                ci = QLabel(); ci.setPixmap(book_pix(aid, sd, 130, 195, 5)); cc.addWidget(ci); cc.addWidget(lbl(cap_t, "small")); pair.addLayout(cc)
             pair.addStretch(1); side.addLayout(pair)
         else:
-            cap = QLabel(); cap.setPixmap(capsule_pix(aid, 340, 191, 6)); side.addWidget(cap)
-        tl = lbl(a["tagline"], None, True); tl.setStyleSheet("font-size:13px;color:#c9d6e3"); tl.setFixedWidth(340); side.addWidget(tl)
-        info = QFrame(); info.setObjectName("infobox"); g = QGridLayout(info); g.setContentsMargins(12, 10, 12, 10); g.setVerticalSpacing(5)
+            cap = QLabel(); cap.setPixmap(capsule_pix(aid, 300, 169, 6)); side.addWidget(cap)
+        tl = lbl(a["tagline"], None, True); tl.setStyleSheet("font-size:12px;color:#d3d7d3"); tl.setFixedWidth(300); side.addWidget(tl)
+        info = QFrame(); info.setObjectName("infobox"); g = QGridLayout(info); g.setContentsMargins(10, 6, 10, 6); g.setVerticalSpacing(2)
         inst = (svc.installed.get(aid) or {}).get("version")
         rows = [("CATEGORY", a["category"]), ("GENRE", a["genre"]), ("LATEST VERSION", svc.latest_version(aid)),
                 ("INSTALLED", (inst + ("  \u2B06 UPDATE" if svc.outdated_copies(aid) else "  \u2714 up to date")) if inst else "Not installed"),
@@ -1035,35 +1063,81 @@ class ProductPage(QWidget):
         if lic and not ((a.get("developer") or a.get("publisher")) and "HYPERION" in lic.upper()):
             rows.insert(-2, ("LICENSE", lic))
         for r, (k, val) in enumerate(rows):
-            g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val); vv.setStyleSheet("color:%s;font-size:12px" % ACCENT if k == "SOURCE" else "font-size:12px"); g.addWidget(vv, r, 1)
-        info.setFixedWidth(340); side.addWidget(info); side.addStretch(1)
+            g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
+        info.setFixedWidth(300); side.addWidget(info); side.addStretch(1)
         body.addLayout(side); body.addStretch(1)
         self.v.addLayout(body)
         # buy box
-        box = QFrame(); box.setObjectName("panel"); bl = QVBoxLayout(box); bl.setContentsMargins(20, 16, 20, 16)
+        box = QFrame(); box.setObjectName("panel"); bl = QVBoxLayout(box); bl.setContentsMargins(14, 8, 14, 8); bl.setSpacing(4)
         verb = row.get("verb") or ("Play" if a["category"] == GAMES else "Get")
-        bl.addWidget(lbl("%s %s" % (verb, a["name"]), None)); box.findChildren(QLabel)[0].setStyleSheet("font-size:18px;font-weight:800")
+        bl.addWidget(lbl("%s %s" % (verb, a["name"]), None)); box.findChildren(QLabel)[0].setStyleSheet("font-size:14px;font-weight:800")
         self.bar = ActionBar(self.ui, aid, editions=True); bl.addWidget(self.bar); box.setMaximumWidth(1160)
         self.v.addWidget(box)
         # about
-        about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(20, 16, 20, 16); al.setSpacing(8)
+        about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(14, 10, 14, 10); al.setSpacing(4)
         al.addWidget(lbl("ABOUT THIS " + (row.get("noun") or ("GAME" if a["category"] == GAMES else "APP")), "h2"))
-        d = lbl(a["about"], None, True); d.setStyleSheet("font-size:13px;color:#c9d6e3;line-height:140%"); al.addWidget(d)
-        al.addSpacing(6); al.addWidget(lbl("FEATURES", "h2"))
+        d = lbl(a["about"], None, True); d.setStyleSheet("font-size:12px;color:#d3d7d3;line-height:130%"); al.addWidget(d)
+        ar = a.get("age_rating")        # 3.2: optional catalog age rating (+ descriptor, + collapsible content notice), shown directly under the copyright line
+        self.rating_box = None; self.notice_body = None
+        if isinstance(ar, dict) and ar.get("label"):
+            wrap = QWidget(); wv = QVBoxLayout(wrap); wv.setContentsMargins(0, 2, 0, 0); wv.setSpacing(4)
+            rb = QWidget(); rh = QHBoxLayout(rb); rh.setContentsMargins(0, 0, 0, 0); rh.setSpacing(8)
+            rp = pix(art(aid, ar["image"])) if ar.get("image") else QPixmap()
+            if not rp.isNull():
+                bi = QLabel(); bi.setPixmap(rp.scaled(56, 56, Qt.KeepAspectRatio, Qt.SmoothTransformation)); bi.setFixedSize(56, 56); bi.setStyleSheet("background:transparent"); rh.addWidget(bi, 0, Qt.AlignTop)
+            rc = QVBoxLayout(); rc.setSpacing(0)
+            rt = lbl(ar["label"]); rt.setStyleSheet("font-size:13px;font-weight:800;background:transparent"); rc.addWidget(rt)
+            if ar.get("descriptor"):
+                rd = lbl(ar["descriptor"], None, True); rd.setStyleSheet("font-size:12px;color:#d3d7d3;background:transparent"); rc.addWidget(rd)
+            rs = lbl("Age rating", "small"); rs.setStyleSheet("background:transparent"); rc.addWidget(rs)
+            rh.addLayout(rc, 1); wv.addWidget(rb)
+            nt = ar.get("notice") if isinstance(ar.get("notice"), dict) else {}
+            langs = [(k, nt[k]) for k in ("en", "ro") if isinstance(nt.get(k), str) and nt.get(k).strip()]
+            if langs:
+                self.notice_texts = dict(langs); self.notice_lang = langs[0][0]
+                hdr = QHBoxLayout(); hdr.setContentsMargins(0, 0, 0, 0); hdr.setSpacing(6)
+                self.notice_btn = QPushButton(); self.notice_btn.setObjectName("link"); self.notice_btn.setCursor(Qt.PointingHandCursor)
+                hdr.addWidget(self.notice_btn)
+                self.notice_langs = {}
+                for k, _t in langs:
+                    lb = QPushButton(k.upper()); lb.setCheckable(True); lb.setCursor(Qt.PointingHandCursor)
+                    lb.setStyleSheet("QPushButton{background:%s;border:1px solid %s;border-radius:9px;padding:1px 8px;font-size:10px;color:#d3d7d3}"
+                                     "QPushButton:checked{background:%s;color:#0e0f0e;font-weight:800;border-color:%s}" % (PANEL2, LINE, ACCENT, ACCENT))
+                    lb.clicked.connect(lambda _=False, k=k: self.notice_state(True, k)); hdr.addWidget(lb); self.notice_langs[k] = lb
+                hdr.addStretch(1); wv.addLayout(hdr)
+                self.notice_body = QLabel(); self.notice_body.setWordWrap(True); self.notice_body.setTextFormat(Qt.PlainText)
+                self.notice_body.setStyleSheet("font-size:12px;color:#d3d7d3;background:%s;border:1px solid %s;border-radius:6px;padding:8px 10px" % (BG, LINE))
+                self.notice_body.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+                wv.addWidget(self.notice_body)
+                self.notice_btn.clicked.connect(lambda: self.notice_state(not self.notice_body.isVisible()))
+                self.notice_state(False)
+            al.addWidget(wrap); self.rating_box = wrap
+        al.addSpacing(3); al.addWidget(lbl("FEATURES", "h2"))
         for f in a["features"]:
-            fl = lbl("\u2022  " + f, None, True); fl.setStyleSheet("font-size:13px;color:#c9d6e3"); al.addWidget(fl)
+            fl = lbl("\u2022  " + f, None, True); fl.setStyleSheet("font-size:12px;color:#d3d7d3"); al.addWidget(fl)
         n = svc.notes(aid)
         if n:
-            al.addSpacing(6); al.addWidget(lbl("WHAT'S NEW IN %s" % svc.latest_version(aid), "h2")); nl = lbl(n, "muted", True); al.addWidget(nl)
+            al.addSpacing(3); al.addWidget(lbl("WHAT'S NEW IN %s" % svc.latest_version(aid), "h2")); nl = lbl(n, "muted", True); al.addWidget(nl)
         about.setMaximumWidth(1160); self.v.addWidget(about)
         self.v.addStretch(1)
         self.pick(0); self.sc.verticalScrollBar().setValue(0)
+
+    def notice_state(self, open_, lang=None):
+        """3.2: collapsed by default; EN/RO toggle (only the languages the catalog provides)"""
+        if self.notice_body is None:
+            return
+        if lang:
+            self.notice_lang = lang
+        self.notice_body.setText(self.notice_texts[self.notice_lang]); self.notice_body.setVisible(bool(open_))
+        for k, b in self.notice_langs.items():
+            b.setChecked(k == self.notice_lang); b.setVisible(bool(open_) and len(self.notice_langs) > 1)
+        self.notice_btn.setText("%s  CONTENT NOTICE" % ("\u25BC" if open_ else "\u25B6"))
 
     def pick(self, k):
         if not self.shots:
             return
         self.si = k % len(self.shots)
-        p = pix(self.shots[self.si]).scaled(800, 450, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        p = pix(self.shots[self.si]).scaled(640, 360, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         self.big.setAlignment(Qt.AlignCenter); self.big.setPixmap(p)
         for i, t in enumerate(self.thumbs):
             t.setStyleSheet("border:2px solid %s;border-radius:5px" % (ACCENT if i == self.si else "transparent"))
@@ -1087,11 +1161,11 @@ class LibraryPage(QWidget):
         super().__init__()
         self.ui = ui; self.aid = None; self.bar = None
         h = QHBoxLayout(self); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0)
-        side = QWidget(); side.setObjectName("libside"); side.setFixedWidth(270); side.setStyleSheet("#libside{background:%s}" % BG2); sv = QVBoxLayout(side); sv.setContentsMargins(10, 12, 10, 10)
+        side = QWidget(); side.setObjectName("libside"); side.setFixedWidth(228); side.setStyleSheet("#libside{background:%s}" % BG2); sv = QVBoxLayout(side); sv.setContentsMargins(8, 8, 8, 8); sv.setSpacing(4)
         self.filter = QLineEdit(); self.filter.setPlaceholderText("Search your library"); self.filter.textChanged.connect(self.fill); sv.addWidget(self.filter)
         self.kind = "ALL"; self.chips = {}; self.chip_box = QHBoxLayout(); self.chip_box.setSpacing(4); sv.addLayout(self.chip_box)
         self.make_chips()
-        self.list = QListWidget(); self.list.setIconSize(QSize(24, 24)); self.list.currentItemChanged.connect(self.on_pick); sv.addWidget(self.list, 1)
+        self.list = QListWidget(); self.list.setIconSize(QSize(20, 20)); self.list.currentItemChanged.connect(self.on_pick); sv.addWidget(self.list, 1)
         h.addWidget(side)
         self.detail = QWidget(); self.dv = QVBoxLayout(self.detail); self.dv.setContentsMargins(0, 0, 0, 0); self.dv.setSpacing(0)
         h.addWidget(self.detail, 1)
@@ -1105,8 +1179,8 @@ class LibraryPage(QWidget):
             self.kind = "ALL"
         for rid, text in [("ALL", "All")] + [(r["id"], r["label"].split(" ")[0]) for r in rows]:
             b = QPushButton(text); b.setObjectName("chip"); b.setCheckable(True); b.setChecked(rid == self.kind); b.setCursor(Qt.PointingHandCursor)
-            b.setStyleSheet("QPushButton#chip{background:%s;border:1px solid %s;border-radius:10px;padding:3px 9px;font-size:11px;color:#c9d6e3}"
-                            "QPushButton#chip:checked{background:%s;color:#0e1319;font-weight:800}" % (PANEL, LINE, ACCENT))
+            b.setStyleSheet("QPushButton#chip{background:%s;border:1px solid %s;border-radius:9px;padding:1px 7px;font-size:10px;color:#d3d7d3}"
+                            "QPushButton#chip:checked{background:%s;color:#0e0f0e;font-weight:800}" % (PANEL, LINE, ACCENT))
             b.clicked.connect(lambda _=False, rid=rid: self.set_kind(rid)); self.chip_box.addWidget(b); self.chips[rid] = b
         self.chip_box.addStretch(1)
 
@@ -1128,15 +1202,15 @@ class LibraryPage(QWidget):
                 continue
             pins = self.ui.svc.library_pinned(); ids.sort(key=lambda x: (0 if x in pins else 1, pins.index(x) if x in pins else 0))
             hdr = QListWidgetItem("%s  (%d)" % (title, len(ids))); hdr.setFlags(Qt.NoItemFlags); f = hdr.font(); f.setBold(True); f.setPointSize(8); hdr.setFont(f)
-            hdr.setForeground(QColor("#6f8396")); self.list.addItem(hdr)
+            hdr.setForeground(QColor("#7d847d")); self.list.addItem(hdr)
             for aid in ids:
                 a = self.ui.svc.catalog[aid]; st = self.ui.svc.status(aid)
                 suffix = {"playing": "  \u2013 Playing", "update": "  \u2B06 UPDATE", "downloading": "  \u2013 Downloading", "paused": "  \u2013 Paused", "installing": "  \u2013 Installing", "queued": "  \u2013 Queued"}.get(st, "")
                 it = QListWidgetItem(QIcon(art(aid, "icon.png")), a["name"] + ("  \u2022 NEW" if self.ui.svc.is_new(aid) else "") + suffix); it.setData(Qt.UserRole, aid)
                 if st in ("play", "playing", "update"):
-                    it.setForeground(QColor({"playing": "#9be57c", "update": ORANGE}.get(st, FG)))
+                    it.setForeground(QColor({"playing": "#86d36a", "update": ORANGE}.get(st, FG)))
                 else:
-                    it.setForeground(QColor("#6f8396"))
+                    it.setForeground(QColor("#7d847d"))
                 self.list.addItem(it)
                 if aid == cur:
                     self.list.setCurrentItem(it)
@@ -1155,26 +1229,26 @@ class LibraryPage(QWidget):
     def show_app(self, aid):
         self.aid = aid; svc = self.ui.svc; a = svc.catalog[aid]
         clear_layout(self.dv)
-        head = QLabel(); head.setFixedHeight(300); head.setScaledContents(False)
+        head = QLabel(); head.setFixedHeight(170); head.setScaledContents(False)
         self._head = head; head.resizeEvent = lambda e: self._paint_head()
         self.dv.addWidget(head)
-        bar = QFrame(); bar.setObjectName("libbar"); bar.setStyleSheet("#libbar{background:%s;border-bottom:1px solid %s}" % (PANEL, LINE)); bl = QHBoxLayout(bar); bl.setContentsMargins(28, 14, 28, 14)
+        bar = QFrame(); bar.setObjectName("libbar"); bar.setStyleSheet("#libbar{background:%s;border-bottom:1px solid %s}" % (PANEL, LINE)); bl = QHBoxLayout(bar); bl.setContentsMargins(20, 8, 20, 8)
         self.bar = ActionBar(self.ui, aid); bl.addWidget(self.bar, 1)
         self.dv.addWidget(bar)
-        stats = QHBoxLayout(); stats.setContentsMargins(28, 16, 28, 0); stats.setSpacing(36)
+        stats = QHBoxLayout(); stats.setContentsMargins(20, 8, 20, 0); stats.setSpacing(26)
         self.stat_labels = {}
         book = svc.row_of(aid)["card"] == "portrait"
         for k in ("PLAY TIME", "LAST PLAYED", "INSTALLED", "LATEST", "LOCATION"):
             shown = {"PLAY TIME": "READING TIME", "LAST PLAYED": "LAST READ"}.get(k, k) if book else k
             col = QVBoxLayout(); col.setSpacing(2); col.addWidget(lbl(shown, "small")); vv = lbl(""); vv.setStyleSheet("font-weight:700"); col.addWidget(vv); self.stat_labels[k] = vv; stats.addLayout(col)
         stats.addStretch(1); self.dv.addLayout(stats)
-        links = QHBoxLayout(); links.setContentsMargins(24, 10, 28, 0)
+        links = QHBoxLayout(); links.setContentsMargins(16, 4, 20, 0)
         sp = QPushButton("Store page"); sp.setObjectName("link"); sp.clicked.connect(lambda: self.ui.open_product(aid)); links.addWidget(sp)
         of = QPushButton("Open install folder"); of.setObjectName("link"); of.clicked.connect(self.open_folder); links.addWidget(of); links.addStretch(1)
         self.dv.addLayout(links)
-        strip = QHBoxLayout(); strip.setContentsMargins(28, 14, 28, 0); strip.setSpacing(10)
+        strip = QHBoxLayout(); strip.setContentsMargins(20, 8, 20, 0); strip.setSpacing(8)
         for p in shots(aid)[:5]:
-            t = QLabel(); t.setPixmap(cover_pix(pix(p), 200, 113, 5)); strip.addWidget(t)
+            t = QLabel(); t.setPixmap(cover_pix(pix(p), 168, 95, 4)); strip.addWidget(t)
         strip.addStretch(1); self.dv.addLayout(strip)
         self.dv.addStretch(1)
         self.refresh_stats()
@@ -1186,10 +1260,10 @@ class LibraryPage(QWidget):
         head = self._head; w, h = max(head.width(), 400), head.height(); a = self.ui.svc.catalog[self.aid]
         out = hero_pix(self.aid, w, h)
         qp = QPainter(out); qp.setRenderHint(QPainter.Antialiasing)
-        g = QLinearGradient(0, h * 0.35, 0, h); g.setColorAt(0, QColor(0, 0, 0, 0)); g.setColorAt(1, QColor(10, 14, 20, 235)); qp.fillRect(0, 0, w, h, g)
-        qp.drawPixmap(28, h - 108, pix(art(self.aid, "icon.png")).scaled(80, 80, Qt.KeepAspectRatio, Qt.SmoothTransformation))
-        f = QFont("Segoe UI", 28); f.setWeight(QFont.Black); qp.setFont(f); qp.setPen(QColor(FG)); qp.drawText(124, h - 52, a["name"])
-        f = QFont("Segoe UI", 11); qp.setFont(f); qp.setPen(QColor("#c9d6e3")); qp.drawText(126, h - 26, a["genre"])
+        g = QLinearGradient(0, h * 0.35, 0, h); g.setColorAt(0, QColor(0, 0, 0, 0)); g.setColorAt(1, QColor(14, 15, 14, 235)); qp.fillRect(0, 0, w, h, g)
+        qp.drawPixmap(20, h - 76, pix(art(self.aid, "icon.png")).scaled(56, 56, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        f = QFont("Segoe UI", 20); f.setWeight(QFont.Black); qp.setFont(f); qp.setPen(QColor(FG)); qp.drawText(88, h - 40, a["name"])
+        f = QFont("Segoe UI", 10); qp.setFont(f); qp.setPen(QColor("#d3d7d3")); qp.drawText(90, h - 20, a["genre"])
         qp.end(); head.setPixmap(out)
 
     def refresh_stats(self):
@@ -1225,7 +1299,7 @@ class DownloadsPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(36, 24, 36, 30); self.v.setSpacing(12)
+        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(20, 10, 20, 14); self.v.setSpacing(12)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(scroll(inner))
         self.rows = {}; self.sig = None
 
@@ -1246,7 +1320,7 @@ class DownloadsPage(QWidget):
                 row = QFrame(); row.setObjectName("panel"); h = QHBoxLayout(row); h.setContentsMargins(14, 12, 14, 12); h.setSpacing(14)
                 im = QLabel(); im.setPixmap(capsule_pix(j.app_id, 178, 100, 5)); h.addWidget(im)
                 col = QVBoxLayout(); t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:15px"); col.addWidget(t)
-                bar = QProgressBar(); bar.setRange(0, 1000); bar.setTextVisible(False); bar.setFixedHeight(10); col.addWidget(bar)
+                bar = QProgressBar(); bar.setRange(0, 1000); bar.setTextVisible(False); bar.setFixedHeight(8); col.addWidget(bar)
                 info = lbl("", "small", True); col.addWidget(info); h.addLayout(col, 1)
                 if j.state != "done":
                     ab = ActionBar(self.ui, j.app_id, big=False); ab.bar.hide(); ab.info.hide(); ab.setFixedWidth(330); h.addWidget(ab)
@@ -1268,7 +1342,7 @@ class UpdatesPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(36, 24, 36, 30); self.v.setSpacing(12)
+        inner = QWidget(); self.v = QVBoxLayout(inner); self.v.setContentsMargins(20, 10, 20, 14); self.v.setSpacing(12)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(scroll(inner)); self.sig = None
 
     def refresh(self):
@@ -1300,12 +1374,12 @@ class UpdatesPage(QWidget):
             cat += "  \u00b7  could not refresh (%s), using the last saved catalog" % svc.catalog_error
         cl = lbl(cat, "small", True); self.v.addWidget(cl)
         if cm and time.time() - cm[1] < 600:
-            ok = lbl("\u2714  " + cm[0], None, True); ok.setStyleSheet("color:#9be57c;font-weight:800"); self.v.addWidget(ok)
+            ok = lbl("\u2714  " + cm[0], None, True); ok.setStyleSheet("color:#86d36a;font-weight:800"); self.v.addWidget(ok)
         for aid, err in sorted(svc.check_errors.items()):
             w = lbl("\u26A0  Could not check %s (%s). It is NOT shown as up to date." % (svc.catalog[aid]["name"], err), "small", True)
             w.setStyleSheet("color:%s" % ORANGE); self.v.addWidget(w)
         t = lbl(("%d update%s available" % (len(ups), "" if len(ups) == 1 else "s")) if ups else "\u2714  Everything installed is up to date")
-        t.setStyleSheet("font-size:15px;font-weight:800;color:%s" % (ORANGE if ups else "#9be57c")); self.v.addWidget(t)
+        t.setStyleSheet("font-size:15px;font-weight:800;color:%s" % (ORANGE if ups else "#86d36a")); self.v.addWidget(t)
         others = [a for a in svc.catalog if a in svc.installed and a not in ups]
         for aid in ups + others:
             a = svc.catalog[aid]; inf = svc.installed.get(aid) or {}
@@ -1328,7 +1402,7 @@ class UpdatesPage(QWidget):
                 else:
                     h.addWidget(ab)
             else:
-                ok = lbl("\u2714 Up to date", "small"); ok.setStyleSheet("color:#9be57c;font-weight:700"); h.addWidget(ok)
+                ok = lbl("\u2714 Up to date", "small"); ok.setStyleSheet("color:#86d36a;font-weight:700"); h.addWidget(ok)
             self.v.addWidget(row)
         self.v.addStretch(1)
 
@@ -1337,17 +1411,17 @@ class ConnectPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(36, 24, 36, 30); v.setSpacing(14)
-        top = QFrame(); top.setObjectName("panel"); top.setStyleSheet("#panel{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #13283a,stop:1 #15202b);border:1px solid #24435e;border-radius:10px}")
-        th = QHBoxLayout(top); th.setContentsMargins(26, 22, 26, 22)
+        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(14)
+        top = QFrame(); top.setObjectName("panel"); top.setStyleSheet("#panel{background:#161816;border:1px solid #2c302c;border-radius:10px}")
+        th = QHBoxLayout(top); th.setContentsMargins(18, 12, 18, 12)
         col = QVBoxLayout()
-        t = lbl("EX CONNECT"); t.setStyleSheet("font-size:30px;font-weight:900;letter-spacing:3px;background:transparent"); col.addWidget(t)
+        t = lbl("EX CONNECT"); t.setStyleSheet("font-size:22px;font-weight:900;letter-spacing:2px;background:transparent"); col.addWidget(t)
         s = lbl("The service inside HYPERION DIGITAL EX that installs, updates and launches every EX app and game, right here.", "muted", True); s.setStyleSheet("background:transparent;color:%s" % MUTED); col.addWidget(s)
         self.state = lbl(""); self.state.setStyleSheet("font-size:16px;font-weight:800;background:transparent"); col.addWidget(self.state)
         th.addLayout(col, 1)
         self.stats = {}
         for k in ("CONNECTED APPS", "AVAILABLE", "DOWNLOADS", "PLAYING"):
-            c = QVBoxLayout(); n = lbl("0"); n.setStyleSheet("font-size:34px;font-weight:900;color:%s;background:transparent" % ACCENT); n.setAlignment(Qt.AlignCenter)
+            c = QVBoxLayout(); n = lbl("0"); n.setStyleSheet("font-size:26px;font-weight:900;color:%s;background:transparent" % ACCENT); n.setAlignment(Qt.AlignCenter)
             c.addWidget(n); kk = lbl(k, "small"); kk.setAlignment(Qt.AlignCenter); kk.setStyleSheet("background:transparent;color:%s" % MUTED); c.addWidget(kk); th.addSpacing(18); th.addLayout(c); self.stats[k] = n
         v.addWidget(top)
         btns = QHBoxLayout()
@@ -1364,7 +1438,7 @@ class ConnectPage(QWidget):
         svc = self.ui.svc
         on = svc.online
         self.state.setText({True: "\u25CF  Online  ·  connected to the Teobokki release channel", False: "\u25CF  Offline  ·  installed apps still play; downloads resume when you are back", None: "\u25CF  Connecting…"}[on])
-        self.state.setStyleSheet("font-size:15px;font-weight:800;background:transparent;color:%s" % {True: "#9be57c", False: "#f29a9a", None: ORANGE}[on])
+        self.state.setStyleSheet("font-size:15px;font-weight:800;background:transparent;color:%s" % {True: "#86d36a", False: "#f29a9a", None: ORANGE}[on])
         self.stats["CONNECTED APPS"].setText(str(svc.connected_count())); self.stats["AVAILABLE"].setText(str(len(svc.catalog)))
         self.stats["DOWNLOADS"].setText(str(len([j for j in svc.jobs if j.state not in ("done", "cancelled")]))); self.stats["PLAYING"].setText(str(len(svc.running)))
         clear_layout(self.table)
@@ -1377,7 +1451,7 @@ class ConnectPage(QWidget):
             self.table.addWidget(lbl(inf.get("version", "—")), r, 2); self.table.addWidget(lbl(svc.latest_version(a["id"])), r, 3)
             self.table.addWidget(lbl(inf.get("source", "Not installed"), "muted"), r, 4)
             st = svc.status(a["id"]); s = lbl({"play": "\u25CF Connected", "playing": "\u25B6 Playing", "update": "\u2B06 Update available", "install": "Available"}.get(st, st.capitalize()))
-            s.setStyleSheet("font-weight:700;color:%s" % {"play": "#9be57c", "playing": "#9be57c", "update": ACCENT, "install": MUTED}.get(st, ORANGE)); self.table.addWidget(s, r, 5)
+            s.setStyleSheet("font-weight:700;color:%s" % {"play": "#86d36a", "playing": "#86d36a", "update": ACCENT, "install": MUTED}.get(st, ORANGE)); self.table.addWidget(s, r, 5)
         self.table.setColumnStretch(4, 1)
         syn = time.strftime("%d %b %Y %H:%M", time.localtime(svc.synced_at)) if svc.synced_at else "never"
         self.details.setText("Catalog synced: %s  ·  Library folder: %s  ·  Install method: %s  ·  Downloads: %s" % (
@@ -1388,7 +1462,7 @@ class SettingsPage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui; svc = ui.svc
-        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(36, 24, 36, 30); v.setSpacing(12)
+        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(12)
         v.addWidget(lbl("SETTINGS", "h2"))
         p = QFrame(); p.setObjectName("panel"); pl = QVBoxLayout(p); pl.setContentsMargins(20, 16, 20, 16); pl.setSpacing(10)
         pl.addWidget(lbl("Library folder (EX CONNECT zip installs)", None))
@@ -1497,7 +1571,7 @@ class Profile:
 def default_avatar(name, s=256):
     out = QPixmap(s, s); out.fill(Qt.transparent)
     qp = QPainter(out); qp.setRenderHint(QPainter.Antialiasing)
-    g = QLinearGradient(0, 0, s, s); g.setColorAt(0, QColor("#1f6fd1")); g.setColorAt(1, QColor("#6a2bd9")); qp.fillRect(0, 0, s, s, g)
+    g = QLinearGradient(0, 0, s, s); g.setColorAt(0, QColor("#2b6a1a")); g.setColorAt(1, QColor("#50af32")); qp.fillRect(0, 0, s, s, g)
     f = QFont("Segoe UI", int(s * 0.36)); f.setWeight(QFont.Black); qp.setFont(f); qp.setPen(QColor("#ffffff"))
     ini = "".join(w[0] for w in (name or "?").split()[:2]).upper() or "?"
     qp.drawText(QRectF(0, 0, s, s), Qt.AlignCenter, ini); qp.end()
@@ -1614,7 +1688,7 @@ class ProfilePage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
-        self.inner = QWidget(); self.v = QVBoxLayout(self.inner); self.v.setContentsMargins(36, 24, 36, 30); self.v.setSpacing(18)
+        self.inner = QWidget(); self.v = QVBoxLayout(self.inner); self.v.setContentsMargins(20, 10, 20, 14); self.v.setSpacing(18)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(scroll(self.inner))
         self._sig = None
 
@@ -1627,19 +1701,19 @@ class ProfilePage(QWidget):
         if sig == self._sig:
             return
         self._sig = sig; clear_layout(self.v)
-        head = QFrame(); head.setObjectName("card"); hl = QHBoxLayout(head); hl.setContentsMargins(28, 26, 28, 26); hl.setSpacing(28)
+        head = QFrame(); head.setObjectName("card"); hl = QHBoxLayout(head); hl.setContentsMargins(18, 14, 18, 14); hl.setSpacing(28)
         av = QLabel(); av.setPixmap(pr.avatar(176)); hl.addWidget(av, 0, Qt.AlignTop)
         col = QVBoxLayout(); col.setSpacing(6)
         k = lbl("EX PROFILE"); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:12px" % ACCENT); col.addWidget(k)
-        n = lbl(pr.data.get("name", "")); n.setStyleSheet("background:transparent;font-size:34px;font-weight:900"); col.addWidget(n)
+        n = lbl(pr.data.get("name", "")); n.setStyleSheet("background:transparent;font-size:26px;font-weight:900"); col.addWidget(n)
         on = svc.online
         b = lbl("\u25CF  EX CONNECT  \u00b7  %s" % {True: "Online", False: "Offline", None: "Connecting"}[on])
-        b.setStyleSheet("background:%s;color:#0e1319;font-weight:800;font-size:11px;border-radius:10px;padding:3px 12px" % ("#6fbf2a" if on else (ORANGE if on is None else MUTED)))
+        b.setStyleSheet("background:%s;color:#0e0f0e;font-weight:800;font-size:11px;border-radius:10px;padding:3px 12px" % ("#50af32" if on else (ORANGE if on is None else MUTED)))
         b.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed); br = QHBoxLayout(); br.addWidget(b); br.addStretch(1); col.addLayout(br)
         col.addWidget(lbl("Member since %s" % pr.data.get("member_since", ""), "muted"))
         bio = pr.data.get("bio", "").strip()
         if bio:
-            bl = lbl(bio, None, True); bl.setStyleSheet("background:transparent;font-size:14px;color:#dbe6f0"); bl.setMaximumWidth(640); col.addWidget(bl)
+            bl = lbl(bio, None, True); bl.setStyleSheet("background:transparent;font-size:14px;color:#e2e5e2"); bl.setMaximumWidth(640); col.addWidget(bl)
         col.addStretch(1)
         eb = QPushButton("EDIT PROFILE"); eb.setObjectName("primary"); eb.setCursor(Qt.PointingHandCursor); eb.clicked.connect(self.ui.edit_profile)
         er = QHBoxLayout(); er.addWidget(eb); er.addStretch(1); col.addLayout(er)
@@ -1717,9 +1791,9 @@ class UpdateDialog(QDialog):
         top.addLayout(col, 1); v.addLayout(top)
         nb = QFrame(); nb.setObjectName("infobox"); nl = QVBoxLayout(nb); nl.setContentsMargins(14, 10, 14, 12)
         nl.addWidget(lbl("WHAT'S NEW", "small"))
-        n = lbl(lj.get("notes") or "Improvements and fixes.", None, True); n.setStyleSheet("font-size:13px;color:#c9d6e3"); nl.addWidget(n)
+        n = lbl(lj.get("notes") or "Improvements and fixes.", None, True); n.setStyleSheet("font-size:13px;color:#d3d7d3"); nl.addWidget(n)
         v.addWidget(nb)
-        self.bar = QProgressBar(); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(10); self.bar.hide(); v.addWidget(self.bar)
+        self.bar = QProgressBar(); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(8); self.bar.hide(); v.addWidget(self.bar)
         self.info = lbl("", "small", True); self.info.hide(); v.addWidget(self.info)
         row = QHBoxLayout(); row.addStretch(1)
         self.later = QPushButton("Later"); self.later.setObjectName("ghost"); self.later.setMinimumWidth(110); self.later.clicked.connect(self.on_later); row.addWidget(self.later)
@@ -1848,9 +1922,9 @@ class Main(QMainWindow):
         root = QWidget(); root.setObjectName("root"); self.setCentralWidget(root)
         v = QVBoxLayout(root); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(0)
         # top bar
-        top = QFrame(); top.setObjectName("topbar"); top.setFixedHeight(64); th = QHBoxLayout(top); th.setContentsMargins(12, 0, 12, 0); th.setSpacing(2)
-        logo = QLabel(); logo.setPixmap(QPixmap(res("assets", "icon256.png")).scaled(46, 46, Qt.KeepAspectRatio, Qt.SmoothTransformation)); th.addWidget(logo)
-        th.addSpacing(6); th.addWidget(lbl("HYPERION", "brand")); th.addWidget(lbl("DIGITAL EX", "brandsub")); th.addSpacing(14)
+        top = QFrame(); top.setObjectName("topbar"); top.setFixedHeight(42); th = QHBoxLayout(top); th.setContentsMargins(8, 0, 8, 0); th.setSpacing(1)
+        logo = QLabel(); logo.setPixmap(QPixmap(res("assets", "icon256.png")).scaled(30, 30, Qt.KeepAspectRatio, Qt.SmoothTransformation)); th.addWidget(logo)
+        th.addSpacing(4); th.addWidget(lbl("HYPERION", "brand")); th.addWidget(lbl("DIGITAL EX", "brandsub")); th.addSpacing(10)
         self.navs = {}
         for key, t in (("store", "STORE"), ("library", "LIBRARY"), ("downloads", "DOWNLOADS"), ("connect", "EX CONNECT")):
             b = QPushButton(t); b.setObjectName("nav"); b.setCursor(Qt.PointingHandCursor); b.clicked.connect(lambda _=False, k=key: self.go(k)); th.addWidget(b); self.navs[key] = b
@@ -1867,7 +1941,7 @@ class Main(QMainWindow):
         gear = QPushButton("SETTINGS"); gear.setObjectName("nav"); gear.setToolTip("Settings"); gear.clicked.connect(lambda: self.go("settings")); th.addWidget(gear)
         self.navs["settings"] = gear
         self.avbtn = QToolButton(); self.avbtn.setCursor(Qt.PointingHandCursor); self.avbtn.setToolTip("Open EX PROFILE"); self.avbtn.setAutoRaise(True)
-        self.avbtn.setIconSize(QSize(30, 30)); self.avbtn.setStyleSheet("QToolButton{border:none;background:transparent;padding:0 2px}")
+        self.avbtn.setIconSize(QSize(24, 24)); self.avbtn.setStyleSheet("QToolButton{border:none;background:transparent;padding:0 2px}")
         self.avbtn.clicked.connect(lambda: self.go("profile")); th.addWidget(self.avbtn); self.update_avatar_btn()
         for b in list(self.navs.values()) + [self.gu]:
             fit(b)
@@ -1877,7 +1951,7 @@ class Main(QMainWindow):
         for p in self.pages.values():
             self.stack.addWidget(p)
         # footer
-        foot = QFrame(); foot.setObjectName("footer"); foot.setFixedHeight(30); fh = QHBoxLayout(foot); fh.setContentsMargins(16, 0, 16, 0)
+        foot = QFrame(); foot.setObjectName("footer"); foot.setFixedHeight(24); fh = QHBoxLayout(foot); fh.setContentsMargins(16, 0, 16, 0)
         self.footl = lbl("", "small"); fh.addWidget(self.footl, 1); fh.addWidget(lbl(COPYRIGHT + " · v" + APP_VERSION, "small"))
         v.addWidget(foot)
         self.go("store")
@@ -2097,6 +2171,7 @@ class Main(QMainWindow):
         self.footl.setText(t)
 
     def on_tick(self):
+        self.update_gu_badge()          # 3.2: keep the Updates (n) count current (it only refreshed on a few events before and could stay blank)
         if self.svc.running:
             self.refresh_light()
             if self.stack.currentWidget() is self.pages["library"]:
@@ -2120,7 +2195,7 @@ class Main(QMainWindow):
         t = getattr(self, "_toast", None)
         if t is None:
             t = self._toast = QLabel(self); t.setAlignment(Qt.AlignCenter)
-            t.setStyleSheet("background:#1d6b2c;color:#ffffff;font-weight:800;font-size:14px;border:1px solid #6fbf2a;border-radius:8px;padding:10px 22px")
+            t.setStyleSheet("background:#2a6a1a;color:#ffffff;font-weight:800;font-size:14px;border:1px solid #50af32;border-radius:8px;padding:10px 22px")
         t.setText("\u2714  " + text); t.adjustSize()
         t.move((self.width() - t.width()) // 2, self.height() - t.height() - 56); t.show(); t.raise_()
         QTimer.singleShot(ms, t.hide)
@@ -2141,8 +2216,10 @@ class Main(QMainWindow):
     def update_gu_badge(self):
         if self.gu_busy:
             return
-        n = len(self.updates_list())
-        self.gu.setText("UPDATES (%d)" % n if n else "UPDATES"); fit(self.gu)
+        n = len(self.updates_list()); txt = "UPDATES (%d)" % n if n else "UPDATES"
+        if self.gu.text() == txt:
+            return
+        self.gu.setText(txt); fit(self.gu)
         self.gu.setStyleSheet("QPushButton{color:%s}" % ORANGE if n else "")
 
     def _gu_spin(self):
@@ -2167,7 +2244,7 @@ class Main(QMainWindow):
         if svc.online is False:
             v.addWidget(lbl("Offline: could not reach the release channel. Try again when you are connected.", "muted", True))
         elif not ups:
-            ok = lbl("\u2714  All games and apps are up to date"); ok.setStyleSheet("font-size:15px;font-weight:800;color:#9be57c"); v.addWidget(ok)
+            ok = lbl("\u2714  All games and apps are up to date"); ok.setStyleSheet("font-size:15px;font-weight:800;color:#86d36a"); v.addWidget(ok)
         else:
             t = lbl("%d update%s available" % (len(ups), "" if len(ups) == 1 else "s")); t.setStyleSheet("font-size:15px;font-weight:800;color:%s" % ORANGE); v.addWidget(t)
             for aid in ups:
@@ -2244,7 +2321,60 @@ def smoke(win, out_dir, phase):
     steps = []
     def at(t, f):
         steps.append((t, f))
-    if phase == "gu":
+    if phase == "compact":
+        # layout comparison shots: Home top / scrolled / bottom, Library, one app page (HDX_SMOKE=compact)
+        pre = os.environ.get("HDX_SHOT_PREFIX", "")
+        at(1000, lambda: (win.resize(1440, 900), win.go("store")))
+        def sc(y):
+            win.pages["store"].sc.verticalScrollBar().setValue(y)
+        def info():
+            st = win.pages["store"]; sp = st.spotlight; fc = st.featured
+            L("home content h", st.sc.widget().height(), "spotlight h", sp.height(), "featured h", fc.height(), "viewport h", st.sc.viewport().height(),
+              "cards", len(st.cards), "first card size", st.cards[0].width(), st.cards[0].height() if st.cards else 0, "topbar h", win.findChild(QFrame, "topbar").height())
+        at(10000, lambda: (info(), shot(pre + "home_top.png")))
+        at(10600, lambda: (sc(620), shot(pre + "home_scrolled.png")))
+        at(11200, lambda: (sc(99999), shot(pre + "home_bottom.png")))
+        at(11800, lambda: win.open_library(os.environ.get("HDX_SMOKE_APP", "age-of-chics")))
+        at(13000, lambda: shot(pre + "library.png"))
+        at(13600, lambda: win.open_product(os.environ.get("HDX_SMOKE_APP", "age-of-chics")))
+        at(15000, lambda: (L("product content h", win.pages["product"].sc.widget().height()), shot(pre + "app_page.png")))
+        def rating():
+            aid = os.environ.get("HDX_SMOKE_APP", "age-of-chics"); t = win.svc.catalog[aid]
+            L("live catalog has age_rating:", bool(t.get("age_rating")))
+            if os.environ.get("HDX_SMOKE_CATALOG_JSON"):     # use the local (unpushed) catalog entry for this title
+                import json as _j
+                for tt in _j.load(open(os.environ["HDX_SMOKE_CATALOG_JSON"], encoding="utf-8"))["titles"]:
+                    if tt["id"] == aid and tt.get("age_rating"):
+                        t["age_rating"] = None; t["_local_rating"] = tt["age_rating"]
+            if t.get("_local_rating"):
+                import shutil
+                d = os.path.join(win.svc.cat_dir, "art", aid); os.makedirs(d, exist_ok=True)
+                shutil.copy(res("assets", "apps", aid, t["_local_rating"]["image"]), os.path.join(d, t["_local_rating"]["image"]))
+                t["age_rating"] = t["_local_rating"]; L("using local catalog age_rating for", aid)
+            if not t.get("age_rating"):       # live catalog doesn't carry the field yet: inject the same entry locally for the screenshot
+                import shutil
+                d = os.path.join(win.svc.cat_dir, "art", aid); os.makedirs(d, exist_ok=True)
+                shutil.copy(res("assets", "apps", aid, "rating_pear18.png"), os.path.join(d, "rating_pear18.png"))
+                t["age_rating"] = {"label": "PEAR 18", "image": "rating_pear18.png"}
+                L("injected age_rating locally")
+            win.pages["product"].show_app(aid)
+            rb = win.pages["product"].rating_box
+            pg = win.pages["product"]
+            def view(name, open_=None, lang=None):
+                if open_ is not None:
+                    pg.notice_state(open_, lang)
+                QTimer.singleShot(300, lambda: (pg.sc.ensureWidgetVisible(rb, 0, 330), QTimer.singleShot(300, lambda: shot(pre + name))))
+            QTimer.singleShot(500, lambda: view("app_page_rating.png"))
+            if pg.notice_body is not None:
+                QTimer.singleShot(1800, lambda: view("app_page_notice_en.png", True, "en"))
+                QTimer.singleShot(3100, lambda: view("app_page_notice_ro.png", True, "ro"))
+        def updates_shot():
+            win.go("store"); win.pages["store"].sc.verticalScrollBar().setValue(0)
+            QTimer.singleShot(500, lambda: (L("updates button text:", win.gu.text(), "n=", len(win.updates_list())), shot(pre + "home_updates_count.png")))
+        at(16200, rating)
+        at(21200, updates_shot)
+        at(22500, lambda: win.close())
+    elif phase == "gu":
         def comp(name):
             base = win.grab(); p = win.gu_panel
             if p and p.isVisible():
@@ -2550,7 +2680,7 @@ def main():
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication(sys.argv); app.setApplicationName(APP_NAME); app.setOrganizationName(PUBLISHER)
     app.setStyle("Fusion"); app.setStyleSheet(QSS); app.setWindowIcon(QIcon(res("assets", "icon.ico")))
-    f = QFont("Segoe UI", 10); f.setFamilies(["Segoe UI", "Yu Gothic UI", "Meiryo", "MS Gothic", "Arial"]); app.setFont(f)
+    f = QFont("Segoe UI", 9); f.setFamilies(["Segoe UI", "Yu Gothic UI", "Meiryo", "MS Gothic", "Arial"]); app.setFont(f)
     if xc.WIN:
         try:
             import ctypes
