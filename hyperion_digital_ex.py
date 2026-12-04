@@ -1077,17 +1077,41 @@ class ProductPage(QWidget):
         about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(14, 10, 14, 10); al.setSpacing(4)
         al.addWidget(lbl("ABOUT THIS " + (row.get("noun") or ("GAME" if a["category"] == GAMES else "APP")), "h2"))
         d = lbl(a["about"], None, True); d.setStyleSheet("font-size:12px;color:#d3d7d3;line-height:130%"); al.addWidget(d)
-        ar = a.get("age_rating")        # 3.2: optional catalog age rating, shown small directly under the copyright line
-        self.rating_box = None
+        ar = a.get("age_rating")        # 3.2: optional catalog age rating (+ descriptor, + collapsible content notice), shown directly under the copyright line
+        self.rating_box = None; self.notice_body = None
         if isinstance(ar, dict) and ar.get("label"):
-            rb = QWidget(); rh = QHBoxLayout(rb); rh.setContentsMargins(0, 2, 0, 0); rh.setSpacing(8)
+            wrap = QWidget(); wv = QVBoxLayout(wrap); wv.setContentsMargins(0, 2, 0, 0); wv.setSpacing(4)
+            rb = QWidget(); rh = QHBoxLayout(rb); rh.setContentsMargins(0, 0, 0, 0); rh.setSpacing(8)
             rp = pix(art(aid, ar["image"])) if ar.get("image") else QPixmap()
             if not rp.isNull():
-                bi = QLabel(); bi.setPixmap(rp.scaled(56, 56, Qt.KeepAspectRatio, Qt.SmoothTransformation)); bi.setFixedSize(56, 56); bi.setStyleSheet("background:transparent"); rh.addWidget(bi)
+                bi = QLabel(); bi.setPixmap(rp.scaled(56, 56, Qt.KeepAspectRatio, Qt.SmoothTransformation)); bi.setFixedSize(56, 56); bi.setStyleSheet("background:transparent"); rh.addWidget(bi, 0, Qt.AlignTop)
             rc = QVBoxLayout(); rc.setSpacing(0)
             rt = lbl(ar["label"]); rt.setStyleSheet("font-size:13px;font-weight:800;background:transparent"); rc.addWidget(rt)
+            if ar.get("descriptor"):
+                rd = lbl(ar["descriptor"], None, True); rd.setStyleSheet("font-size:12px;color:#d3d7d3;background:transparent"); rc.addWidget(rd)
             rs = lbl("Age rating", "small"); rs.setStyleSheet("background:transparent"); rc.addWidget(rs)
-            rh.addLayout(rc); rh.addStretch(1); al.addWidget(rb); self.rating_box = rb
+            rh.addLayout(rc, 1); wv.addWidget(rb)
+            nt = ar.get("notice") if isinstance(ar.get("notice"), dict) else {}
+            langs = [(k, nt[k]) for k in ("en", "ro") if isinstance(nt.get(k), str) and nt.get(k).strip()]
+            if langs:
+                self.notice_texts = dict(langs); self.notice_lang = langs[0][0]
+                hdr = QHBoxLayout(); hdr.setContentsMargins(0, 0, 0, 0); hdr.setSpacing(6)
+                self.notice_btn = QPushButton(); self.notice_btn.setObjectName("link"); self.notice_btn.setCursor(Qt.PointingHandCursor)
+                hdr.addWidget(self.notice_btn)
+                self.notice_langs = {}
+                for k, _t in langs:
+                    lb = QPushButton(k.upper()); lb.setCheckable(True); lb.setCursor(Qt.PointingHandCursor)
+                    lb.setStyleSheet("QPushButton{background:%s;border:1px solid %s;border-radius:9px;padding:1px 8px;font-size:10px;color:#d3d7d3}"
+                                     "QPushButton:checked{background:%s;color:#0e0f0e;font-weight:800;border-color:%s}" % (PANEL2, LINE, ACCENT, ACCENT))
+                    lb.clicked.connect(lambda _=False, k=k: self.notice_state(True, k)); hdr.addWidget(lb); self.notice_langs[k] = lb
+                hdr.addStretch(1); wv.addLayout(hdr)
+                self.notice_body = QLabel(); self.notice_body.setWordWrap(True); self.notice_body.setTextFormat(Qt.PlainText)
+                self.notice_body.setStyleSheet("font-size:12px;color:#d3d7d3;background:%s;border:1px solid %s;border-radius:6px;padding:8px 10px" % (BG, LINE))
+                self.notice_body.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+                wv.addWidget(self.notice_body)
+                self.notice_btn.clicked.connect(lambda: self.notice_state(not self.notice_body.isVisible()))
+                self.notice_state(False)
+            al.addWidget(wrap); self.rating_box = wrap
         al.addSpacing(3); al.addWidget(lbl("FEATURES", "h2"))
         for f in a["features"]:
             fl = lbl("\u2022  " + f, None, True); fl.setStyleSheet("font-size:12px;color:#d3d7d3"); al.addWidget(fl)
@@ -1097,6 +1121,17 @@ class ProductPage(QWidget):
         about.setMaximumWidth(1160); self.v.addWidget(about)
         self.v.addStretch(1)
         self.pick(0); self.sc.verticalScrollBar().setValue(0)
+
+    def notice_state(self, open_, lang=None):
+        """3.2: collapsed by default; EN/RO toggle (only the languages the catalog provides)"""
+        if self.notice_body is None:
+            return
+        if lang:
+            self.notice_lang = lang
+        self.notice_body.setText(self.notice_texts[self.notice_lang]); self.notice_body.setVisible(bool(open_))
+        for k, b in self.notice_langs.items():
+            b.setChecked(k == self.notice_lang); b.setVisible(bool(open_) and len(self.notice_langs) > 1)
+        self.notice_btn.setText("%s  CONTENT NOTICE" % ("\u25BC" if open_ else "\u25B6"))
 
     def pick(self, k):
         if not self.shots:
@@ -2136,6 +2171,7 @@ class Main(QMainWindow):
         self.footl.setText(t)
 
     def on_tick(self):
+        self.update_gu_badge()          # 3.2: keep the Updates (n) count current (it only refreshed on a few events before and could stay blank)
         if self.svc.running:
             self.refresh_light()
             if self.stack.currentWidget() is self.pages["library"]:
@@ -2180,8 +2216,10 @@ class Main(QMainWindow):
     def update_gu_badge(self):
         if self.gu_busy:
             return
-        n = len(self.updates_list())
-        self.gu.setText("UPDATES (%d)" % n if n else "UPDATES"); fit(self.gu)
+        n = len(self.updates_list()); txt = "UPDATES (%d)" % n if n else "UPDATES"
+        if self.gu.text() == txt:
+            return
+        self.gu.setText(txt); fit(self.gu)
         self.gu.setStyleSheet("QPushButton{color:%s}" % ORANGE if n else "")
 
     def _gu_spin(self):
@@ -2303,6 +2341,16 @@ def smoke(win, out_dir, phase):
         def rating():
             aid = os.environ.get("HDX_SMOKE_APP", "age-of-chics"); t = win.svc.catalog[aid]
             L("live catalog has age_rating:", bool(t.get("age_rating")))
+            if os.environ.get("HDX_SMOKE_CATALOG_JSON"):     # use the local (unpushed) catalog entry for this title
+                import json as _j
+                for tt in _j.load(open(os.environ["HDX_SMOKE_CATALOG_JSON"], encoding="utf-8"))["titles"]:
+                    if tt["id"] == aid and tt.get("age_rating"):
+                        t["age_rating"] = None; t["_local_rating"] = tt["age_rating"]
+            if t.get("_local_rating"):
+                import shutil
+                d = os.path.join(win.svc.cat_dir, "art", aid); os.makedirs(d, exist_ok=True)
+                shutil.copy(res("assets", "apps", aid, t["_local_rating"]["image"]), os.path.join(d, t["_local_rating"]["image"]))
+                t["age_rating"] = t["_local_rating"]; L("using local catalog age_rating for", aid)
             if not t.get("age_rating"):       # live catalog doesn't carry the field yet: inject the same entry locally for the screenshot
                 import shutil
                 d = os.path.join(win.svc.cat_dir, "art", aid); os.makedirs(d, exist_ok=True)
@@ -2311,9 +2359,21 @@ def smoke(win, out_dir, phase):
                 L("injected age_rating locally")
             win.pages["product"].show_app(aid)
             rb = win.pages["product"].rating_box
-            QTimer.singleShot(500, lambda: (win.pages["product"].sc.verticalScrollBar().setValue(win.pages["product"].sc.verticalScrollBar().value() + 0), win.pages["product"].sc.ensureWidgetVisible(rb, 0, 260), QTimer.singleShot(400, lambda: shot(pre + "app_page_rating.png"))))
+            pg = win.pages["product"]
+            def view(name, open_=None, lang=None):
+                if open_ is not None:
+                    pg.notice_state(open_, lang)
+                QTimer.singleShot(300, lambda: (pg.sc.ensureWidgetVisible(rb, 0, 330), QTimer.singleShot(300, lambda: shot(pre + name))))
+            QTimer.singleShot(500, lambda: view("app_page_rating.png"))
+            if pg.notice_body is not None:
+                QTimer.singleShot(1800, lambda: view("app_page_notice_en.png", True, "en"))
+                QTimer.singleShot(3100, lambda: view("app_page_notice_ro.png", True, "ro"))
+        def updates_shot():
+            win.go("store"); win.pages["store"].sc.verticalScrollBar().setValue(0)
+            QTimer.singleShot(500, lambda: (L("updates button text:", win.gu.text(), "n=", len(win.updates_list())), shot(pre + "home_updates_count.png")))
         at(16200, rating)
-        at(17800, lambda: win.close())
+        at(21200, updates_shot)
+        at(22500, lambda: win.close())
     elif phase == "gu":
         def comp(name):
             base = win.grab(); p = win.gu_panel

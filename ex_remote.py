@@ -166,6 +166,13 @@ def validate_title(t, rows=None):
     if isinstance(ar, dict) and isinstance(ar.get("label"), str) and 0 < len(ar["label"]) <= 24:
         img = ar.get("image"); img = img.replace("\\", "/").rsplit("/", 1)[-1] if isinstance(img, str) else None
         out["age_rating"] = {"label": ar["label"], "image": img if img and RE_ART.match(img) else None}
+        if isinstance(ar.get("descriptor"), str) and 0 < len(ar["descriptor"]) <= 160:
+            out["age_rating"]["descriptor"] = ar["descriptor"]
+        nt = ar.get("notice")
+        if isinstance(nt, dict):
+            clean_nt = {k: nt[k] for k in ("en", "ro") if isinstance(nt.get(k), str) and 0 < len(nt[k].strip()) <= 4000}
+            if clean_nt:
+                out["age_rating"]["notice"] = clean_nt
     art = t.get("art", {})
     if not isinstance(art, dict):
         raise ValueError("art")
