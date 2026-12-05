@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 89,
+ "catalog_version": 90,
  "featured": [
   "ex-safaria"
  ],
@@ -1739,6 +1739,7 @@
    "description": "AGE OF CHICS™ BY HYPERION is a standalone presentation of the AGE OF CHICS deck. Open the title screen, step through the slides, present fullscreen, or export a PDF. You can also open your own PowerPoint or PDF files from your PC; the last file is remembered and reloaded from disk so your edits show up. The original deck can be opened in your default app. Checks for updates on startup. Per-user install, no admin needed, plus a portable exe. ©2026 EX Inc./HYPERION DIGITAL ©2026",
    "features": [
     "Bundled AGE OF CHICS presentation (7 slides)",
+    "AOC™ DLC 2026 button beside START: a 26-slide DLC in the same viewer, delivered as protected slide images",
     "Open your own PowerPoint or PDF files from your PC",
     "Remembers the last file and reloads it on the next launch so your edits show up",
     "Reload the current file on demand",
@@ -1759,7 +1760,7 @@
     "AGE OF CHICS.exe",
     "AGE OF CHICS Portable.exe"
    ],
-   "version": "2.5.1",
+   "version": "2.6.0",
    "app_id": "{91B2B294-5897-4C19-BCAB-2DE8943F2CB8}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/age-of-chics/main/latest.json",
    "art": {
@@ -1943,7 +1944,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-04T17:49:45Z",
+ "updated": "2026-12-05T18:41:18Z",
  "rows": [
   {
    "id": "GAMES",
