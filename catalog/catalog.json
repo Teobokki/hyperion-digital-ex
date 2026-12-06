@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 90,
+ "catalog_version": 91,
  "featured": [
   "ex-safaria"
  ],
@@ -1818,6 +1818,78 @@
      "ro": "AOC PEAR 18: POSTURI SEXY ȘI POZIȚII ARTIFICIALE; UNELE PERSONAJE AR PUTEA AVEA UN BUST MAI PROEMINENT; DIN PUNCT DE VEDERE LEGAL, ACESTEA AR PUTEA FI CLASIFICATE CA ALUZII SEXUALE, DEȘI NU SUNT DE NATURĂ SEXUALĂ, CI POATE DOAR PUȚIN SEXUALIZATE, NU NE REFERIM LA CONȚINUT PENTRU ADULȚI, CI LA SÂNI MARI ÎN UNELE POZE CU FEMEI ÎN CĂMAȘI DESCHISE LA NĂVĂZ. ȘTIM, DESIGUR, CĂ UNOR BĂRBAȚI LE PLAC FEMEILE SEXY ȘI, PRIN URMARE, AM OFERIT O VARIETATE LARGĂ DE ȚINUTE ÎN SCOPURI DE MODĂ ȘI ATRAȚIE. NOTĂ: SUNT INCLUSE ȘI FEMEI ÎMBRĂCATE CASUAL , NICIUNA NU ESTE DIN VIAȚA REALĂ, CI GENERATĂ DE MOTORUL REX. DEȚINEM TOATE DREPTURILE ASUPRA FEMEILOR;  PERCHANCE NU REVINDICĂ NICIUN DREPT; TOATE PERSONAJELE REPRESENTATE NE APARȚIN ©2025-2026 EX INC. TOATE DREPTURILE REZERVATE. TOATE PERSONAJELE SUNT MĂRCI ÎNREGISTRATE ALE EX INC. REȚINEȚI CĂ NU INTENȚIONĂM SĂ RĂNIM SAU SĂ DERANJĂM PE CEI CARE SE SIMT DERANJAȚI DE PERSONAJELE FEMININE; VĂ SUGERĂM SĂ JUCAȚI ALTCEVA DACĂ VĂ DERANJEAZĂ SAU NU VĂ PLACE"
     }
    }
+  },
+  {
+   "id": "emblade-starheart",
+   "row": "GAMES",
+   "name": "Emblade Starheart™",
+   "repo": "emblade-starheart",
+   "genre": "Viewer · Presentation",
+   "tagline": "Step into the story. Emblade Starheart™ plays as a slide presentation.",
+   "description": "Emblade Starheart™ is a standalone presentation you play in its own window. Press the Emblade Starheart™ button on the home screen, step through the slides with the arrow keys or the thumbnails, and present fullscreen with F5 (Esc to leave). You can also open your own PDF or PowerPoint files from your PC and export a PDF. Checks for updates on startup. Per-user install, no admin needed, plus a portable exe. ©2026 EX INC./STUDIO GHIBLI INC. 2026 LIMITED",
+   "features": [
+    "Emblade Starheart™ presentation (22 slides)",
+    "Home screen with the Emblade Starheart™ button",
+    "Next/previous, arrow keys, slide counter, and thumbnail jump",
+    "Fullscreen present mode (F5, Esc to leave)",
+    "Open your own PDF or PowerPoint files from your PC",
+    "Export the slides as a PDF",
+    "Checks for updates on startup",
+    "Per-user install, no admin needed, plus a portable exe"
+   ],
+   "publisher": "EX Inc./HYPERION DIGITAL",
+   "developer": "EX Inc./HYPERION DIGITAL",
+   "release": "2026",
+   "license": "©2026 EX INC./STUDIO GHIBLI INC. 2026 LIMITED",
+   "reg": "{C1F84254-2952-4780-BA37-33F8BFAEAB9E}_is1",
+   "exe": "Emblade Starheart.exe",
+   "folder": "Emblade Starheart",
+   "portable": [
+    "Emblade Starheart.exe",
+    "Emblade-Starheart-Portable-1.0.0.exe"
+   ],
+   "version": "1.0.0",
+   "app_id": "{C1F84254-2952-4780-BA37-33F8BFAEAB9E}",
+   "latest_url": "https://raw.githubusercontent.com/Teobokki/emblade-starheart/main/latest.json",
+   "age_rating": {
+    "label": "PEAR 18",
+    "image": "rating_pear18.png",
+    "descriptor": "Suggestive themes. For players 18+."
+   },
+   "art": {
+    "capsule.jpg": {
+     "size": 157078,
+     "sha256": "5a2f636feb8e827d3cc9be3ef5276d3483cf35923f5549ebea19f722f7e96f34"
+    },
+    "cover.jpg": {
+     "size": 137407,
+     "sha256": "4e46bcb446ee906438d210ff64348147c6ca1e9cec48ce4a3944f4e04e8e005a"
+    },
+    "hero.jpg": {
+     "size": 109296,
+     "sha256": "d7569f4dffeeef38f868a9a8db2c808239bf9a53b5bc85aee88f5fb312d10823"
+    },
+    "hero_bg.jpg": {
+     "size": 27634,
+     "sha256": "e9b1d547753fedbf5666cd5941283459d4e856a88c6e564742005b9de46b5892"
+    },
+    "icon.png": {
+     "size": 106885,
+     "sha256": "e20876502e2778f3461a160df778e7de76faf1e3960c9e6bd1931529eeea7f41"
+    },
+    "rating_pear18.png": {
+     "size": 16170,
+     "sha256": "f7c472db43c1e703b52ade2b7ae35239666734fcbdf35720873906df31ba66ae"
+    },
+    "shot0.jpg": {
+     "size": 97754,
+     "sha256": "bfae8d4fb8d1c878cbe4cfe70548e88dc7d2750a5865aeba6a5796352bdbb5c9"
+    },
+    "shot1.jpg": {
+     "size": 142305,
+     "sha256": "9db8a858a1fa13aa9ccf860df127660cd8901a3f2f0be8c0dbcb0936bd54931f"
+    }
+   }
   }
  ],
  "known_sizes": {
@@ -1944,7 +2016,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-05T18:41:18Z",
+ "updated": "2026-12-06T19:40:32Z",
  "rows": [
   {
    "id": "GAMES",
