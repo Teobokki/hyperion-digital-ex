@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 103,
+ "catalog_version": 104,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -971,7 +971,7 @@
    "repo": "ex-creator-studio",
    "genre": "Creative · Lip-sync · Art · Animation · Video",
    "tagline": "One board. Any character. Type a line and watch it talk, then download it as an MP4.",
-   "description": "Upload any character or art to the REX BOARD and type what it should say. EX CREATOR STUDIO speaks it with an offline Windows voice and lip-syncs the character's mouth to it, then renders the result as an MP4. REX ANIMATE turns stickman drawings into video, frame by frame, with editable titles, an audio track and MP4 export. EX ART is a layered image editor for drawings, thumbnails and screenshots, and EX STUDIO and EX SCREEN RECORDER 2026 record your screen.",
+   "description": "Upload any character or art to the REX BOARD and type what it should say. EX CREATOR STUDIO speaks it with an offline Windows voice and lip-syncs the character's mouth to it, then renders the result as an MP4. REX ANIMATE turns stickman drawings into video, frame by frame, with editable titles, an audio track and MP4 export. EX ART is a layered image editor for drawings, thumbnails and screenshots, and EX STUDIO and EX SCREEN RECORDER 2026 record your screen. Emblade Starheart Studio™ is a scene-based image board with no lip sync: add scenes like PDF pages, reuse images from an archive, auto-collage them, narrate each scene with English text-to-speech, and download all scenes as one MP4.",
    "features": [
     "Auto character detection with face landmarks, so the lip sync sits on the lips and turns with tilted heads (photos, 3D, anime, cartoons, stickmen and emoji)",
     "Drag or resize the mouth spot if needed; it is remembered per picture. Set mouth by clicking or dragging a box, so any character can talk",
@@ -985,13 +985,14 @@
     "REX ANIMATE: frame-by-frame animation with a thumbnail timeline, holds, drag reorder and 6-30 fps playback",
     "REX ANIMATE layers, smoothing brush, lasso transform, shapes and the same colour wheel as EX ART",
     "Editable text with outline and drop shadow that can stay on a range of frames for titles and captions",
-    "Add an MP3/WAV track with a waveform, then export MP4 (H.264 + AAC) at 1080p or 720p, GIF or PNG sequence"
+    "Add an MP3/WAV track with a waveform, then export MP4 (H.264 + AAC) at 1080p or 720p, GIF or PNG sequence",
+    "Emblade Starheart Studio™: scene-based image board (no lip sync) with ADD SCENE, an ARCHIVE of every added image, AUTO COLLAGE, screenshots, English narration per scene and DOWNLOAD VIDEO to MP4"
    ],
    "reg": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}_is1",
    "exe": "EX CREATOR STUDIO.exe",
    "folder": "EX CREATOR STUDIO",
    "portable": [],
-   "version": "1.5.6",
+   "version": "1.6.0",
    "app_id": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-creator-studio/main/latest.json",
    "art": {
@@ -2012,12 +2013,14 @@
   "REX-7-ENGINE-REAL-EX-Portable-1.0.3.exe": 85190159,
   "EX.CREATOR.STUDIO.Setup.1.5.6.exe": 73160358,
   "EX.CREATOR.STUDIO.Portable.1.5.6.exe": 105760791,
+  "EX.CREATOR.STUDIO.Setup.1.6.0.exe": 74825864,
+  "EX.CREATOR.STUDIO.Portable.1.6.0.exe": 107713399,
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
   "EX-SAFARIA-Portable-1.7.exe": 3525632,
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-08T16:41:45Z",
+ "updated": "2026-12-08T19:47:00Z",
  "rows": [
   {
    "id": "GAMES",
