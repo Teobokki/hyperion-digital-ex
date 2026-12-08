@@ -1,10 +1,10 @@
 {
-  "version": "3.2",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.2",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Setup.3.2.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Setup.3.2.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.2/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "f35c5db4b4406d799f0c801caa7450491c4319c9eef06042c87282b50bbe5659",
-  "released": "2026-12-04",
-  "notes": "Compact layout with smaller cards and tiles, a new flat EX colour scheme, PEAR age ratings under the copyright notice on every store page, a collapsible content notice (EN/RO), and a fix so the Updates (n) count stays current."
+  "version": "3.3",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.3",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Setup.3.3.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Setup.3.3.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "8444baee41122f1f85f3f6e8fbc47938dfbf4b9bb301102deb3e6d45eb11e288",
+  "released": "2026-12-08",
+  "notes": "New Home announcement card from the store catalog, shown here as BETTER APPS FROM EX ARE COMING SOON directly above the Emblade Starheart™ spotlight card. A catalog change that only affects the Home layout now refreshes the Store live."
 }
