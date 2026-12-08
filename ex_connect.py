@@ -5,7 +5,7 @@ import hashlib, json, os, re, shutil, ssl, subprocess, sys, threading, time, url
 from ex_catalog import CATALOG, KNOWN_SIZES
 import ex_remote as rm
 
-APP_VERSION = "3.2"
+APP_VERSION = "3.3"
 UA = {"User-Agent": "HYPERION-DIGITAL-EX/" + APP_VERSION + " (EX CONNECT)"}
 RAW = "https://raw.githubusercontent.com/Teobokki/%s/main/latest.json"
 API = "https://api.github.com/repos/Teobokki/%s/releases/tags/v%s"
@@ -523,6 +523,11 @@ class ExConnect:
         aid = self.cat_meta.get("spotlight")
         return aid if isinstance(aid, str) and aid in self.catalog else None
 
+    def announcement(self):
+        """3.3: catalog "announcement" card text shown on Home (no download), or None"""
+        an = self.cat_meta.get("announcement")
+        return an if isinstance(an, dict) and an.get("text") else None
+
     def library_pinned(self):
         """Library list pin order: catalog library_pinned when present, else ("age-of-chics",) offline fallback (matches LIBRARY_PINNED_IDS)."""
         pins = [a for a in self.cat_meta.get("library_pinned", []) if isinstance(a, str) and a in self.catalog]
@@ -544,6 +549,14 @@ class ExConnect:
         art_changed, errs = rm.sync_art(self.dir, titles, sha, fetch_bytes, BUNDLED_ART)
         added, changed = self._apply_titles(titles)
         changed = sorted(set(changed) | (set(art_changed) - set(added)))
+        # 3.3: a new catalog version that only changes Home layout keys (announcement, spotlight, featured) also refreshes the pages live
+        lay = lambda m: json.dumps([m.get(k) for k in ("catalog_version", "announcement", "spotlight", "featured")], sort_keys=True)
+        if not added and not changed and lay(self.cat_meta) != lay(meta):
+            sp = meta.get("spotlight")
+            changed = [sp] if isinstance(sp, str) else []
+            self.layout_only_change = True
+        else:
+            self.layout_only_change = False
         self.cat_meta, self.catalog_skipped, self.cat_source, self.catalog_sha = meta, skipped, "live %s" % src, (None if sha == "main" else sha)
         self.catalog_art_errors = errs; self.catalog_error = None
         doc["_sha"] = sha

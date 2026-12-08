@@ -904,6 +904,18 @@ class SpotlightCard(QFrame):
         qp.drawRoundedRect(QRectF(1, 1, w - 2, h - 2), 10, 10)
 
 
+class AnnouncementCard(QFrame):
+    """3.3: catalog "announcement" - a plain EX notice card on Home (no art, no download button)."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.setObjectName("annc")
+        self.setStyleSheet("#annc{background:%s;border:2px solid %s;border-radius:10px}" % (PANEL, ACCENT))
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        v = QVBoxLayout(self); v.setContentsMargins(28, 14, 28, 14); v.setSpacing(3)
+        t = lbl(text, None, True); t.setStyleSheet("background:transparent;font-size:24px;font-weight:900;color:%s" % FG); v.addWidget(t)
+
+
 class StorePage(QWidget):
     def __init__(self, ui):
         super().__init__()
@@ -911,8 +923,14 @@ class StorePage(QWidget):
         inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(8)
         self.spotlight = SpotlightCard(ui)
         self.spotlight.clicked.connect(ui.open_product)
+        an = ui.svc.announcement()
+        self.announcement = AnnouncementCard(an["text"]) if an else None
+        if self.announcement and an.get("above") and an["above"] == ui.svc.spotlight():
+            v.addWidget(self.announcement)          # directly above the spotlight title's card
         v.addWidget(self.spotlight)
         v.addWidget(lbl("FEATURED & RECOMMENDED", "h2"))
+        if self.announcement and self.announcement.parent() is None:
+            v.addWidget(self.announcement)
         self.banner = Banner(); self.banner.clicked.connect(self.scroll_to_games)
         self.featured = FeaturedCarousel(ui, self.banner); v.addWidget(self.featured)
         self.cards = []
@@ -1985,9 +2003,9 @@ class Main(QMainWindow):
                 parts = []
                 if new:
                     parts.append("%d new title%s (%s)" % (len(new), "" if len(new) == 1 else "s", ", ".join(self.svc.catalog[x]["name"] for x in new if x in self.svc.catalog)))
-                if changed:
+                if changed and not getattr(self.svc, "layout_only_change", False):
                     parts.append("%d updated listing%s" % (len(changed), "" if len(changed) == 1 else "s"))
-                msg = "Store updated: " + ", ".join(parts)
+                msg = "Store updated: " + ", ".join(parts) if parts else "Store updated"
             else:
                 msg = "Store is up to date"
         self.catalog_msg = (msg, time.time()); self.show_toast(msg, 5000); self.pages["updates"].refresh()
@@ -2016,6 +2034,8 @@ class Main(QMainWindow):
         new, changed = self.svc.last_catalog_diff
         self.rebuild_pages()
         names = lambda ids: ", ".join(self.svc.catalog[x]["name"] for x in ids if x in self.svc.catalog)
+        if getattr(self.svc, "layout_only_change", False):
+            self.catalog_msg = ("Store updated", time.time()); self.show_toast("Store updated", 5000); return
         msg = "Store updated"
         if new:
             msg += "  \u00b7  NEW: " + names(new)
@@ -2440,6 +2460,26 @@ def smoke(win, out_dir, phase):
         at(12500, lambda: win.open_library("fireout-shine"))
         at(14000, lambda: (shot("library.png"), L("default_install_done", win.svc.state.get("default_install_done"))))
         at(15000, lambda: win.close())
+    elif phase == "announce":              # 3.3: catalog announcement card above the spotlight title (QA screenshots)
+        local = os.environ.get("HDX_SMOKE_CATALOG")
+        def load_local():
+            if local:
+                import ex_remote as rmod
+                meta, titles, _sk = rmod.parse(json.load(open(local, encoding="utf-8")))
+                win.svc.cat_meta = meta; win.svc.last_catalog_diff = win.svc._apply_titles(titles); win.rebuild_pages()
+            st = win.pages["store"]
+            L("catalog_version", win.svc.cat_meta.get("catalog_version"), "announcement", win.svc.announcement(), "spotlight", win.svc.spotlight(),
+              "emblade status", win.svc.status("emblade-starheart"), "spotlight button", st.spotlight.bar.main.text() if st.spotlight.bar else None,
+              "enabled", st.spotlight.bar.main.isEnabled() if st.spotlight.bar else None)
+        at(1000, lambda: win.resize(1440, 900))
+        at(9000, load_local)
+        at(11000, lambda: (win.go("store"), win.pages["store"].sc.verticalScrollBar().setValue(0)))
+        at(12500, lambda: shot("home_announcement.png"))
+        at(13500, lambda: win.open_product("emblade-starheart"))
+        at(15000, lambda: shot("emblade_product.png"))
+        at(16000, lambda: (win.search.setText("Emblade")))
+        at(17500, lambda: shot("emblade_search.png"))
+        at(18500, lambda: win.close())
     elif phase == "storecheck":            # 1.1.11: CHECK FOR STORE UPDATES picks up a pushed catalog.json change live
         flag = os.environ.get("HDX_SMOKE_FLAG", "")
         def info(tag):

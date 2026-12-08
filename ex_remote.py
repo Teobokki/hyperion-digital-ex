@@ -216,8 +216,12 @@ def parse(doc):
     ks = {k: v for k, v in ks.items() if isinstance(k, str) and isinstance(v, int)} if isinstance(ks, dict) else {}
     raw_sp = doc.get("spotlight", "not-tube")
     spotlight = raw_sp if isinstance(raw_sp, str) and raw_sp in seen else None
+    an = doc.get("announcement")       # 3.3 (optional): {"text": "...", "above": "<title id>"} non-downloadable Home card; older stores ignore it
+    ann = None
+    if isinstance(an, dict) and isinstance(an.get("text"), str) and 0 < len(an["text"].strip()) <= 200:
+        ann = {"text": an["text"].strip(), "above": an.get("above") if isinstance(an.get("above"), str) else None}
     meta = {"schema": schema, "catalog_version": doc.get("catalog_version"), "featured": feat or [titles[0]["id"]],
-            "library_pinned": lib_pin, "known_sizes": ks, "rows": rows, "spotlight": spotlight}
+            "library_pinned": lib_pin, "known_sizes": ks, "rows": rows, "spotlight": spotlight, "announcement": ann}
     return meta, titles, skipped
 
 
