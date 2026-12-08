@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 105,
+ "catalog_version": 106,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -2022,7 +2022,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-08T21:05:00Z",
+ "updated": "2026-12-08T21:37:04Z",
  "rows": [
   {
    "id": "GAMES",
@@ -2058,5 +2058,9 @@
  "library_pinned": [
   "age-of-chics"
  ],
- "spotlight": "emblade-starheart"
+ "spotlight": "emblade-starheart",
+ "announcement": {
+  "text": "BETTER APPS FROM EX ARE COMING SOON",
+  "above": "emblade-starheart"
+ }
 }
