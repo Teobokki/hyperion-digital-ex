@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 109,
+ "catalog_version": 110,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -1220,7 +1220,7 @@
    "exe": "EX STORAGE LAB.exe",
    "folder": "EX STORAGE LAB",
    "portable": [],
-   "version": "1.1.0",
+   "version": "1.1.1",
    "app_id": "{9A67CFBB-5E39-408C-A13F-677448FA2798}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-storage-lab/main/latest.json",
    "art": {
