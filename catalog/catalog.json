@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 110,
+ "catalog_version": 111,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -992,7 +992,7 @@
    "exe": "EX CREATOR STUDIO.exe",
    "folder": "EX CREATOR STUDIO",
    "portable": [],
-   "version": "1.6.1",
+   "version": "1.6.2",
    "app_id": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-creator-studio/main/latest.json",
    "art": {
@@ -2017,12 +2017,14 @@
   "EX.CREATOR.STUDIO.Portable.1.6.0.exe": 107713399,
   "EX.CREATOR.STUDIO.Setup.1.6.1.exe": 74816969,
   "EX.CREATOR.STUDIO.Portable.1.6.1.exe": 107712714,
+  "EX.CREATOR.STUDIO.Setup.1.6.2.exe": 74816587,
+  "EX.CREATOR.STUDIO.Portable.1.6.2.exe": 107712634,
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
   "EX-SAFARIA-Portable-1.7.exe": 3525632,
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-09T12:50:56Z",
+ "updated": "2026-12-10T18:15:00Z",
  "rows": [
   {
    "id": "GAMES",
