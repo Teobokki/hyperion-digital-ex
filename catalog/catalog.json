@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 124,
+ "catalog_version": 125,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -1850,7 +1850,7 @@
     "Emblade Starheart.exe",
     "Emblade-Starheart-Portable-1.0.0.exe"
    ],
-   "version": "1.6.3",
+   "version": "1.6.4",
    "app_id": "{C1F84254-2952-4780-BA37-33F8BFAEAB9E}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/emblade-starheart/main/latest.json",
    "age_rating": {
@@ -2052,7 +2052,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-11T18:06:12Z",
+ "updated": "2026-12-11T19:02:14Z",
  "rows": [
   {
    "id": "GAMES",
