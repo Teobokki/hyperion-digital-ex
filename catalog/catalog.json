@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 132,
+ "catalog_version": 133,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -1892,8 +1892,8 @@
      "sha256": "9db8a858a1fa13aa9ccf860df127660cd8901a3f2f0be8c0dbcb0936bd54931f"
     },
     "shot2.jpg": {
-     "size": 93614,
-     "sha256": "b14d01676854f87aaeca3274138d90246fb01d148f9182b7b3abe20d7004f5c1"
+     "size": 18781,
+     "sha256": "c6b7a474f52fadcc270c64adef4a7e2121bb0ae06e2f6fbdc677dffc8d0f7b99"
     },
     "shot3.jpg": {
      "size": 392771,
@@ -2052,7 +2052,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-11T22:30:37Z",
+ "updated": "2026-12-11T22:31:52Z",
  "rows": [
   {
    "id": "GAMES",
