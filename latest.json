@@ -1,10 +1,10 @@
 {
-  "version": "3.3",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.3",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Setup.3.3.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Setup.3.3.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.3/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "8444baee41122f1f85f3f6e8fbc47938dfbf4b9bb301102deb3e6d45eb11e288",
-  "released": "2026-12-08",
-  "notes": "New Home announcement card from the store catalog, shown here as BETTER APPS FROM EX ARE COMING SOON directly above the Emblade Starheart™ spotlight card. A catalog change that only affects the Home layout now refreshes the Store live."
+  "version": "3.4",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.4",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Setup.3.4.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Setup.3.4.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "7c4adb8f8421cae13bac6971d6a3b7448f4c193c2d73812852b5c28a45099868",
+  "released": "2026-12-13",
+  "notes": "New HYPERION DIGITAL EX app icon: the orange square with the black slanted H and TM, used for the exe, Setup, window and taskbar, top-bar logo and shortcuts."
 }
