@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 163,
+ "catalog_version": 164,
  "featured": [
   "emblade-starheart"
  ],
@@ -992,7 +992,7 @@
    "exe": "EX CREATOR STUDIO.exe",
    "folder": "EX CREATOR STUDIO",
    "portable": [],
-   "version": "1.6.3",
+   "version": "1.6.4",
    "app_id": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-creator-studio/main/latest.json",
    "art": {
@@ -2060,6 +2060,8 @@
   "EX.CREATOR.STUDIO.Portable.1.6.2.exe": 107712634,
   "EX.CREATOR.STUDIO.Setup.1.6.3.exe": 74829928,
   "EX.CREATOR.STUDIO.Portable.1.6.3.exe": 107720623,
+  "EX.CREATOR.STUDIO.Setup.1.6.4.exe": 74861475,
+  "EX.CREATOR.STUDIO.Portable.1.6.4.exe": 107743689,
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
   "EX-SAFARIA-Portable-1.7.exe": 3525632,
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
@@ -2077,7 +2079,7 @@
   "COKA-Setup-1.0.0.6.exe": 33051665,
   "MIYOYAZU-DASH-Setup-1.0.3.exe": 31193186
  },
- "updated": "2026-12-14T19:26:25Z",
+ "updated": "2026-12-14T19:45:31Z",
  "rows": [
   {
    "id": "GAMES",
