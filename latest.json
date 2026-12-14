@@ -1,10 +1,21 @@
 {
-  "version": "3.8",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.8",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Setup.3.8.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Setup.3.8.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "c2f3c9ad549d652a3d03f7419232a9f305bc83c0670c025997cdd683a15e1636",
-  "released": "2026-12-14",
-  "notes": "Upcoming DLC panel: the small green label now reads UPCOMING DLC (optional catalog field upcoming_dlc.label)."
+ "version": "3.9",
+ "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9",
+ "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9/HYPERION.DIGITAL.EX.Setup.3.9.exe",
+ "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9/HYPERION.DIGITAL.EX.Setup.3.9.exe",
+ "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9/HYPERION.DIGITAL.EX.Portable.exe",
+ "sha256": "d806d32cb7fb64a1d85d8c2dd2d6d42270cfe40b0e266b2f9e262a6392841e9c",
+ "released": "2026-12-14",
+ "notes": "HYPERION UPDATER small updates, HOME dashboard, STORE tab, PS Store style product pages, FRIENDS and HYPERION CHAT, fullscreen, language switch, EX ACCOUNT, in-game overlay with EX CREATOR STUDIO recording.",
+ "notes_list": [
+  "HYPERION UPDATER: small updates that download only changed files, in the background, applied on restart",
+  "HOME dashboard with large square tiles and FRIENDS panel; separate STORE tab",
+  "Product pages in PS Store style",
+  "FRIENDS and HYPERION CHAT: end-to-end encrypted, messages vanish after 24 hours",
+  "Fullscreen mode and LANGUAGE switch",
+  "EX PROFILE is now EX ACCOUNT",
+  "In-game overlay (Esc) with recording through EX CREATOR STUDIO 1.6.4"
+ ],
+ "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9/hde-manifest-3.9.json",
+ "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9/hde-files-3.9.zip"
 }
