@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 161,
+ "catalog_version": 162,
  "featured": [
   "emblade-starheart"
  ],
@@ -617,7 +617,7 @@
     "COKA.exe",
     "COKA-Portable.exe"
    ],
-   "version": "1.0.0.5",
+   "version": "1.0.0.6",
    "app_id": "{3B5D1D44-A7D9-4FD3-BCE1-4AF7672D7B55}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/coka/main/latest.json",
    "art": {
@@ -1962,7 +1962,7 @@
   "learn.japanese.easy.1.0.0.Windows.x64.zip": 33282314,
   "COKA-Setup-1.0.0.exe": 32834802,
   "COKA-1.0.0-Windows-x64.zip": 46861380,
-  "COKA-Portable.exe": 46988723,
+  "COKA-Portable.exe": 46989744,
   "COKA-Setup-1.0.0.1.exe": 33092309,
   "COKA-1.0.0.1-Windows-x64.zip": 47123113,
   "COKA-Setup-1.0.0.2.exe": 33044545,
@@ -2073,9 +2073,10 @@
   "FIREOUT-ONLINE-Setup-1.0.1.exe": 231315962,
   "FIREOUT-ONLINE-Portable.exe": 291336691,
   "EX-SPORTS-SFC27-Setup-1.0.0.6.exe": 53487403,
-  "THE-ANULMENT-Setup-1.0.0.5.exe": 162150182
+  "THE-ANULMENT-Setup-1.0.0.5.exe": 162150182,
+  "COKA-Setup-1.0.0.6.exe": 33051665
  },
- "updated": "2026-12-14T19:25:34Z",
+ "updated": "2026-12-14T19:26:01Z",
  "rows": [
   {
    "id": "GAMES",
