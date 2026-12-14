@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 165,
+ "catalog_version": 166,
  "featured": [
   "emblade-starheart"
  ],
@@ -2079,7 +2079,7 @@
   "COKA-Setup-1.0.0.6.exe": 33051665,
   "MIYOYAZU-DASH-Setup-1.0.3.exe": 31193186
  },
- "updated": "2026-12-14T20:05:19Z",
+ "updated": "2026-12-14T21:08:39Z",
  "rows": [
   {
    "id": "GAMES",
