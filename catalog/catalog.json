@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 146,
+ "catalog_version": 147,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -1826,7 +1826,7 @@
    "row": "GAMES",
    "name": "Emblade Starheart™",
    "repo": "emblade-starheart",
-   "genre": "Viewer · Presentation",
+   "genre": "ANIME-STUDIO GHIBLI",
    "tagline": "THE EVER EVOLVING ADVENTURE WORLD THAT HAS BEEN SOBBING IN SHADOWS FOR WAY TOO LONG IS OUT NOW AND HERE TO STAY",
    "description": "THE MOST CHEERFUL STORY THE LONG RUNNING EMBLADE ANIME SERIES IS BACK CLEAVAGE VARIES BY OUTFITS AND CHARACTERS ©2026 EX INC. TRADEMARKS OF EX INC. ENVIRONMENTS BY STUDIO GHIBLI INC. 2026 LIMITED\nRELEASE DATE: 06.12.2026",
    "features": [
@@ -2054,7 +2054,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-14T15:20:24Z",
+ "updated": "2026-12-14T15:48:12Z",
  "rows": [
   {
    "id": "GAMES",
