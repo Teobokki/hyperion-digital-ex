@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 156,
+ "catalog_version": 157,
  "featured": [
   "emblade-starheart"
  ],
@@ -184,7 +184,7 @@
     "PIKNOTT SAPPHIRE.exe",
     "PIKNOTT.SAPPHIRE.Portable.exe"
    ],
-   "version": "1.0.0",
+   "version": "1.0.1",
    "app_id": "{A8F3C291-7B46-4E1D-9C52-2D8E4A6F1B70}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/piknott-sapphire/main/latest.json",
    "art": {
@@ -2020,7 +2020,7 @@
   "FIREOUT-ONLINE-1.0.0-Windows-x64.zip": 292246181,
   "PIKNOTT.SAPPHIRE.Setup.1.0.0.exe": 30695441,
   "PIKNOTT.SAPPHIRE.1.0.0.Windows.x64.zip": 44751650,
-  "PIKNOTT.SAPPHIRE.Portable.exe": 44654765,
+  "PIKNOTT.SAPPHIRE.Portable.exe": 44654428,
   "REX-7-ENGINE-REAL-EX-Setup-1.0.0.exe": 131571837,
   "REX-7-ENGINE-REAL-EX-Portable-1.0.0.exe": 191747128,
   "REX-7-ENGINE-REAL-EX-Setup-1.0.1.exe": 131575100,
@@ -2066,9 +2066,10 @@
   "DREAM.VINE.Setup.1.4.1.exe": 58792897,
   "DREAM.VINE.Portable.exe": 81177849,
   "PIKNOTT.CELESTIKA.Setup.1.0.2.exe": 30083319,
-  "PIKNOTT.CELESTIKA.Portable.exe": 43789573
+  "PIKNOTT.CELESTIKA.Portable.exe": 43789573,
+  "PIKNOTT.SAPPHIRE.Setup.1.0.1.exe": 30697292
  },
- "updated": "2026-12-14T19:22:27Z",
+ "updated": "2026-12-14T19:22:59Z",
  "rows": [
   {
    "id": "GAMES",
