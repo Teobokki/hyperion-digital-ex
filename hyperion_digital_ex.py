@@ -1,13 +1,80 @@
 """HYPERION DIGITAL EX - the EX Inc. store and library. EX CONNECT installs and plays every EX app right here.
 ©2026 EX Inc./HYPERION DIGITAL ©2026"""
-import os, sys, time, json, subprocess, webbrowser
+import os, sys, time, json, subprocess, webbrowser, re
 from PySide6.QtCore import Qt, QObject, Signal, QTimer, QRectF, QPointF, QSize, QUrl
-from PySide6.QtGui import (QPixmap, QPainter, QColor, QLinearGradient, QFont, QIcon, QPainterPath, QBrush, QPen,
+from PySide6.QtGui import (QShortcut, QKeySequence, QPixmap, QPainter, QColor, QLinearGradient, QFont, QIcon, QPainterPath, QBrush, QPen,
                            QDesktopServices, QFontDatabase)
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QPushButton, QHBoxLayout, QVBoxLayout,
                                QGridLayout, QStackedWidget, QScrollArea, QFrame, QLineEdit, QProgressBar, QListWidget,
-                               QListWidgetItem, QMessageBox, QDialog, QFileDialog, QCheckBox, QComboBox, QSizePolicy, QToolButton)
+                               QListWidgetItem, QMenu, QMessageBox, QDialog, QFileDialog, QCheckBox, QComboBox, QSizePolicy, QToolButton)
 import ex_connect as xc
+import ex_delta as xd   # 3.9: delta self-updates
+import ex_chat as xchat   # 3.9: FRIENDS / HYPERION CHAT
+import ex_lang as xl   # 3.9: LANGUAGE switch
+import ex_overlay as xov   # 3.9: in-game overlay
+
+# 3.9 LANGUAGE: remember the English source of every text set on a widget, and show the translation for the current language.
+_I18N = []   # (widget, kind, setter name, source)
+def _xl_wrap(cls, setter, getter, kind):
+    orig_set = getattr(cls, setter); orig_get = getattr(cls, getter)
+    def new_set(self, text, *a, _o=orig_set, _k=kind, _s=setter, **kw):
+        if isinstance(text, str):
+            try:
+                self.setProperty("_xl_" + _k, text)
+            except Exception:
+                pass
+            text = xl.tr(text)
+        return _o(self, text, *a, **kw)
+    setattr(cls, setter, new_set)
+    _I18N.append((cls, kind, setter, getter, orig_set, orig_get))
+
+for _cls, _s, _g, _k in ((QLabel, "setText", "text", "text"), (QPushButton, "setText", "text", "text"), (QToolButton, "setText", "text", "text"),
+                        (QCheckBox, "setText", "text", "text"), (QLineEdit, "setPlaceholderText", "placeholderText", "ph"),
+                        (QWidget, "setToolTip", "toolTip", "tip"), (QWidget, "setWindowTitle", "windowTitle", "title")):
+    _xl_wrap(_cls, _s, _g, _k)
+
+
+def _xl_build_rev():
+    rev = {}
+    for en in xl.T:
+        for c, _n in xl.LANGS:
+            t = xl.word(en, c)
+            if t != en:
+                rev.setdefault(t, en)
+    return rev
+
+
+_XL_REV = _xl_build_rev()
+
+
+def _xl_changes(t):
+    return any(rx.match(t) for rx, _tb in xl._PH) or any(en in t for en in xl.PARTS)
+
+
+def xl_retranslate():
+    """apply the current language to every existing widget (no restart)"""
+    for w in QApplication.allWidgets():
+        for cls, kind, setter, getter, orig_set, orig_get in _I18N:
+            if not isinstance(w, cls):
+                continue
+            if kind == "text" and isinstance(w, QComboBox):
+                continue
+            src = w.property("_xl_" + kind)
+            try:
+                cur = orig_get(w)
+            except Exception:
+                continue
+            if src is None and isinstance(cur, str) and cur in _XL_REV:
+                src = _XL_REV[cur]; w.setProperty("_xl_" + kind, src)   # already showing a translation (e.g. rebuilt while another language was active)
+            if src is None:
+                if isinstance(cur, str) and cur and (cur in xl.T or _xl_changes(cur)):
+                    src = cur; w.setProperty("_xl_" + kind, src)   # texts set by constructors, e.g. QLabel("...")
+                else:
+                    continue
+            try:
+                orig_set(w, xl.tr(src))
+            except Exception:
+                pass
 from ex_catalog import GAMES, APPS, UPCOMING
 SOON = {a["id"]: a for a in UPCOMING}
 
@@ -124,26 +191,29 @@ def spotlight_pix(aid, w, h):
 
 
 QSS = f"""
-* {{ font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', 'MS Gothic', 'Arial'; color: {FG}; }}
-QMainWindow, #root {{ background: {BG}; }}
+* {{ font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Inter', 'Yu Gothic UI', 'Meiryo', 'Arial'; color: {FG}; }}
+QMainWindow, #root {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #121412, stop:0.5 #0e0f0e, stop:1 #0b0c0b); }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
 QScrollBar:vertical {{ background: {BG}; width: 8px; margin: 0; }}
 QScrollBar::handle:vertical {{ background: #3a3f3a; border-radius: 4px; min-height: 30px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; }}
-QScrollBar:horizontal {{ background: {BG}; height: 10px; }}
+QScrollBar:horizontal {{ background: transparent; height: 8px; margin: 0; }}
+QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
+QScrollBar::corner {{ background: transparent; }}
 QScrollBar::handle:horizontal {{ background: #3a3f3a; border-radius: 5px; }}
-#topbar {{ background: {BG2}; border-bottom: 1px solid {LINE}; }}
+#topbar {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1a1d1a, stop:1 #101210); border-bottom: 1px solid #232823; }}
 #brand {{ font-size: 14px; font-weight: 800; letter-spacing: 1px; }}
 #brandsub {{ font-size: 14px; font-weight: 300; letter-spacing: 1px; color: {ACCENT}; }}
-QPushButton#nav {{ background: transparent; border: none; font-size: 12px; font-weight: 700; color: {MUTED}; padding: 4px 5px; }}
+QPushButton#nav {{ background: transparent; border: none; font-size: 12px; font-weight: 700; letter-spacing: 0px; color: {MUTED}; padding: 4px 4px; }}
+QLabel#clock {{ color: #d3d7d3; font-size: 13px; font-weight: 600; letter-spacing: 1px; padding: 0 8px; background: transparent; }}
 QPushButton#nav:hover {{ color: {FG}; }}
 QPushButton#nav[active="true"] {{ color: {ACCENT}; border-bottom: 2px solid {ACCENT}; }}
-QLineEdit {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 5px; padding: 4px 8px; font-size: 12px; color: {FG}; selection-background-color: {ACCENT}; }}
+QLineEdit {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 12px; padding: 4px 12px; font-size: 12px; color: {FG}; selection-background-color: {ACCENT}; }}
 QLineEdit:focus {{ border: 1px solid {ACCENT}; }}
-QPushButton {{ background: {PANEL2}; border: 1px solid {LINE}; border-radius: 5px; padding: 4px 10px; font-size: 12px; font-weight: 600; }}
+QPushButton {{ background: {PANEL2}; border: 1px solid {LINE}; border-radius: 12px; padding: 5px 14px; font-size: 12px; font-weight: 600; }}
 QPushButton:hover {{ background: #2a2e2a; }}
 QPushButton:disabled {{ color: #6f756f; }}
-QPushButton#primary {{ background: {GREEN}; border: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; padding: 6px 16px; color: #0e0f0e; }}
+QPushButton#primary {{ background: {GREEN}; border: none; border-radius: 14px; font-size: 13px; font-weight: 800; letter-spacing: 1px; padding: 7px 20px; color: #0e0f0e; }}
 QPushButton#primary:disabled {{ background: #2a2e2a; color: #b9beb9; }}
 QPushButton#primary[mode="playing"]:disabled {{ background: #2e6b1f; color: #e4f7da; }}
 QPushButton#primary:hover {{ background: #62c043; }}
@@ -153,19 +223,19 @@ QPushButton#primary[mode="playing"] {{ background: #2e6b1f; color: #e4f7da; }}
 QPushButton#ghost {{ background: transparent; border: 1px solid {LINE}; color: {MUTED}; }}
 QPushButton#ghost:hover {{ color: {FG}; border-color: {ACCENT}; }}
 QPushButton#link {{ background: transparent; border: none; color: {ACCENT}; padding: 2px; font-weight: 600; }}
-QPushButton#badge {{ background: #142016; border: 1px solid #3a7f26; border-radius: 11px; padding: 2px 10px; font-size: 11px; font-weight: 700; color: #86d36a; }}
+QPushButton#badge {{ background: #142016; border: 1px solid #3a7f26; border-radius: 11px; padding: 2px 6px; font-size: 11px; font-weight: 700; color: #86d36a; }}
 QPushButton#badge[off="true"] {{ background: #2a1717; border-color: #6b2d2d; color: #f29a9a; }}
 QPushButton#update {{ background: {GREEN}; color: #0e0f0e; border: none; border-radius: 11px; padding: 2px 10px; font-size: 11px; font-weight: 700; }}
 QProgressBar {{ background: #0a0b0a; border: 1px solid {LINE}; border-radius: 4px; height: 8px; text-align: center; font-size: 10px; }}
 QProgressBar::chunk {{ background: {GREEN}; border-radius: 3px; }}
 #h1 {{ font-size: 22px; font-weight: 800; }}
-#h2 {{ font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: {MUTED}; }}
+#h2 {{ font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #c9cec9; padding: 2px 0; }}
 #muted {{ color: {MUTED}; }}
 #small {{ color: {MUTED}; font-size: 10px; }}
-#card {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 8px; }}
-#card:hover {{ background: {PANEL2}; border: 1px solid {ACCENT}; }}
-#panel {{ background: {PANEL}; border: 1px solid {LINE}; border-radius: 8px; }}
-#infobox {{ background: rgba(0,0,0,0.25); border-radius: 6px; }}
+#card {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(34,38,34,0.80), stop:1 rgba(15,17,15,0.86)); border: 2px solid rgba(255,255,255,0.07); border-radius: 8px; }}
+#card:hover {{ background: #1d211d; border: 2px solid #ffffff; }}
+#panel {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(38,42,38,0.72), stop:1 rgba(16,18,16,0.78)); border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; }}
+#infobox {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255,255,255,0.06), stop:1 rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.10); border-radius: 6px; }}
 QListWidget {{ background: {BG2}; border: none; outline: none; }}
 QListWidget::item {{ padding: 3px 6px; font-size: 12px; border-radius: 4px; color: {MUTED}; }}
 QListWidget::item:selected {{ background: #252a25; color: {FG}; }}
@@ -403,7 +473,7 @@ class Banner(QWidget):
         self.setMinimumHeight(220); self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed); self.hover = False
 
     def resizeEvent(self, e):
-        h = int(min(300, max(220, self.width() * 0.21)))
+        h = int(min(400, max(300, self.width() * 0.28)))   # 3.9: large PS/MS Store-style hero banner
         if self.height() != h:
             self.setFixedHeight(h)
 
@@ -441,6 +511,7 @@ class DreamVineCard(QFrame):
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.img = pix(art(aid, "hero.jpg"))
         self.setCursor(Qt.PointingHandCursor); self.setToolTip("Open %s in the store" % a["name"]); self.hover = False
+        modern_shadow(self, 30, 8, 150)   # 3.9 visual refresh
         v = QVBoxLayout(self); v.setContentsMargins(32, 14, 32, 14); v.setSpacing(4); v.addStretch(1)
         k = lbl("FEATURED  \u00b7  " + a["category"].upper()); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
         t = lbl(a["name"]); t.setStyleSheet("background:transparent;font-size:28px;font-weight:900;color:%s" % FG); v.addWidget(t)
@@ -468,7 +539,10 @@ class DreamVineCard(QFrame):
         qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing); qp.setRenderHint(QPainter.SmoothPixmapTransform)
         w, h = self.width(), self.height()
         path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), 10, 10); qp.setClipPath(path)
-        qp.drawPixmap(0, 0, hero_pix(self.aid, w, h))
+        if self.hover:   # 3.9 visual refresh: subtle hover zoom
+            zw, zh = int(w * 1.03), int(h * 1.03); qp.drawPixmap(int((w - zw) / 2), int((h - zh) / 2), hero_pix(self.aid, zw, zh))
+        else:
+            qp.drawPixmap(0, 0, hero_pix(self.aid, w, h))
         g = QLinearGradient(0, 0, w * 0.8, 0); g.setColorAt(0, QColor(14, 15, 14, 235)); g.setColorAt(0.6, QColor(14, 15, 14, 140)); g.setColorAt(1, QColor(14, 15, 14, 0))
         qp.fillRect(0, 0, w, h, g)
         qp.setClipping(False)
@@ -611,7 +685,7 @@ class FeaturedCarousel(QWidget):
         self.go(0)
 
     def resizeEvent(self, e):
-        h = int(min(300, max(220, self.width() * 0.21)))
+        h = int(min(400, max(300, self.width() * 0.28)))   # 3.9: large PS/MS Store-style hero banner
         self.stack.setFixedHeight(h); self.banner.setFixedHeight(h)
         for g in self.games:
             g.setFixedHeight(h)
@@ -672,6 +746,7 @@ class SoonCard(QFrame):
         super().__init__()
         self.ui, self.aid = ui, aid; a = SOON[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
+        modern_shadow(self)   # 3.9 visual refresh
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
         img = QLabel(); img.setPixmap(fit_pix(soon_cover(aid), w - 2, int((w - 2) * 0.5625), 7)); v.addWidget(img)
         col = QVBoxLayout(); col.setContentsMargins(8, 0, 8, 0); col.setSpacing(1)
@@ -723,15 +798,32 @@ def soon_panel(ui, aid, v):
 
 
 
+def modern_shadow(w, blur=22, dy=6, alpha=150):
+    """3.9 visual refresh: soft drop shadow for cards and panels"""
+    try:
+        from PySide6.QtWidgets import QGraphicsDropShadowEffect
+        eff = QGraphicsDropShadowEffect(w); eff.setBlurRadius(blur); eff.setOffset(0, dy); eff.setColor(QColor(0, 0, 0, alpha)); w.setGraphicsEffect(eff)
+    except Exception:
+        pass
+
+
 class Card(QFrame):
     clicked = Signal(str)
 
-    def __init__(self, ui, aid, w=216):
+    def __init__(self, ui, aid, w=216, square=False):
         super().__init__()
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
+        if square:
+            w = 176
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
+        modern_shadow(self)   # 3.9 visual refresh
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
-        img = QLabel(); img.setPixmap(capsule_pix(aid, w - 2, int((w - 2) * 0.5625), 7)); v.addWidget(img)
+        img = QLabel()
+        if square:   # 3.9 store shelves: square tile, title + genre under it
+            img.setPixmap(square_pix(aid, w - 2)); img.setAlignment(Qt.AlignCenter)
+        else:
+            img.setPixmap(capsule_pix(aid, w - 2, int((w - 2) * 0.5625), 7))
+        v.addWidget(img)
         row = QHBoxLayout(); row.setContentsMargins(8, 0, 8, 0); row.setSpacing(6)
         ic = QLabel(); ic.setPixmap(pix(art(aid, "icon.png")).scaled(26, 26, Qt.KeepAspectRatio, Qt.SmoothTransformation)); row.addWidget(ic)
         col = QVBoxLayout(); col.setSpacing(0)
@@ -739,7 +831,7 @@ class Card(QFrame):
         g = lbl(a["genre"], "small"); g.setStyleSheet("background:transparent"); col.addWidget(g)
         row.addLayout(col, 1)
         if ui.svc.is_new(aid):
-            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:3px;padding:1px 6px" % GREEN); row.addWidget(nb, 0, Qt.AlignTop)
+            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:7px;padding:1px 7px" % GREEN); row.addWidget(nb, 0, Qt.AlignTop)
         v.addLayout(row)
         self.status = lbl("", "small"); self.status.setContentsMargins(8, 0, 8, 0); v.addWidget(self.status)
         self.refresh()
@@ -775,13 +867,14 @@ class BookCard(QFrame):
         super().__init__()
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setFixedWidth(w)
+        modern_shadow(self)   # 3.9 visual refresh
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 6); v.setSpacing(3)
         img = QLabel(); img.setPixmap(book_pix(aid, "front", w - 2, int((w - 2) * 1.5), 7)); v.addWidget(img)
         col = QVBoxLayout(); col.setContentsMargins(8, 0, 8, 0); col.setSpacing(0)
         t = lbl(a["name"], None, True); t.setStyleSheet("font-weight:800;font-size:11px;background:transparent"); col.addWidget(t)
         g = lbl(a["genre"], "small", True); g.setStyleSheet("background:transparent"); col.addWidget(g)
         if ui.svc.is_new(aid):
-            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:3px;padding:1px 6px" % GREEN)
+            nb = lbl("NEW"); nb.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:7px;padding:1px 7px" % GREEN)
             nb.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed); col.addWidget(nb)
         v.addLayout(col)
         self.status = lbl("", "small"); self.status.setContentsMargins(8, 0, 8, 0); v.addWidget(self.status)
@@ -802,6 +895,7 @@ class RecCard(QFrame):
         super().__init__()
         self.ui, self.aid = ui, aid; a = ui.svc.catalog[aid]
         self.setObjectName("card"); self.setCursor(Qt.PointingHandCursor); self.setMaximumWidth(1260)
+        modern_shadow(self)   # 3.9 visual refresh
         h = QHBoxLayout(self); h.setContentsMargins(0, 0, 16, 0); h.setSpacing(18)
         img = QLabel(); img.setPixmap(cover_pix(pix(shots(aid)[0]), 300, 300, 7)); h.addWidget(img)
         col = QVBoxLayout(); col.setContentsMargins(0, 16, 0, 16); col.setSpacing(8)
@@ -916,10 +1010,34 @@ class AnnouncementCard(QFrame):
         t = lbl(text, None, True); t.setStyleSheet("background:transparent;font-size:24px;font-weight:900;color:%s" % FG); v.addWidget(t)
 
 
+def console_backdrop(aid, w, h):
+    key = (aid, w, h)
+    hit = _BD_CACHE.get(key)
+    if hit is not None:
+        return hit
+    out = _console_backdrop(aid, w, h)
+    if len(_BD_CACHE) > 24:
+        _BD_CACHE.clear()
+    _BD_CACHE[key] = out
+    return out
+
+
+def _console_backdrop(aid, w, h):
+    """3.9 console look: full-width hero backdrop from a title's existing art, blurred (downscale/upscale) and darkened."""
+    pm = hero_pix(aid, max(w // 12, 8), max(h // 12, 8)).scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+    out = QPixmap(w, h); out.fill(QColor(BG))
+    qp = QPainter(out); qp.drawPixmap(0, 0, pm)
+    g = QLinearGradient(0, 0, 0, h)
+    g.setColorAt(0, QColor(10, 11, 10, 120)); g.setColorAt(0.55, QColor(12, 13, 12, 215)); g.setColorAt(1, QColor(11, 12, 11, 250))
+    qp.fillRect(0, 0, w, h, g); qp.end()
+    return out
+
+
 class StorePage(QWidget):
     def __init__(self, ui):
         super().__init__()
         self.ui = ui
+        self._hero = None; self._hero_key = None
         inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(8)
         self.spotlight = SpotlightCard(ui)
         self.spotlight.clicked.connect(ui.open_product)
@@ -948,15 +1066,21 @@ class StorePage(QWidget):
                 hdr.addSpacing(10); sl = lbl(row["subtitle"], "small"); hdr.addWidget(sl)
             hdr.addStretch(1)
             v.addSpacing(2); v.addLayout(hdr)
-            grid = QGridLayout(); grid.setHorizontalSpacing(10); grid.setVerticalSpacing(10)
-            per = 6 if row["card"] == "portrait" else 6
-            sec = []
-            for k, aid in enumerate(ids):
-                kind = SoonCard if aid in SOON else (BookCard if row["card"] == "portrait" else Card)
-                c = kind(ui, aid); c.clicked.connect(ui.open_product); grid.addWidget(c, k // per, k % per, Qt.AlignLeft | Qt.AlignTop); self.cards.append(c); sec.append(c)
-            grid.setColumnStretch(per, 1)
-            self.grids.append([grid, sec, per])
-            v.addLayout(grid)
+            # 3.9 PS/MS Store style: each category is one horizontal shelf
+            shelf = QHBoxLayout(); shelf.setSpacing(14); shelf.setContentsMargins(4, 6, 4, 10)
+            for aid in ids:
+                if aid in SOON:
+                    c = SoonCard(ui, aid)
+                elif row["card"] == "portrait":
+                    c = BookCard(ui, aid)
+                else:
+                    c = Card(ui, aid, square=True)
+                c.clicked.connect(ui.open_product); shelf.addWidget(c, 0, Qt.AlignTop); self.cards.append(c)
+            shelf.addStretch(1)
+            holder = QWidget(); holder.setLayout(shelf)
+            sa = QScrollArea(); sa.setWidgetResizable(True); sa.setWidget(holder); sa.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            sa.setFixedHeight(holder.sizeHint().height() + 24); sa.setStyleSheet("QScrollArea{background:transparent;border:none}")
+            v.addWidget(sa)
         v.addStretch(1)
         self.sc = scroll(inner)
         lay = QVBoxLayout(self); lay.setContentsMargins(0, 0, 0, 0); lay.addWidget(self.sc)
@@ -995,6 +1119,18 @@ class StorePage(QWidget):
             c.refresh()
 
 
+    def paintEvent(self, e):
+        qp = QPainter(self)
+        ids = list(self.ui.svc.featured())
+        aid = ids[0] if ids else None
+        if aid and aid in self.ui.svc.catalog:
+            w, h = self.width(), self.height()
+            key = (aid, w, h)
+            if key != self._hero_key:
+                self._hero = console_backdrop(aid, w, max(h, 600)); self._hero_key = key
+            qp.drawPixmap(0, 0, self._hero)
+        qp.end()
+
 class SearchPage(QWidget):
     def __init__(self, ui):
         super().__init__()
@@ -1012,6 +1148,7 @@ class SearchPage(QWidget):
         self.v.addWidget(lbl('SEARCH RESULTS FOR "%s"  ·  %d' % (q, len(hits)), "h2"))
         for a in hits:
             row = QFrame(); row.setObjectName("card"); row.setCursor(Qt.PointingHandCursor)
+            modern_shadow(row)   # 3.9 visual refresh
             h = QHBoxLayout(row); h.setContentsMargins(0, 0, 14, 0)
             im = QLabel(); im.setPixmap(capsule_pix(a["id"], 232, 108, 7)); h.addWidget(im)
             col = QVBoxLayout(); t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:16px;background:transparent"); col.addWidget(t)
@@ -1034,6 +1171,7 @@ class UpcomingDlcPanel(QFrame):
         super().__init__()
         self.ui, self.key = ui, "%s/%s" % (aid, ud["image"])
         self.setObjectName("panel"); self.setMaximumWidth(1160)
+        modern_shadow(self, 26, 7, 120)   # 3.9 visual refresh
         h = QHBoxLayout(self); h.setContentsMargins(14, 12, 14, 12); h.setSpacing(18)
         img = QLabel(); pm = pix(art(aid, ud["image"]))
         if not pm.isNull():
@@ -1069,11 +1207,34 @@ class UpcomingDlcPanel(QFrame):
     def refresh(self):
         if self.wished():
             self.btn.setText("\u2713 WISHLISTED")
-            self.btn.setStyleSheet("QPushButton{background:%s;border:1px solid %s;border-radius:5px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:%s}" % (PANEL2, ACCENT, ACCENT))
+            self.btn.setStyleSheet("QPushButton{background:%s;border:1px solid %s;border-radius:16px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:%s}" % (PANEL2, ACCENT, ACCENT))
         else:
             self.btn.setText("WISHLIST NOW")
-            self.btn.setStyleSheet("QPushButton{background:%s;border:none;border-radius:5px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:#0e0f0e} QPushButton:hover{background:#6cc94a}" % GREEN)
+            self.btn.setStyleSheet("QPushButton{background:%s;border:none;border-radius:16px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:#0e0f0e} QPushButton:hover{background:#6cc94a}" % GREEN)
         self.btn.setToolTip("Remove from your wishlist" if self.wished() else "Add to your wishlist")
+
+
+class ProductHero(QFrame):
+    """3.9 console-style game page header: the title's existing hero art as a wide blurred, darkened backdrop with the title on it."""
+
+    def __init__(self, aid, name, tagline=""):
+        super().__init__()
+        self.aid = aid; self.setFixedHeight(230)
+        h = QHBoxLayout(self); h.setContentsMargins(22, 0, 22, 0)
+        col = QVBoxLayout(); col.setSpacing(4); col.addStretch(1)
+        t = lbl(name, "h1"); t.setStyleSheet("background:transparent;font-size:38px;font-weight:900;color:#ffffff;letter-spacing:0.5px"); col.addWidget(t)
+        if tagline:
+            tg = lbl(tagline, None, True); tg.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); tg.setMaximumWidth(760); col.addWidget(tg)
+        col.addStretch(1); h.addLayout(col); h.addStretch(1)
+
+    def paintEvent(self, e):
+        qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing); qp.setRenderHint(QPainter.SmoothPixmapTransform)
+        w, h = self.width(), self.height()
+        path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), 8, 8); qp.setClipPath(path)
+        qp.drawPixmap(0, 0, console_backdrop(self.aid, w, h))
+        g = QLinearGradient(0, 0, w, 0); g.setColorAt(0, QColor(8, 9, 8, 190)); g.setColorAt(0.6, QColor(8, 9, 8, 60)); g.setColorAt(1, QColor(8, 9, 8, 0))
+        qp.fillRect(0, 0, w, h, g)
+        qp.setClipping(False); qp.setPen(QPen(QColor("#2a302a"), 1)); qp.setBrush(Qt.NoBrush); qp.drawRoundedRect(QRectF(0.5, 0.5, w - 1, h - 1), 8, 8)
 
 
 class ProductPage(QWidget):
@@ -1096,7 +1257,8 @@ class ProductPage(QWidget):
         back = QPushButton("\u2190  Store"); back.setObjectName("link"); back.clicked.connect(lambda: self.ui.go("store")); crumbs.addWidget(back)
         crumbs.addWidget(lbl("  /  %s  /  %s" % ("All " + a["category"], a["name"]), "small")); crumbs.addStretch(1)
         self.v.addLayout(crumbs)
-        self.v.addWidget(lbl(a["name"], "h1"))
+        hero = ProductHero(aid, a["name"], a.get("tagline", ""))   # 3.9 PS Store-style full-width art header with big title
+        self.v.addWidget(hero)
         body = QHBoxLayout(); body.setSpacing(14)
         # gallery
         gal = QVBoxLayout(); gal.setSpacing(5)
@@ -1118,10 +1280,9 @@ class ProductPage(QWidget):
                 cc = QVBoxLayout(); cc.setSpacing(3)
                 ci = QLabel(); ci.setPixmap(book_pix(aid, sd, 130, 195, 5)); cc.addWidget(ci); cc.addWidget(lbl(cap_t, "small")); pair.addLayout(cc)
             pair.addStretch(1); side.addLayout(pair)
-        else:
-            cap = QLabel(); cap.setPixmap(capsule_pix(aid, 300, 169, 6)); side.addWidget(cap)
         tl = lbl(a["tagline"], None, True); tl.setStyleSheet("font-size:12px;color:#d3d7d3"); tl.setFixedWidth(300); side.addWidget(tl)
         info = QFrame(); info.setObjectName("infobox"); g = QGridLayout(info); g.setContentsMargins(10, 6, 10, 6); g.setVerticalSpacing(2)
+        modern_shadow(info, 20, 5, 110)   # 3.9 visual refresh
         inst = (svc.installed.get(aid) or {}).get("version")
         rows = [("CATEGORY", a["category"]), ("GENRE", a["genre"]), ("LATEST VERSION", svc.latest_version(aid)),
                 ("INSTALLED", (inst + ("  \u2B06 UPDATE" if svc.outdated_copies(aid) else "  \u2714 up to date")) if inst else "Not installed"),
@@ -1137,19 +1298,26 @@ class ProductPage(QWidget):
         for r, (k, val) in enumerate(rows):
             g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val, None, True); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
         info.setFixedWidth(440); g.setColumnStretch(1, 1); side.addWidget(info); side.addStretch(1)   # 3.5: wider info box so DEVELOPER / PUBLISHER (and LICENSE / SOURCE) fit on one line; values wrap instead of being cut
-        body.addLayout(side); body.addStretch(1)
-        self.v.addLayout(body)
+        body.addStretch(1)
+        # 3.9 PS Store-style product page: header, prominent GET/INSTALL/PLAY box, info rows, UPCOMING DLC, About, then the gallery
         # buy box
         box = QFrame(); box.setObjectName("panel"); bl = QVBoxLayout(box); bl.setContentsMargins(14, 8, 14, 8); bl.setSpacing(4)
+        modern_shadow(box, 26, 7, 120)   # 3.9 visual refresh
         verb = row.get("verb") or ("Play" if a["category"] == GAMES else "Get")
         bl.addWidget(lbl("%s %s" % (verb, a["name"]), None)); box.findChildren(QLabel)[0].setStyleSheet("font-size:14px;font-weight:800")
         self.bar = ActionBar(self.ui, aid, editions=True); bl.addWidget(self.bar); box.setMaximumWidth(1160)
+        for pb in self.bar.findChildren(QPushButton):
+            if pb.objectName() == "primary":
+                pb.setMinimumHeight(44); pb.setMinimumWidth(240); f = pb.font(); f.setPointSize(12); pb.setFont(f)
         self.v.addWidget(box)
+        side.addStretch(0)
+        self.v.addLayout(side)
         ud = a.get("upcoming_dlc")      # 3.7: upcoming-content panel (catalog "upcoming_dlc"), only for titles that have it
         if isinstance(ud, dict) and ud.get("title") and ud.get("image"):
             self.v.addWidget(UpcomingDlcPanel(self.ui, aid, ud))
         # about
         about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(14, 10, 14, 10); al.setSpacing(4)
+        modern_shadow(about, 26, 7, 120)   # 3.9 visual refresh
         al.addWidget(lbl("ABOUT THIS " + (row.get("noun") or ("GAME" if a["category"] == GAMES else "APP")), "h2"))
         d = lbl(a["about"], None, True); d.setStyleSheet("font-size:12px;color:#d3d7d3;line-height:130%"); al.addWidget(d)
         ar = a.get("age_rating")        # 3.2: optional catalog age rating (+ descriptor, + collapsible content notice), shown directly under the copyright line
@@ -1194,8 +1362,12 @@ class ProductPage(QWidget):
         if n:
             al.addSpacing(3); al.addWidget(lbl("WHAT'S NEW IN %s" % svc.latest_version(aid), "h2")); nl = lbl(n, "muted", True); al.addWidget(nl)
         about.setMaximumWidth(1160); self.v.addWidget(about)
+        gl = lbl("GALLERY", "h2"); self.v.addWidget(gl)
+        self.v.addLayout(body)
         self.v.addStretch(1)
         self.pick(0); self.sc.verticalScrollBar().setValue(0)
+        if xl.CURRENT != "en":
+            xl_retranslate()
 
     def notice_state(self, open_, lang=None):
         """3.2: collapsed by default; EN/RO toggle (only the languages the catalog provides)"""
@@ -1393,6 +1565,7 @@ class DownloadsPage(QWidget):
             for j in active + done:
                 a = svc.catalog[j.app_id]
                 row = QFrame(); row.setObjectName("panel"); h = QHBoxLayout(row); h.setContentsMargins(14, 12, 14, 12); h.setSpacing(14)
+                modern_shadow(row, 26, 7, 120)   # 3.9 visual refresh
                 im = QLabel(); im.setPixmap(capsule_pix(j.app_id, 178, 100, 5)); h.addWidget(im)
                 col = QVBoxLayout(); t = lbl(a["name"]); t.setStyleSheet("font-weight:800;font-size:15px"); col.addWidget(t)
                 bar = QProgressBar(); bar.setRange(0, 1000); bar.setTextVisible(False); bar.setFixedHeight(8); col.addWidget(bar)
@@ -1459,6 +1632,7 @@ class UpdatesPage(QWidget):
         for aid in ups + others:
             a = svc.catalog[aid]; inf = svc.installed.get(aid) or {}
             row = QFrame(); row.setObjectName("panel"); h = QHBoxLayout(row); h.setContentsMargins(14, 10, 14, 10); h.setSpacing(14)
+            modern_shadow(row, 26, 7, 120)   # 3.9 visual refresh
             im = QLabel(); im.setPixmap(capsule_pix(aid, 142, 80, 5)); h.addWidget(im)
             col = QVBoxLayout(); col.setSpacing(2); n = lbl(a["name"]); n.setStyleSheet("font-weight:800;font-size:15px"); col.addWidget(n)
             old = ", ".join("%s %s" % ("Portable" if k == "portable" else "Installed", v_ or "?") for k, _e, v_ in svc.outdated_copies(aid))
@@ -1504,6 +1678,7 @@ class ConnectPage(QWidget):
         btns.addStretch(1); v.addLayout(btns)
         self.table = QGridLayout(); self.table.setHorizontalSpacing(18); self.table.setVerticalSpacing(8)
         tb = QFrame(); tb.setObjectName("panel"); tbl = QVBoxLayout(tb); tbl.setContentsMargins(18, 14, 18, 14); tbl.addLayout(self.table)
+        modern_shadow(tb, 26, 7, 120)   # 3.9 visual refresh
         v.addWidget(tb)
         self.details = lbl("", "small", True); v.addWidget(self.details)
         v.addStretch(1)
@@ -1539,7 +1714,15 @@ class SettingsPage(QWidget):
         self.ui = ui; svc = ui.svc
         inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 10, 20, 14); v.setSpacing(12)
         v.addWidget(lbl("SETTINGS", "h2"))
+        lp = QFrame(); lp.setObjectName("panel"); ll = QHBoxLayout(lp); ll.setContentsMargins(20, 12, 20, 12); ll.setSpacing(12)
+        ll.addWidget(lbl("LANGUAGE", None)); self.langbox = QComboBox()
+        for _c, _n in xl.LANGS:
+            self.langbox.addItem(_n, _c)
+        self.langbox.setCurrentIndex(max(0, [c for c, _n in xl.LANGS].index(xl.CURRENT)))
+        self.langbox.currentIndexChanged.connect(lambda i: self.ui.set_language(self.langbox.itemData(i)))
+        ll.addWidget(self.langbox); ll.addStretch(1); v.addWidget(lp)   # 3.9 LANGUAGE switch
         p = QFrame(); p.setObjectName("panel"); pl = QVBoxLayout(p); pl.setContentsMargins(20, 16, 20, 16); pl.setSpacing(10)
+        modern_shadow(p, 26, 7, 120)   # 3.9 visual refresh
         pl.addWidget(lbl("Library folder (EX CONNECT zip installs)", None))
         r = QHBoxLayout(); self.lib = QLineEdit(svc.library_dir()); r.addWidget(self.lib, 1)
         b = QPushButton("Browse…"); b.clicked.connect(self.browse); r.addWidget(b); pl.addLayout(r)
@@ -1550,6 +1733,7 @@ class SettingsPage(QWidget):
         sv = QPushButton("Save settings"); sv.setObjectName("primary"); sv.clicked.connect(self.save); sv.setFixedWidth(200); pl.addWidget(sv)
         v.addWidget(p)
         u = QFrame(); u.setObjectName("panel"); ul = QVBoxLayout(u); ul.setContentsMargins(20, 16, 20, 16)
+        modern_shadow(u, 26, 7, 120)   # 3.9 visual refresh
         ul.addWidget(lbl("HYPERION DIGITAL EX  v%s" % APP_VERSION, None))
         self.ust = lbl("", "muted", True); ul.addWidget(self.ust)
         ub = QPushButton("Check for updates"); ub.clicked.connect(ui.check_self_update); ub.setFixedWidth(200); ul.addWidget(ub)
@@ -1691,10 +1875,10 @@ class EditProfileDialog(QDialog):
     def __init__(self, main):
         super().__init__(main)
         self.main = main; self.pr = main.profile; self.new_img = None
-        self.setWindowTitle("Edit EX PROFILE"); self.setModal(True); self.setFixedWidth(560)
+        self.setWindowTitle("Edit EX ACCOUNT"); self.setModal(True); self.setFixedWidth(560)
         self.setStyleSheet("QDialog{background:%s;border:1px solid %s} QPlainTextEdit{background:%s;border:1px solid %s;border-radius:6px;padding:6px;color:%s}" % (PANEL, LINE, PANEL2, LINE, FG))
         v = QVBoxLayout(self); v.setContentsMargins(26, 22, 26, 20); v.setSpacing(12)
-        v.addWidget(lbl("EDIT PROFILE", "h2"))
+        v.addWidget(lbl("EDIT EX ACCOUNT", "h2"))
         top = QHBoxLayout(); top.setSpacing(18)
         self.pic = QLabel(); self.pic.setFixedSize(128, 128); top.addWidget(self.pic, 0, Qt.AlignTop)
         pc = QVBoxLayout(); pc.setSpacing(6)
@@ -1777,9 +1961,10 @@ class ProfilePage(QWidget):
             return
         self._sig = sig; clear_layout(self.v)
         head = QFrame(); head.setObjectName("card"); hl = QHBoxLayout(head); hl.setContentsMargins(18, 14, 18, 14); hl.setSpacing(28)
+        modern_shadow(head)   # 3.9 visual refresh
         av = QLabel(); av.setPixmap(pr.avatar(176)); hl.addWidget(av, 0, Qt.AlignTop)
         col = QVBoxLayout(); col.setSpacing(6)
-        k = lbl("EX PROFILE"); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:12px" % ACCENT); col.addWidget(k)
+        k = lbl("EX ACCOUNT"); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px;font-size:12px" % ACCENT); col.addWidget(k)
         n = lbl(pr.data.get("name", "")); n.setStyleSheet("background:transparent;font-size:26px;font-weight:900"); col.addWidget(n)
         on = svc.online
         b = lbl("\u25CF  EX CONNECT  \u00b7  %s" % {True: "Online", False: "Offline", None: "Connecting"}[on])
@@ -1790,7 +1975,7 @@ class ProfilePage(QWidget):
         if bio:
             bl = lbl(bio, None, True); bl.setStyleSheet("background:transparent;font-size:14px;color:#e2e5e2"); bl.setMaximumWidth(640); col.addWidget(bl)
         col.addStretch(1)
-        eb = QPushButton("EDIT PROFILE"); eb.setObjectName("primary"); eb.setCursor(Qt.PointingHandCursor); eb.clicked.connect(self.ui.edit_profile)
+        eb = QPushButton("EDIT EX ACCOUNT"); eb.setObjectName("primary"); eb.setCursor(Qt.PointingHandCursor); eb.clicked.connect(self.ui.edit_profile)
         er = QHBoxLayout(); er.addWidget(eb); er.addStretch(1); col.addLayout(er)
         hl.addLayout(col, 1); self.v.addWidget(head)
         # stats
@@ -1800,6 +1985,7 @@ class ProfilePage(QWidget):
         for title, val in (("GAMES INSTALLED", str(len(games))), ("APPS & GAMES INSTALLED", str(len([a for a in svc.installed if a in svc.catalog]))),
                            ("TOTAL PLAY TIME", xc.human_time(total) if total else "\u2014")):
             c = QFrame(); c.setObjectName("card"); cl = QVBoxLayout(c); cl.setContentsMargins(20, 14, 20, 14)
+            modern_shadow(c)   # 3.9 visual refresh
             t = lbl(title, "small"); t.setStyleSheet("background:transparent"); cl.addWidget(t)
             vv = lbl(val); vv.setStyleSheet("background:transparent;font-size:26px;font-weight:900"); cl.addWidget(vv); st.addWidget(c)
         st.addStretch(1); self.v.addLayout(st)
@@ -1809,6 +1995,7 @@ class ProfilePage(QWidget):
             row.addWidget(lbl("Nothing installed yet. Install a game from the store to see it here.", "muted"))
         for aid in rec_ids:
             a = svc.catalog[aid]; c = QFrame(); c.setObjectName("card"); c.setCursor(Qt.PointingHandCursor); c.setFixedWidth(260)
+            modern_shadow(c)   # 3.9 visual refresh
             cl = QVBoxLayout(c); cl.setContentsMargins(0, 0, 0, 10); cl.setSpacing(4)
             im = QLabel(); im.setPixmap(capsule_pix(aid, 258, 145, 7)); cl.addWidget(im)
             t = lbl(a["name"]); t.setStyleSheet("background:transparent;font-weight:800;padding:0 12px"); cl.addWidget(t)
@@ -1845,144 +2032,628 @@ class GameUpdateDialog(QDialog):
         br.addWidget(up); v.addLayout(br)
 
 
+class UpdateIcon(QWidget):
+    """3.9: Xbox-style download icon drawn in code: white downward arrow over a short tray line, inside a circle with an
+    Xbox-green ring. While downloading the ring fills clockwise as a progress ring; when done it shows a checkmark."""
+
+    def __init__(self, size=64, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(size, size)
+        self.frac = 0.0; self.state = "idle"   # idle | downloading | done
+
+    def set_progress(self, f):
+        self.frac = max(0.0, min(1.0, f)); self.state = "downloading"; self.update()
+
+    def set_done(self):
+        self.state = "done"; self.frac = 1.0; self.update()
+
+    def set_idle(self):
+        self.state = "idle"; self.frac = 0.0; self.update()
+
+    def paintEvent(self, e):
+        qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing)
+        s = min(self.width(), self.height()); m = max(2.0, s * 0.07)
+        rect = QRectF(m, m, s - 2 * m, s - 2 * m)
+        qp.setPen(Qt.NoPen); qp.setBrush(QColor("#0b1a0b")); qp.drawEllipse(rect)
+        ring = QColor("#3fbf3f")
+        pw = max(2.0, s * 0.07)
+        qp.setBrush(Qt.NoBrush)
+        qp.setPen(QPen(QColor("#244024"), pw, Qt.SolidLine, Qt.RoundCap)); qp.drawEllipse(rect)
+        if self.state == "idle":
+            qp.setPen(QPen(ring, pw, Qt.SolidLine, Qt.RoundCap)); qp.drawEllipse(rect)
+        elif self.frac > 0:
+            qp.setPen(QPen(ring, pw, Qt.SolidLine, Qt.RoundCap))
+            qp.drawArc(rect, 90 * 16, -int(360 * 16 * self.frac))
+        qp.setPen(QPen(QColor("#ffffff"), max(2.0, s * 0.075), Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        cx, cy = s / 2, s / 2
+        if self.state == "done":
+            path = QPainterPath(); path.moveTo(cx - s * 0.17, cy + s * 0.01); path.lineTo(cx - s * 0.04, cy + s * 0.14); path.lineTo(cx + s * 0.19, cy - s * 0.13)
+            qp.drawPath(path)
+        else:
+            qp.drawLine(QPointF(cx, cy - s * 0.20), QPointF(cx, cy + s * 0.08))
+            path = QPainterPath(); path.moveTo(cx - s * 0.12, cy - s * 0.03); path.lineTo(cx, cy + s * 0.10); path.lineTo(cx + s * 0.12, cy - s * 0.03)
+            qp.drawPath(path)
+            qp.drawLine(QPointF(cx - s * 0.17, cy + s * 0.21), QPointF(cx + s * 0.17, cy + s * 0.21))
+
+
 class UpdateDialog(QDialog):
-    """'Update available' prompt for HYPERION DIGITAL EX itself: Update now (resumable download, SHA-256 check,
-    silent Setup, relaunch) or Later (no more prompts this session)."""
+    """3.9: Xbox-style 'Update available' panel for HYPERION DIGITAL EX itself. Update now downloads in the background
+    (delta update for the installed copy when possible, otherwise the full Setup / portable exe, resumable and parallel),
+    shows progress (MB done / total, speed), then offers 'Restart to update'. Later hides it; the download continues."""
     prog = Signal(float, str)
     failed = Signal(str)
+    ready = Signal(str)
+    sized = Signal(str)
 
     def __init__(self, main, lj):
         super().__init__(main)
         self.main, self.lj = main, lj
-        self.setWindowTitle("HYPERION DIGITAL EX update"); self.setModal(False); self.setFixedWidth(560)
-        self.setStyleSheet("QDialog{background:%s;border:1px solid %s}" % (PANEL, LINE))
-        v = QVBoxLayout(self); v.setContentsMargins(26, 24, 26, 22); v.setSpacing(12)
-        top = QHBoxLayout(); top.setSpacing(16)
-        ic = QLabel(); ic.setPixmap(QPixmap(res("assets", "icon256.png")).scaled(76, 76, Qt.KeepAspectRatio, Qt.SmoothTransformation)); top.addWidget(ic, 0, Qt.AlignTop)
+        self.setWindowTitle("HYPERION UPDATER"); self.setModal(False); self.setFixedWidth(600)
+        self.setStyleSheet("QDialog{background:#101210;border:1px solid #2a3a26;border-top:4px solid #3fbf3f;}"
+                           "QPushButton#xboxprimary{background:#107c10;border:none;border-radius:4px;color:#ffffff;font-size:14px;font-weight:800;padding:9px 26px}"
+                           "QPushButton#xboxprimary:hover{background:#1a9a1a} QPushButton#xboxprimary:disabled{background:#2a3a2a;color:#9a9f9a}"
+                           "QPushButton#xboxghost{background:#1f231f;border:1px solid #3a403a;border-radius:4px;color:#eceeec;font-size:14px;font-weight:700;padding:9px 26px}"
+                           "QPushButton#xboxghost:hover{background:#2a302a}"
+                           "QProgressBar#xboxbar{background:#1c201c;border:none;border-radius:3px;} QProgressBar#xboxbar::chunk{background:#3fbf3f;border-radius:3px}")
+        v = QVBoxLayout(self); v.setContentsMargins(30, 26, 30, 24); v.setSpacing(12)
+        top = QHBoxLayout(); top.setSpacing(18)
+        self.icon = UpdateIcon(72); top.addWidget(self.icon, 0, Qt.AlignTop)
         col = QVBoxLayout(); col.setSpacing(4)
-        k = lbl("UPDATE AVAILABLE", "h2"); k.setStyleSheet("color:%s;font-size:12px;font-weight:800;letter-spacing:2px" % ACCENT); col.addWidget(k)
-        t = lbl("HYPERION DIGITAL EX v%s" % lj.get("version"), None, True); t.setStyleSheet("font-size:21px;font-weight:900"); col.addWidget(t)
-        col.addWidget(lbl("You have v%s. The update installs in the background and HYPERION DIGITAL EX restarts by itself." % APP_VERSION, "muted", True))
+        k = lbl("HYPERION UPDATER  \u00b7  UPDATE AVAILABLE", "h2"); k.setStyleSheet("color:#3fbf3f;font-size:12px;font-weight:800;letter-spacing:2px;background:transparent"); col.addWidget(k)
+        t = lbl("HYPERION DIGITAL EX v%s" % lj.get("version"), None, True); t.setStyleSheet("font-size:24px;font-weight:900;color:#ffffff;background:transparent"); col.addWidget(t)
+        self.sub = lbl("You have v%s." % APP_VERSION, "muted", True); self.sub.setStyleSheet("color:#b9beb9;font-size:12px;background:transparent"); col.addWidget(self.sub)
         top.addLayout(col, 1); v.addLayout(top)
-        nb = QFrame(); nb.setObjectName("infobox"); nl = QVBoxLayout(nb); nl.setContentsMargins(14, 10, 14, 12)
-        nl.addWidget(lbl("WHAT'S NEW", "small"))
-        n = lbl(lj.get("notes") or "Improvements and fixes.", None, True); n.setStyleSheet("font-size:13px;color:#d3d7d3"); nl.addWidget(n)
+        nb = QFrame(); nb.setStyleSheet("QFrame{background:#171a17;border:1px solid #262b26;border-radius:6px}")
+        nl = QVBoxLayout(nb); nl.setContentsMargins(16, 10, 16, 12); nl.setSpacing(3)
+        w = lbl("WHAT'S NEW", "small"); w.setStyleSheet("background:transparent"); nl.addWidget(w)
+        notes = lj.get("notes_list") if isinstance(lj.get("notes_list"), list) else None
+        if not notes:
+            txt = (lj.get("notes") or "").strip()
+            notes = [x.strip(" -\u2022\t") for x in re.split(r"\r?\n+", txt) if x.strip()] if txt else []
+        for line in (notes or ["Improvements and fixes."])[:8]:
+            n = lbl("\u2022  " + str(line), None, True); n.setStyleSheet("font-size:13px;color:#d3d7d3;background:transparent"); nl.addWidget(n)
         v.addWidget(nb)
-        self.bar = QProgressBar(); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(8); self.bar.hide(); v.addWidget(self.bar)
-        self.info = lbl("", "small", True); self.info.hide(); v.addWidget(self.info)
-        row = QHBoxLayout(); row.addStretch(1)
-        self.later = QPushButton("Later"); self.later.setObjectName("ghost"); self.later.setMinimumWidth(110); self.later.clicked.connect(self.on_later); row.addWidget(self.later)
-        self.go = QPushButton("Update now"); self.go.setObjectName("primary"); self.go.setMinimumWidth(170); self.go.clicked.connect(self.start); row.addWidget(self.go)
+        self.bar = QProgressBar(); self.bar.setObjectName("xboxbar"); self.bar.setRange(0, 1000); self.bar.setTextVisible(False); self.bar.setFixedHeight(6); self.bar.hide(); v.addWidget(self.bar)
+        self.info = lbl("", "small", True); self.info.setStyleSheet("color:#b9beb9;font-size:12px"); self.info.hide(); v.addWidget(self.info)
+        row = QHBoxLayout(); row.setSpacing(10); row.addStretch(1)
+        self.later = QPushButton("Later"); self.later.setObjectName("xboxghost"); self.later.setCursor(Qt.PointingHandCursor); self.later.setMinimumWidth(120); self.later.clicked.connect(self.on_later); row.addWidget(self.later)
+        self.go = QPushButton("Update now"); self.go.setObjectName("xboxprimary"); self.go.setCursor(Qt.PointingHandCursor); self.go.setMinimumWidth(190); self.go.clicked.connect(self.on_go); row.addWidget(self.go)
         v.addLayout(row)
-        self.prog.connect(self.on_prog); self.failed.connect(self.on_fail)
-        self.cancel_flag = False
+        self.prog.connect(self.on_prog); self.failed.connect(self.on_fail); self.ready.connect(self.on_ready); self.sized.connect(self.on_sized)
+        self.cancel_flag = False; self.state = "idle"; self.result = None
+        import threading
+        threading.Thread(target=self.probe_size, daemon=True).start()
+        if main.upd_ready and main.upd_ready.get("version") == lj.get("version"):
+            self.result = main.upd_ready; QTimer.singleShot(0, lambda: self.on_ready(main.upd_ready["text"]))
+
+    def is_portable(self):
+        return getattr(sys, "frozen", False) and not xd.install_dir()
+
+    def probe_size(self):
+        lj = self.lj
+        try:
+            if xd.install_dir() and lj.get("manifest_url"):
+                man = xd.fetch_manifest(lj["manifest_url"])
+                changed, _extra = xd.local_state(xd.install_dir(), man["files"])
+                size = sum(f["size"] for f in changed)
+                self.sized.emit("HYPERION UPDATER  \u00b7  %s to download (%d of %d files changed)" % (xc.human(size), len(changed), len(man["files"])))
+                return
+            url = (lj.get("portable_url") if self.is_portable() else None) or lj.get("installer_url") or lj.get("url")
+            size, _r = xd.remote_size(url) if url else (None, False)
+            self.sized.emit("Full download  \u00b7  %s%s" % (xc.human(size) if size else "size unknown", "  \u00b7  portable" if self.is_portable() else ""))
+        except Exception:
+            pass
+
+    def on_sized(self, text):
+        if self.state == "idle":
+            self.sub.setText("You have v%s.   %s" % (APP_VERSION, text))
 
     def on_later(self):
-        self.main.update_dismissed = True; self.cancel_flag = True; self.close()
+        self.main.update_dismissed = True; self.hide()
 
     def closeEvent(self, e):
-        self.main.update_dismissed = True; self.cancel_flag = True; e.accept()
+        self.main.update_dismissed = True; e.accept()
 
     def on_prog(self, f, text):
         self.bar.setValue(int(f * 1000)); self.info.setText(text)
+        self.icon.set_progress(f); self.main.update_badge_progress(f)
 
     def on_fail(self, msg):
-        self.info.setText(msg); self.go.setEnabled(True); self.go.setText("Try again"); self.later.setEnabled(True)
+        self.state = "idle"; self.icon.set_idle(); self.main.update_badge_progress(None)
+        self.info.setText(msg); self.info.show(); self.go.setEnabled(True); self.go.setText("Try again"); self.later.setEnabled(True)
+
+    def on_ready(self, text):
+        self.state = "ready"; self.icon.set_done()
+        self.bar.setValue(1000); self.bar.show(); self.info.setText(text); self.info.show()
+        self.go.setEnabled(True); self.go.setText("Restart to update"); self.later.setText("Later")
+        self.main.update_badge_ready()
+
+    def on_go(self):
+        if self.state == "ready":
+            return self.apply_now()
+        if self.state == "downloading":
+            return
+        self.start()
 
     def start(self):
-        self.go.setEnabled(False); self.go.setText("Updating\u2026"); self.bar.show(); self.info.show(); self.cancel_flag = False
+        self.state = "downloading"
+        self.go.setEnabled(False); self.go.setText("Downloading\u2026"); self.bar.show(); self.info.show(); self.cancel_flag = False
+        self.icon.set_progress(0)
         import threading
         threading.Thread(target=self.run, daemon=True).start()
 
     def run(self):
-        lj = self.lj; exe = sys.executable
-        portable = getattr(sys, "frozen", False) and ("\\Programs\\" not in exe)
+        lj = self.lj; ver = lj.get("version")
+        root = xd.install_dir()
+        if root and lj.get("manifest_url") and lj.get("files_url") and not os.environ.get("HDX_NO_DELTA"):
+            try:
+                def pr(done, total, speed, nfiles):
+                    self.prog.emit(done / total if total else 1.0, "HYPERION UPDATER  \u00b7  downloading  \u00b7  %s of %s  \u00b7  %s/s  \u00b7  %d file%s" % (
+                        xc.human(done), xc.human(total), xc.human(speed), nfiles, "" if nfiles == 1 else "s"))
+                r = xd.prepare(root, self.main.svc.dir, lj["manifest_url"], lj["files_url"], ver, progress=pr, cancel=lambda: self.cancel_flag)
+                self.result = {"kind": "delta", "version": ver, "stage": r["stage"],
+                               "text": "HYPERION UPDATER  \u00b7  ready to install  \u00b7  %s downloaded in %.1f s  \u00b7  %d file%s" % (
+                                   xc.human(r["bytes"]), r["seconds"], len(r["changed"]), "" if len(r["changed"]) == 1 else "s")}
+                self.main.upd_ready = self.result
+                return self.ready.emit(self.result["text"])
+            except InterruptedError:
+                return
+            except Exception as e:
+                self.prog.emit(0, "HYPERION UPDATER  \u00b7  small update not possible (%s). Downloading the full update\u2026" % (str(e)[:80] or type(e).__name__))
+        return self.run_full()
+
+    def run_full(self):
+        lj = self.lj
+        portable = self.is_portable()
         url = (lj.get("portable_url") if portable else None) or lj.get("installer_url") or lj.get("url")
         if not url:
             return self.failed.emit("No download is listed for this update.")
-        is_portable_dl = portable and url == lj.get("portable_url")
         name = url.rsplit("/", 1)[-1]
         dl = os.path.join(self.main.svc.dir, "downloads"); os.makedirs(dl, exist_ok=True)
         part = os.path.join(dl, name + ".part"); final = part[:-5]
         sha = size = None
-        try:  # expected SHA-256 from the GitHub release
-            m = __import__("re").search(r"/releases/download/([^/]+)/", url)
+        try:
+            m = re.search(r"/releases/download/([^/]+)/", url)
             rel = xc.fetch_json("https://api.github.com/repos/Teobokki/%s/releases/tags/%s" % (xc.SELF_REPO, m.group(1)))
             for a in rel.get("assets", []):
                 if a["name"] == name:
                     sha = (a.get("digest") or "").replace("sha256:", "") or None; size = a.get("size")
         except Exception:
             pass
-        backoff = 2
-        while True:
-            if self.cancel_flag:
-                return
-            have = os.path.getsize(part) if os.path.exists(part) else 0
-            if size and have >= size:
-                break
+        is_port_dl = portable and url == lj.get("portable_url")
+        label = "HYPERION UPDATER  \u00b7  downloading portable update" if is_port_dl else "HYPERION UPDATER  \u00b7  downloading full update"
+
+        def pr(done, total, speed):
+            left = ("  \u00b7  %s left" % xc.human(max((total or 0) - done, 0))) if total else ""
+            self.prog.emit(done / total if total else 0, "%s  \u00b7  %s of %s%s  \u00b7  %s/s" % (label, xc.human(done), xc.human(total), left, xc.human(speed)))
+        try:
+            if not size:
+                size, _r = xd.remote_size(url)
             try:
-                req = xc.urllib.request.Request(url, headers=dict(xc.UA, **({"Range": "bytes=%d-" % have} if have else {})))
-                with xc.open_url(req, timeout=45) as r:
-                    if have and r.status == 200:
-                        have = 0
-                    cr = r.headers.get("Content-Range")
-                    if cr and cr.rsplit("/", 1)[-1].isdigit():
-                        size = int(cr.rsplit("/", 1)[-1])
-                    elif r.headers.get("Content-Length") and not size:
-                        size = have + int(r.headers["Content-Length"])
-                    done = have; t0 = time.time(); last = 0
-                    with open(part, "ab" if have else "wb") as f:
-                        while not self.cancel_flag:
-                            b = r.read(32768)
-                            if not b:
-                                break
-                            f.write(b); done += len(b)
-                            if self.main.svc.throttle:
-                                time.sleep(len(b) / (self.main.svc.throttle * 1024))
-                            if time.time() - last > 0.2:
-                                last = time.time(); sp = (done - have) / max(time.time() - t0, 0.01)
-                                self.prog.emit(done / size if size else 0, "Downloading %s  \u00b7  %s of %s  \u00b7  %s/s" % (name, xc.human(done), xc.human(size), xc.human(sp)))
-                backoff = 2
-                if not size or (os.path.getsize(part) >= size):
-                    break
-            except xc.urllib.error.HTTPError as e:
-                if e.code == 416:
-                    break
-                self.prog.emit(0, "HTTP %d, retrying\u2026" % e.code); time.sleep(backoff); backoff = min(backoff * 2, 30)
-            except Exception as e:
-                self.prog.emit(self.bar.value() / 1000, "Connection lost, retrying\u2026"); time.sleep(backoff); backoff = min(backoff * 2, 30)
+                xd.parallel_download(url, part, size, progress=pr, cancel=lambda: self.cancel_flag)
+            except InterruptedError:
+                return
+            except Exception:
+                xd.single_download(url, part, size, progress=pr, cancel=lambda: self.cancel_flag)
+        except InterruptedError:
+            return
+        except Exception as e:
+            return self.failed.emit("Download failed (%s). Press Try again." % type(e).__name__)
         self.prog.emit(1, "Verifying SHA-256\u2026")
-        import hashlib
-        h = hashlib.sha256()
-        with open(part, "rb") as f:
-            for b in iter(lambda: f.read(1 << 20), b""):
-                h.update(b)
-        if (sha and h.hexdigest() != sha.lower()) or (size and os.path.getsize(part) != size):
+        if (sha and xd.sha256_file(part) != sha.lower()) or (size and os.path.getsize(part) != size):
             os.remove(part); return self.failed.emit("Verification failed (the download was corrupted). Press Try again.")
         os.replace(part, final)
-        self.prog.emit(1, "Verified. Installing and restarting HYPERION DIGITAL EX\u2026")
+        self.result = {"kind": "portable" if is_port_dl else "setup", "version": lj.get("version"),
+                       "file": final, "text": "HYPERION UPDATER  \u00b7  ready to install  \u00b7  %s downloaded and verified" % xc.human(os.path.getsize(final))}
+        self.main.upd_ready = self.result
+        self.ready.emit(self.result["text"])
+
+    def apply_now(self):
+        r = self.result or self.main.upd_ready
+        if not r:
+            return
+        exe = sys.executable
         try:
-            bat = os.path.join(self.main.svc.dir, "self_update.cmd")
-            if is_portable_dl:
-                body = 'ping 127.0.0.1 -n 3 >nul\r\nmove /y "%s" "%s" >nul\r\nstart "" "%s"\r\n' % (final, exe, exe)
+            if r["kind"] == "delta":
+                xd.launch_helper(xd.helper_script(r["stage"], exe, os.getpid()), r["stage"])
             else:
-                inst = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "HYPERION DIGITAL EX", "HYPERION DIGITAL EX.exe")
-                relaunch = exe if (getattr(sys, "frozen", False) and not portable) else inst
-                body = ('ping 127.0.0.1 -n 3 >nul\r\n"%s" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS\r\n'
-                        'start "" "%s"\r\n' % (final, relaunch))
-            with open(bat, "w") as f:
-                f.write("@echo off\r\n" + body)
+                bat = os.path.join(self.main.svc.dir, "self_update.cmd")
+                if r["kind"] == "portable":
+                    body = 'ping 127.0.0.1 -n 3 >nul\r\nmove /y "%s" "%s" >nul\r\nstart "" "%s"\r\n' % (r["file"], exe, exe)
+                else:
+                    inst = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "HYPERION DIGITAL EX", "HYPERION DIGITAL EX.exe")
+                    relaunch = exe if xd.install_dir() else inst
+                    body = ('ping 127.0.0.1 -n 3 >nul\r\n"%s" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS\r\n'
+                            'start "" "%s"\r\n' % (r["file"], relaunch))
+                with open(bat, "w") as f:
+                    f.write("@echo off\r\n" + body)
+                if os.environ.get("HDX_UPDATE_DRYRUN"):
+                    return self.info.setText("Dry run: verified, would run %s" % bat)
+                subprocess.Popen(["cmd", "/c", bat], creationflags=xc.CREATE_NO_WINDOW | 0x00000008 | 0x00000200, close_fds=True,
+                                 env=xc.clean_env(), cwd=xc.safe_cwd())
             if os.environ.get("HDX_UPDATE_DRYRUN"):
-                return self.prog.emit(1, "Dry run: verified %s, would run %s" % (name, bat))
-            subprocess.Popen(["cmd", "/c", bat], creationflags=xc.CREATE_NO_WINDOW | 0x00000008 | 0x00000200, close_fds=True,
-                             env=xc.clean_env(), cwd=xc.safe_cwd())
+                return self.info.setText("Dry run: would apply %s" % r["kind"])
             self.main.svc.save()
             os._exit(0)
         except Exception as e:
             self.failed.emit("Could not start the update: %s" % e)
 
 
-PAGE_CLASSES = {"store": StorePage, "library": LibraryPage, "product": ProductPage, "downloads": DownloadsPage, "connect": ConnectPage,
+class GameOverlay(QWidget):
+    """3.9 in-game overlay (Esc toggles it while an HDE-launched game is focused). Recording is done by EX CREATOR STUDIO."""
+
+    def __init__(self, ui):
+        super().__init__(None, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
+        self.ui = ui; self.aid = None
+        self.setAttribute(Qt.WA_TranslucentBackground); self.setFixedSize(460, 330)
+        outer = QVBoxLayout(self); outer.setContentsMargins(0, 0, 0, 0)
+        panel = QFrame(); panel.setObjectName("ovpanel")
+        panel.setStyleSheet("QFrame#ovpanel{background:rgba(14,16,14,0.94);border:1px solid rgba(80,175,50,0.75);border-radius:10px}")
+        outer.addWidget(panel)
+        v = QVBoxLayout(panel); v.setContentsMargins(22, 16, 22, 18); v.setSpacing(8)
+        top = QHBoxLayout(); k = lbl("IN-GAME OVERLAY", "small"); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px" % ACCENT)
+        top.addWidget(k); top.addStretch(1)
+        self.clock = lbl("", None); self.clock.setStyleSheet("background:transparent;color:#d3d7d3;font-weight:700"); top.addWidget(self.clock); v.addLayout(top)
+        self.title = lbl("", None, True); self.title.setStyleSheet("background:transparent;color:#ffffff;font-size:24px;font-weight:900"); v.addWidget(self.title)
+        self.rec = QPushButton(); self.rec.setObjectName("primary"); self.rec.setCursor(Qt.PointingHandCursor); self.rec.setMinimumHeight(52)
+        f = self.rec.font(); f.setPointSize(13); self.rec.setFont(f); self.rec.clicked.connect(self.record); v.addWidget(self.rec)
+        self.note = lbl("", "muted", True); self.note.setStyleSheet("background:transparent;color:#b9beb9;font-size:11px"); v.addWidget(self.note)
+        row = QHBoxLayout()
+        self.openb = QPushButton("Open recordings"); self.openb.setCursor(Qt.PointingHandCursor); self.openb.clicked.connect(self.open_recordings); row.addWidget(self.openb)
+        row.addStretch(1)
+        cb = QPushButton("Close"); cb.setCursor(Qt.PointingHandCursor); cb.clicked.connect(self.hide); row.addWidget(cb)
+        v.addStretch(1); v.addLayout(row)
+        hint = lbl("Esc opens and closes this overlay", "small"); hint.setStyleSheet("background:transparent"); v.addWidget(hint)
+        self.timer = QTimer(self, interval=1000, timeout=self.tick)
+
+    def tick(self):
+        self.clock.setText(time.strftime("%H:%M"))
+
+    def show_for(self, aid):
+        self.aid = aid
+        self.title.setText((self.ui.svc.catalog.get(aid) or {}).get("name", ""))
+        self.refresh(); self.tick(); self.timer.start()
+        scr = QApplication.primaryScreen().availableGeometry()
+        self.move(scr.center().x() - self.width() // 2, scr.center().y() - self.height() // 2)
+        if xl.CURRENT != "en":
+            xl_retranslate()
+        self.show(); self.raise_()
+
+    def refresh(self):
+        if xov.ecs_exe():
+            self.rec.setText("Open EX CREATOR STUDIO")
+            self.note.setText("Recording from this overlay needs an EX CREATOR STUDIO update. Open EX CREATOR STUDIO and record with Ctrl+Shift+R.")
+        else:
+            self.rec.setText("Get EX CREATOR STUDIO")
+            self.note.setText("EX CREATOR STUDIO is not installed.")
+
+    def record(self):
+        exe = xov.ecs_exe()
+        if exe:
+            try:
+                subprocess.Popen([exe], cwd=os.path.dirname(exe))
+            except Exception:
+                pass
+        else:
+            self.hide(); self.ui.showNormal(); self.ui.raise_(); self.ui.activateWindow(); self.ui.open_product("ex-creator-studio")
+
+    def open_recordings(self):
+        d = xov.recordings_dir()
+        try:
+            os.makedirs(d, exist_ok=True)
+        except Exception:
+            pass
+        QDesktopServices.openUrl(QUrl.fromLocalFile(d))
+
+
+class FriendsPage(QWidget):
+    """3.9: FRIENDS - friend code (from the EX PROFILE identity key), friends list with online status, and 1:1 HYPERION CHAT.
+    Messages vanish 24 hours after they were sent."""
+    updated = Signal()
+
+    def __init__(self, ui):
+        super().__init__()
+        self.ui = ui
+        self.chat = ui.chat
+        self.sel = None
+        root = QHBoxLayout(self); root.setContentsMargins(20, 12, 20, 12); root.setSpacing(14)
+        left = QFrame(); left.setObjectName("panel"); left.setFixedWidth(330); modern_shadow(left, 26, 7, 120)
+        lv = QVBoxLayout(left); lv.setContentsMargins(14, 12, 14, 12); lv.setSpacing(8)
+        lv.addWidget(lbl("FRIENDS", "h2"))
+        me = QHBoxLayout(); me.setSpacing(10)
+        av = QLabel(); av.setPixmap(ui.profile.avatar(40)); me.addWidget(av)
+        mc = QVBoxLayout(); mc.setSpacing(0)
+        nm = lbl(ui.profile.data.get("name", "Player")); nm.setStyleSheet("font-weight:800;font-size:14px"); mc.addWidget(nm)
+        mc.addWidget(lbl("YOUR FRIEND CODE", "small")); me.addLayout(mc, 1); lv.addLayout(me)
+        self.code = QLineEdit(self.chat.code); self.code.setReadOnly(True); self.code.setStyleSheet("font-size:10px"); lv.addWidget(self.code)
+        cp = QPushButton("Copy friend code"); cp.setCursor(Qt.PointingHandCursor)
+        cp.clicked.connect(lambda: (QApplication.clipboard().setText(self.chat.code), cp.setText("Copied"))); lv.addWidget(cp)
+        add = QHBoxLayout(); add.setSpacing(6)
+        self.inp = QLineEdit(); self.inp.setPlaceholderText("Enter a friend's code"); add.addWidget(self.inp, 1)
+        ab = QPushButton("Add"); ab.setObjectName("primary"); ab.setCursor(Qt.PointingHandCursor); ab.clicked.connect(self.add_friend); add.addWidget(ab)
+        lv.addLayout(add)
+        self.addmsg = lbl("", "small", True); lv.addWidget(self.addmsg)
+        self.list = QListWidget(); self.list.itemClicked.connect(self.pick); lv.addWidget(self.list, 1)
+        root.addWidget(left)
+        right = QFrame(); right.setObjectName("panel"); modern_shadow(right, 26, 7, 120)
+        rv = QVBoxLayout(right); rv.setContentsMargins(16, 12, 16, 12); rv.setSpacing(8)
+        hd = QHBoxLayout()
+        self.title = lbl("HYPERION CHAT", "h2"); hd.addWidget(self.title); hd.addStretch(1)
+        note = lbl("Messages vanish after 24h", "small"); note.setStyleSheet("color:%s;background:transparent" % ORANGE); hd.addWidget(note)
+        rv.addLayout(hd)
+        self.scroll_area = QScrollArea(); self.scroll_area.setWidgetResizable(True)
+        self.msgs = QWidget(); self.mv = QVBoxLayout(self.msgs); self.mv.setContentsMargins(4, 4, 4, 4); self.mv.setSpacing(6); self.mv.addStretch(1)
+        self.scroll_area.setWidget(self.msgs); rv.addWidget(self.scroll_area, 1)
+        sr = QHBoxLayout(); sr.setSpacing(6)
+        self.text = QLineEdit(); self.text.setPlaceholderText("Write a message"); self.text.returnPressed.connect(self.send); sr.addWidget(self.text, 1)
+        sb = QPushButton("Send"); sb.setObjectName("primary"); sb.setCursor(Qt.PointingHandCursor); sb.clicked.connect(self.send); sr.addWidget(sb)
+        rv.addLayout(sr)
+        root.addWidget(right, 1)
+        self.updated.connect(self.refresh)
+        self.refresh()
+
+    def add_friend(self):
+        code = self.inp.text().strip()
+        if not code:
+            return
+        self.addmsg.setText("Adding\u2026")
+        import threading
+        def run():
+            try:
+                self.chat.add_friend(code); self.ui.bridge.event.emit("chat_added", "ok")
+            except Exception as e:
+                self.ui.bridge.event.emit("chat_added", "Could not add: %s" % (str(e)[:80] or type(e).__name__))
+        threading.Thread(target=run, daemon=True).start()
+
+    def on_added(self, msg):
+        self.addmsg.setText("Friend added." if msg == "ok" else msg)
+        if msg == "ok":
+            self.inp.clear()
+        self.refresh()
+
+    def pick(self, item):
+        self.sel = item.data(Qt.UserRole); self.refresh()
+
+    def refresh(self):
+        cur = self.sel
+        self.list.clear()
+        for h, f in sorted(self.chat.data["friends"].items(), key=lambda kv: (not self.chat.online(kv[0]), kv[1].get("name", ""))):
+            on = self.chat.online(h)
+            it = QListWidgetItem("%s  %s%s" % ("\u25CF" if on else "\u25CB", f.get("name") or "Friend", "   (new)" if f.get("pending") else ""))
+            it.setData(Qt.UserRole, h); it.setForeground(QColor("#86d36a" if on else MUTED)); self.list.addItem(it)
+            if h == cur:
+                self.list.setCurrentItem(it)
+        if self.sel is None and self.chat.data["friends"]:
+            self.sel = next(iter(self.chat.data["friends"]))
+        while self.mv.count() > 1:
+            it = self.mv.takeAt(0); w = it.widget()
+            if w:
+                w.deleteLater()
+        if not self.sel:
+            self.title.setText("HYPERION CHAT")
+            self.mv.insertWidget(0, lbl("Add a friend with their friend code, then pick them to chat.", "muted", True))
+            return
+        f = self.chat.data["friends"].get(self.sel, {})
+        self.title.setText("HYPERION CHAT  \u00b7  %s  \u00b7  %s" % (f.get("name") or "Friend", "ONLINE" if self.chat.online(self.sel) else "OFFLINE"))
+        now = time.time()
+        for m in self.chat.messages(self.sel):
+            left = max(0, 24 * 3600 - (now - m["ts"]))
+            hint = "%s  \u00b7  vanishes in %dh %02dm" % (time.strftime("%H:%M", time.localtime(m["ts"])), left // 3600, (left % 3600) // 60)
+            bub = QFrame()
+            bub.setStyleSheet("QFrame{background:%s;border:1px solid %s;border-radius:8px}" % ("#1d3a17" if m["from_me"] else "#1f221f", "#2f5a26" if m["from_me"] else LINE))
+            bl = QVBoxLayout(bub); bl.setContentsMargins(10, 6, 10, 6); bl.setSpacing(1)
+            t = lbl(m["text"], None, True); t.setStyleSheet("background:transparent;font-size:13px"); bl.addWidget(t)
+            s = lbl(hint, "small"); s.setStyleSheet("background:transparent"); bl.addWidget(s)
+            row = QHBoxLayout(); row.setContentsMargins(0, 0, 0, 0)
+            if m["from_me"]:
+                row.addStretch(1); row.addWidget(bub)
+            else:
+                row.addWidget(bub); row.addStretch(1)
+            wrap = QWidget(); wrap.setLayout(row)
+            self.mv.insertWidget(self.mv.count() - 1, wrap)
+        QTimer.singleShot(50, lambda: self.scroll_area.verticalScrollBar().setValue(self.scroll_area.verticalScrollBar().maximum()))
+
+    def send(self):
+        if not self.sel or not self.text.text().strip():
+            return
+        txt = self.text.text(); self.text.clear()
+        import threading
+        h = self.sel
+        def run():
+            try:
+                self.chat.send(h, txt)
+            except Exception as e:
+                self.ui.bridge.event.emit("chat_added", "Message not sent (%s)" % type(e).__name__)
+            self.updated.emit()
+        threading.Thread(target=run, daemon=True).start()
+        self.refresh()
+
+
+_SQ_CACHE = {}
+_BD_CACHE = {}
+
+
+def square_pix(aid, s, radius=6):
+    key = (aid, s, art(aid, "cover.jpg"))
+    hit = _SQ_CACHE.get(key)
+    if hit is not None:
+        return hit
+    out = _square_pix(aid, s, radius)
+    if len(_SQ_CACHE) > 400:
+        _SQ_CACHE.clear()
+    _SQ_CACHE[key] = out
+    return out
+
+
+def _square_pix(aid, s, radius=6):
+    """square tile art from the title's existing art: cover.jpg if present, else capsule/hero, fitted whole over a blurred fill."""
+    for n in ("cover.jpg", "capsule.jpg", "hero.jpg", "icon.png"):
+        p = art(aid, n)
+        if os.path.exists(p):
+            src = pix(p)
+            if not src.isNull():
+                out = QPixmap(s, s); out.fill(QColor(PANEL))
+                qp = QPainter(out); qp.setRenderHint(QPainter.SmoothPixmapTransform)
+                bg = cover_pix(src, s, s).scaled(max(s // 10, 4), max(s // 10, 4), Qt.IgnoreAspectRatio, Qt.SmoothTransformation).scaled(s, s, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+                qp.drawPixmap(0, 0, bg); qp.fillRect(0, 0, s, s, QColor(0, 0, 0, 70))
+                fg = src.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                qp.drawPixmap((s - fg.width()) // 2, (s - fg.height()) // 2, fg); qp.end()
+                return out
+    out = QPixmap(s, s); out.fill(QColor(PANEL)); return out
+
+
+class DashTile(QFrame):
+    """3.9 HOME dashboard tile: square art, title, QUICK RESUME-style recent-play label, one-click PLAY / INSTALL."""
+    focused = Signal(str)
+    SMALL, BIG = 150, 196
+
+    def __init__(self, dash, ui, aid, recent=False):
+        super().__init__()
+        self.dash, self.ui, self.aid, self.recent = dash, ui, aid, recent
+        self.setObjectName("dashtile")
+        self.setStyleSheet("QFrame#dashtile{background:transparent;border:3px solid transparent;border-radius:8px}"
+                           "QFrame#dashtile[focus=\"true\"]{border:3px solid #ffffff}")
+        self.setCursor(Qt.PointingHandCursor)
+        v = QVBoxLayout(self); v.setContentsMargins(5, 5, 5, 5); v.setSpacing(4)
+        self.img = QLabel(); self.img.setAlignment(Qt.AlignCenter); v.addWidget(self.img, 0, Qt.AlignHCenter)
+        self.name = lbl(ui.svc.catalog[aid]["name"], None, True); self.name.setAlignment(Qt.AlignCenter)
+        self.name.setStyleSheet("background:transparent;font-weight:800;font-size:12px;color:#ffffff"); v.addWidget(self.name)
+        self.badge = lbl("QUICK RESUME  \u00b7  RECENTLY PLAYED", "small"); self.badge.setAlignment(Qt.AlignCenter)
+        self.badge.setStyleSheet("background:%s;color:#0e0f0e;font-weight:900;font-size:9px;border-radius:7px;padding:1px 7px" % GREEN)
+        self.badge.setVisible(recent); v.addWidget(self.badge, 0, Qt.AlignHCenter)
+        self.btn = QPushButton(); self.btn.setObjectName("primary"); self.btn.setCursor(Qt.PointingHandCursor); self.btn.clicked.connect(self.action)
+        v.addWidget(self.btn, 0, Qt.AlignHCenter)
+        self.set_focus(False); self.refresh()
+
+    def set_focus(self, on):
+        s = self.BIG if on else self.SMALL
+        self.img.setPixmap(square_pix(self.aid, s))
+        self.img.setFixedSize(s, s)
+        self.setFixedWidth(s + 16)
+        self.name.setVisible(on)
+        self.setProperty("focus", "true" if on else "false"); self.style().unpolish(self); self.style().polish(self)
+
+    def refresh(self):
+        st = self.ui.svc.status(self.aid)
+        txt = {"play": "\u25B6  PLAY", "playing": "PLAYING", "update": "\u25B6  PLAY", "install": "INSTALL"}.get(st, st.upper())
+        self.btn.setText(txt); self.btn.setEnabled(st != "playing")
+
+    def action(self):
+        st = self.ui.svc.status(self.aid)
+        if st in ("play", "update"):
+            self.ui.svc.play(self.aid)
+        elif st == "install":
+            self.ui.svc.install(self.aid)
+        self.ui.refresh_all()
+
+    def enterEvent(self, e):
+        self.dash.focus(self.aid)
+
+    def mousePressEvent(self, e):
+        self.dash.focus(self.aid)
+
+
+class HomeDashboard(QWidget):
+    """3.9: Xbox Series-style HOME dashboard - top row of large square tiles (most recent first), focused tile bigger,
+    hero background follows the focused tile, one-click PLAY/INSTALL, QUICK RESUME-style recent label, rows below, FRIENDS column."""
+
+    def __init__(self, ui):
+        super().__init__()
+        self.ui = ui
+        self._hero = None; self._hero_key = None
+        self.tiles = {}
+        outer = QHBoxLayout(self); outer.setContentsMargins(0, 0, 0, 0); outer.setSpacing(0)
+        inner = QWidget(); v = QVBoxLayout(inner); v.setContentsMargins(20, 12, 14, 14); v.setSpacing(8)
+        recent = self.recent_ids()
+        feat = [a for a in ui.svc.featured() if a in ui.svc.catalog]
+        top = list(recent)
+        for a in feat + self.installed_ids() + list(ui.svc.catalog):
+            if a not in top:
+                top.append(a)
+        self.recent_set = set(recent)
+        v.addWidget(lbl("HOME", "h2"))
+        rowl = QHBoxLayout(); rowl.setSpacing(12); rowl.setContentsMargins(4, 8, 4, 8)
+        for aid in top:
+            t = DashTile(self, ui, aid, recent=aid in self.recent_set and aid in (ui.svc.state.get("last_played") or {}))
+            self.tiles[aid] = t; rowl.addWidget(t, 0, Qt.AlignBottom)
+        rowl.addStretch(1)
+        holder = QWidget(); holder.setLayout(rowl)
+        sa = QScrollArea(); sa.setWidgetResizable(True); sa.setWidget(holder); sa.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        sa.setFixedHeight(self.tiles[top[0]].sizeHint().height() + 90 if top else 10); sa.setStyleSheet("QScrollArea{background:transparent;border:none}")
+        v.addWidget(sa)
+        self.focus_id = top[0] if top else (feat[0] if feat else None)
+        self.caption = lbl("", None, True); self.caption.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); v.addWidget(self.caption)
+        for row in ui.svc.rows():
+            rids = [a["id"] for a in ui.svc.catalog.values() if ui.svc.row_of(a["id"])["id"] == row["id"]]
+            if not rids:
+                continue
+            rids.sort(key=lambda x: x not in ui.svc.featured())
+            v.addWidget(lbl("%s  \u00b7  %d" % (row["title"], len(rids)), "h2"))
+            v.addLayout(self._tile_row(rids, portrait=row.get("card") == "portrait"))
+        v.addStretch(1)
+        outer.addWidget(scroll(inner), 1)
+        side = QFrame(); side.setObjectName("panel"); side.setFixedWidth(270); modern_shadow(side, 26, 7, 120)
+        sv = QVBoxLayout(side); sv.setContentsMargins(14, 12, 14, 12); sv.setSpacing(6)
+        hd = QHBoxLayout(); hd.addWidget(lbl("FRIENDS", "h2")); hd.addStretch(1)
+        ob = QPushButton("Open HYPERION CHAT"); ob.setObjectName("link"); ob.setCursor(Qt.PointingHandCursor); ob.clicked.connect(lambda: ui.go("friends")); hd.addWidget(ob)
+        sv.addLayout(hd)
+        ch = ui.chat
+        if not ch.data["friends"]:
+            sv.addWidget(lbl("No friends yet. Open HYPERION CHAT and share your friend code.", "muted", True))
+        for h, f in list(ch.data["friends"].items())[:12]:
+            on = ch.online(h)
+            r = lbl("%s  %s  \u00b7  %s" % ("\u25CF" if on else "\u25CB", f.get("name") or "Friend", "Online" if on else "Offline"), None, True)
+            r.setStyleSheet("color:%s;font-size:12px;background:transparent" % ("#86d36a" if on else MUTED)); sv.addWidget(r)
+        sv.addStretch(1)
+        wrap = QVBoxLayout(); wrap.setContentsMargins(0, 12, 20, 14); wrap.addWidget(side)
+        outer.addLayout(wrap)
+        if self.focus_id:
+            self.focus(self.focus_id)
+
+    def focus(self, aid):
+        self.focus_id = aid
+        for k, t in self.tiles.items():
+            t.set_focus(k == aid)
+        a = self.ui.svc.catalog.get(aid) or {}
+        self.caption.setText("%s   \u00b7   %s" % (a.get("name", ""), a.get("tagline", "")))
+        self.update()
+
+    def _tile_row(self, ids, portrait=False):
+        rowl = QHBoxLayout(); rowl.setSpacing(14); rowl.setContentsMargins(4, 6, 4, 8)
+        for aid in ids:
+            c = BookCard(self.ui, aid) if portrait else Card(self.ui, aid, square=True)
+            c.clicked.connect(self.ui.open_product); rowl.addWidget(c, 0, Qt.AlignTop)
+        rowl.addStretch(1)
+        holder = QWidget(); holder.setLayout(rowl)
+        sa = QScrollArea(); sa.setWidgetResizable(True); sa.setWidget(holder); sa.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        sa.setFixedHeight(holder.sizeHint().height() + 22); sa.setStyleSheet("QScrollArea{background:transparent;border:none}")
+        out = QVBoxLayout(); out.setContentsMargins(0, 0, 0, 0); out.addWidget(sa)
+        return out
+
+    def recent_ids(self):
+        svc = self.ui.svc
+        lp = svc.state.get("last_played", {}) or {}
+        ids = [a for a, _t in sorted(lp.items(), key=lambda kv: -float(kv[1] or 0)) if a in svc.catalog]
+        return ids
+
+    def installed_ids(self):
+        return [a for a in self.ui.svc.installed if a in self.ui.svc.catalog]
+
+    def refresh(self):
+        for t in self.tiles.values():
+            t.refresh()
+
+    def paintEvent(self, e):
+        qp = QPainter(self)
+        if self.focus_id:
+            w, h = self.width(), self.height(); key = (self.focus_id, w, h)
+            if key != self._hero_key:
+                self._hero = console_backdrop(self.focus_id, w, max(h, 600)); self._hero_key = key
+            qp.drawPixmap(0, 0, self._hero)
+        qp.end()
+
+
+PAGE_CLASSES = {"home": HomeDashboard, "friends": FriendsPage, "store": StorePage, "library": LibraryPage, "product": ProductPage, "downloads": DownloadsPage, "connect": ConnectPage,
                 "settings": SettingsPage, "search": SearchPage, "soon": SoonPage, "profile": ProfilePage, "updates": UpdatesPage}
 
 
@@ -1999,26 +2670,42 @@ class Main(QMainWindow):
         # top bar
         top = QFrame(); top.setObjectName("topbar"); top.setFixedHeight(42); th = QHBoxLayout(top); th.setContentsMargins(8, 0, 8, 0); th.setSpacing(1)
         logo = QLabel(); logo.setPixmap(QPixmap(res("assets", "icon256.png")).scaled(30, 30, Qt.KeepAspectRatio, Qt.SmoothTransformation)); th.addWidget(logo)
-        th.addSpacing(4); th.addWidget(lbl("HYPERION", "brand")); th.addWidget(lbl("DIGITAL EX", "brandsub")); th.addSpacing(10)
+        th.addSpacing(4); self.brand_a = lbl("HYPERION", "brand"); th.addWidget(self.brand_a); self.brand_b = lbl("DIGITAL EX", "brandsub"); th.addWidget(self.brand_b); th.addSpacing(10)
         self.navs = {}
-        for key, t in (("store", "STORE"), ("library", "LIBRARY"), ("downloads", "DOWNLOADS"), ("connect", "EX CONNECT")):
+        for key, t in (("home", "HOME"), ("store", "STORE"), ("library", "LIBRARY"), ("downloads", "DOWNLOADS"), ("connect", "EX CONNECT")):
             b = QPushButton(t); b.setObjectName("nav"); b.setCursor(Qt.PointingHandCursor); b.clicked.connect(lambda _=False, k=key: self.go(k)); th.addWidget(b); self.navs[key] = b
+        self.sectabs = {}
+        for rid, t in (("GAMES", "GAMES"), ("APPS", "APPS & TOOLS"), ("EBOOKS", "EBOOKS")):   # 3.9 console look: tabs for the existing store rows only
+            b = QPushButton(t); b.setObjectName("nav"); b.setCursor(Qt.PointingHandCursor); b.clicked.connect(lambda _=False, r=rid: self.jump_section(r)); th.addWidget(b); self.sectabs[rid] = b
         th.addStretch(1)
-        self.search = QLineEdit(); self.search.setPlaceholderText("Search the store"); self.search.setMinimumWidth(90); self.search.setMaximumWidth(150); self.search.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed); self.search.textChanged.connect(self.on_search); th.addWidget(self.search)
+        self.search = QLineEdit(); self.search.setPlaceholderText("Search the store"); self.search.setMinimumWidth(70); self.search.setMaximumWidth(120); self.search.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed); self.search.textChanged.connect(self.on_search); th.addWidget(self.search)
         self.selfupd = QPushButton(""); self.selfupd.setObjectName("update"); self.selfupd.hide(); self.selfupd.clicked.connect(self.do_self_update); th.addWidget(self.selfupd)
+        self.updicon = UpdateIcon(24); self.updicon.hide(); self.updicon.setToolTip("Store update"); th.addWidget(self.updicon)   # 3.9: small download ring in the top bar while a store update downloads
         self.gu = QPushButton("UPDATES"); self.gu.setObjectName("nav"); self.gu.setCursor(Qt.PointingHandCursor); self.gu.setToolTip("Updates for your games and apps (checks now)")
         self.gu.clicked.connect(lambda: (self.go("updates"), self.game_updates())); th.addWidget(self.gu)
         self.profile = Profile(self.svc)
-        self.prof = QPushButton("EX PROFILE"); self.prof.setObjectName("nav"); self.prof.setCursor(Qt.PointingHandCursor); self.prof.setToolTip("Your EX PROFILE")
+        self.chat = xchat.Chat(self.svc.dir, self.profile)   # 3.9: FRIENDS / HYPERION CHAT
+        self.prof = QPushButton("EX ACCOUNT"); self.prof.setObjectName("nav"); self.prof.setCursor(Qt.PointingHandCursor); self.prof.setToolTip("Your EX ACCOUNT")
         self.prof.clicked.connect(lambda: self.go("profile")); th.addWidget(self.prof); self.navs["profile"] = self.prof
         self.gu_busy = False; self.store_busy = False; self.gu_dots = 0; self.gu_timer = QTimer(self, interval=250, timeout=self._gu_spin); self.gu_panel = None
         self.badge = QPushButton("\u25CF EX CONNECT"); self.badge.setObjectName("badge"); self.badge.setCursor(Qt.PointingHandCursor); self.badge.clicked.connect(lambda: self.go("connect")); th.addWidget(self.badge)
         gear = QPushButton("SETTINGS"); gear.setObjectName("nav"); gear.setToolTip("Settings"); gear.clicked.connect(lambda: self.go("settings")); th.addWidget(gear)
         self.navs["settings"] = gear
-        self.avbtn = QToolButton(); self.avbtn.setCursor(Qt.PointingHandCursor); self.avbtn.setToolTip("Open EX PROFILE"); self.avbtn.setAutoRaise(True)
+        self.fsbtn = QPushButton("FULLSCREEN"); self.fsbtn.setObjectName("nav"); self.fsbtn.setCursor(Qt.PointingHandCursor)
+        self.fsbtn.setToolTip("Fullscreen (F11)"); self.fsbtn.clicked.connect(self.toggle_fullscreen)
+        _fsi = QPixmap(res("assets", "fullscreen_icon.jpg"))   # 3.9: user's teal flag image, whole and uncropped, as the FULLSCREEN / EXIT FULLSCREEN icon
+        if not _fsi.isNull():
+            self.fsbtn.setIcon(QIcon(_fsi)); self.fsbtn.setIconSize(QSize(18, 18))
+        th.addWidget(self.fsbtn)   # 3.9 Big Picture-style fullscreen
+        self._fs = False; self._fs_geom = None; self._fs_max = False
+        self.langbtn = QPushButton("\u6587A"); self.langbtn.setObjectName("nav"); self.langbtn.setCursor(Qt.PointingHandCursor)
+        self.langbtn.setToolTip("Language"); self.langbtn.clicked.connect(self.language_menu); th.addWidget(self.langbtn)   # 3.9 LANGUAGE switch
+        self.clock = lbl("", "clock"); th.addWidget(self.clock)   # 3.9 console look: clock at the right of the slim top bar
+        self.update_clock(); self.clock_timer = QTimer(self, interval=15000, timeout=self.update_clock); self.clock_timer.start()
+        self.avbtn = QToolButton(); self.avbtn.setCursor(Qt.PointingHandCursor); self.avbtn.setToolTip("Open EX ACCOUNT"); self.avbtn.setAutoRaise(True)
         self.avbtn.setIconSize(QSize(24, 24)); self.avbtn.setStyleSheet("QToolButton{border:none;background:transparent;padding:0 2px}")
         self.avbtn.clicked.connect(lambda: self.go("profile")); th.addWidget(self.avbtn); self.update_avatar_btn()
-        for b in list(self.navs.values()) + [self.gu]:
+        for b in list(self.navs.values()) + [self.gu, self.fsbtn]:
             fit(b)
         v.addWidget(top)
         self.stack = QStackedWidget(); v.addWidget(self.stack, 1)
@@ -2029,12 +2716,23 @@ class Main(QMainWindow):
         foot = QFrame(); foot.setObjectName("footer"); foot.setFixedHeight(24); fh = QHBoxLayout(foot); fh.setContentsMargins(16, 0, 16, 0)
         self.footl = lbl("", "small"); fh.addWidget(self.footl, 1); fh.addWidget(lbl(COPYRIGHT + " · v" + APP_VERSION, "small"))
         v.addWidget(foot)
-        self.go("store")
+        self.go("home")
+        try:
+            _lg = self.svc.state.get("language")
+            if isinstance(_lg, str) and _lg != "en":
+                self.set_language(_lg, remember=False)
+        except Exception:
+            pass
+        QShortcut(QKeySequence("F11"), self, activated=self.toggle_fullscreen)
+        QShortcut(QKeySequence("Esc"), self, activated=lambda: self.exit_fullscreen() if self._fs else None)
+        if self.svc.state.get("fullscreen") is True:   # 3.9: remember last mode; any problem -> stay windowed
+            QTimer.singleShot(0, lambda: self.enter_fullscreen(remember=False))
+        self.overlay_setup()
         self.tick = QTimer(self, interval=1000, timeout=self.on_tick); self.tick.start()
         self._last_prog = 0
         self.svc.refresh()
         self.refresh_all()
-        self.update_dismissed = False; self.update_dialog = None
+        self.update_dismissed = False; self.update_dialog = None; self.upd_ready = None
         QTimer.singleShot(int(os.environ.get("HDX_FIRST_CHECK_MS", "5000")), self.auto_check)
         self._default_tries = 0; QTimer.singleShot(3000, self.default_install)
         # 1.1.10: checks on startup (above), on window focus, with CHECK FOR UPDATES, and every 10 minutes; installed
@@ -2086,6 +2784,8 @@ class Main(QMainWindow):
         if cur == "search" and q:
             self.pages["search"].set_query(q)
         self.update_gu_badge()
+        if xl.CURRENT != "en":
+            xl_retranslate()
 
     def on_catalog_changed(self):
         new, changed = self.svc.last_catalog_diff
@@ -2136,6 +2836,97 @@ class Main(QMainWindow):
         svc.install(aid); svc.state["default_install_done"] = True; svc.save()
         self.refresh_all()
 
+    # ---- 3.9 fullscreen (Big Picture-style) ----
+    def toggle_fullscreen(self):
+        self.exit_fullscreen() if self._fs else self.enter_fullscreen()
+
+    def enter_fullscreen(self, remember=True):
+        if self._fs:
+            return
+        try:
+            self._fs_geom = self.normalGeometry() if self.isMaximized() else self.geometry()
+            self._fs_max = self.isMaximized()
+            self._fs = True
+            self.showFullScreen()
+            self.fsbtn.setText("EXIT FULLSCREEN"); self.fsbtn.setToolTip("Exit fullscreen (F11 or Esc)")
+            self.fsbtn.setStyleSheet("QPushButton{color:#0e0f0e;background:%s;border-radius:11px;padding:3px 10px;font-weight:800}" % ACCENT)
+        except Exception:
+            self._fs = False
+            try:
+                self.showNormal()
+            except Exception:
+                pass
+            return
+        if remember:
+            self._remember_fs(True)
+
+    def exit_fullscreen(self, remember=True):
+        if not self._fs:
+            return
+        self._fs = False
+        self.showNormal()
+        if self._fs_max:
+            self.showMaximized()
+        elif self._fs_geom is not None and self._fs_geom.isValid():
+            self.setGeometry(self._fs_geom)
+        self.fsbtn.setText("FULLSCREEN"); self.fsbtn.setToolTip("Fullscreen (F11)"); self.fsbtn.setStyleSheet("")
+        if remember:
+            self._remember_fs(False)
+
+    def _remember_fs(self, on):
+        try:
+            self.svc.state["fullscreen"] = bool(on); self.svc.save()
+        except Exception:
+            pass
+
+    # ---- 3.9 LANGUAGE ----
+    def language_menu(self):
+        m = QMenu(self)
+        for c, n in xl.LANGS:
+            a = m.addAction(n); a.setCheckable(True); a.setChecked(c == xl.CURRENT)
+            a.triggered.connect(lambda _=False, c=c: self.set_language(c))
+        m.exec(self.langbtn.mapToGlobal(self.langbtn.rect().bottomLeft()))
+
+    def set_language(self, code, remember=True):
+        xl.set_language(code)
+        QApplication.instance().setStyleSheet(QSS.replace(xl.DEFAULT_FONTS, xl.font_stack()))
+        xl_retranslate()
+        for b in list(self.navs.values()) + [self.gu, self.fsbtn, self.langbtn] + list(self.sectabs.values()):
+            b.setMinimumWidth(0); fit(b)
+        QTimer.singleShot(0, self.fit_topbar)
+        box = getattr(self.pages.get("settings"), "langbox", None)
+        if box is not None:
+            box.blockSignals(True); box.setCurrentIndex(max(0, [c for c, _n in xl.LANGS].index(xl.CURRENT))); box.blockSignals(False)
+        if remember:
+            try:
+                self.svc.state["language"] = xl.CURRENT; self.svc.save()
+            except Exception:
+                pass
+
+    def fit_topbar(self):
+        """3.9: keep every top-bar label readable - drop the brand text first, then the section tabs, when the bar is too narrow"""
+        try:
+            tb = self.fsbtn.parentWidget(); lay = tb.layout()
+            for w in (self.brand_a, self.brand_b):
+                w.setVisible(True)
+            for b in self.sectabs.values():
+                b.setVisible(True)
+            lay.activate()
+            if lay.minimumSize().width() > tb.width():
+                for w in (self.brand_a, self.brand_b):
+                    w.setVisible(False)
+                lay.activate()
+            if lay.minimumSize().width() > tb.width():
+                for b in self.sectabs.values():
+                    b.setVisible(False)
+                lay.activate()
+        except Exception:
+            pass
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        QTimer.singleShot(0, self.fit_topbar)
+
     def go(self, key):
         self.current = key
         if key != "search" and self.search.text():
@@ -2165,6 +2956,8 @@ class Main(QMainWindow):
             self.go("store")
 
     def on_event(self, ev, aid):
+        if ev == "overlay_esc":
+            self.overlay_toggle(); return
         if ev == "progress":
             now = time.time()
             if now - self._last_prog < 0.2:
@@ -2182,6 +2975,16 @@ class Main(QMainWindow):
             self.gu_busy = False; self.gu_timer.stop(); self.update_gu_badge(); self.refresh_all()
             if self.stack.currentWidget() is not self.pages["updates"]:
                 self.show_gu_panel()
+            return
+        if ev == "chat":
+            fp = self.pages.get("friends")
+            if fp is not None and self.stack.currentWidget() is fp:
+                fp.refresh()
+            return
+        if ev == "chat_added":
+            fp = self.pages.get("friends")
+            if fp is not None:
+                fp.on_added(aid)
             return
         if ev == "selfcheck":
             self.on_self_checked(); return
@@ -2247,7 +3050,68 @@ class Main(QMainWindow):
             self.navs["downloads"].setText("DOWNLOADS")
         self.footl.setText(t)
 
+    def chat_tick(self):
+        """3.9: poll HYPERION CHAT inbox every 5 s and send presence every 60 s, in a background thread"""
+        now = time.time()
+        if getattr(self, "_chat_busy", False) or now - getattr(self, "_chat_last", 0) < 5:
+            return
+        self._chat_last = now; self._chat_busy = True
+        pres = now - getattr(self, "_chat_pres", 0) > 60
+        if pres:
+            self._chat_pres = now
+        import threading
+        def run():
+            try:
+                if pres:
+                    self.chat.presence()
+                self.chat.poll()
+            except Exception:
+                pass
+            self._chat_busy = False
+            self.bridge.event.emit("chat", "")
+        threading.Thread(target=run, daemon=True).start()
+
+    def update_clock(self):
+        self.clock.setText(time.strftime("%H:%M"))
+
+    def jump_section(self, row_id):
+        self.go("store")
+        st = self.pages["store"]; hl = st.sections.get(row_id)
+        if hl is not None:
+            y = hl.mapTo(st.sc.widget(), QPointF(0, 0).toPoint()).y()
+            st.sc.verticalScrollBar().setValue(max(0, y - 12))
+
+    # ---- 3.9 in-game overlay ----
+    def overlay_setup(self):
+        self.overlay = GameOverlay(self)
+        self.overlay_esc = xov.EscWatcher(lambda: self.bridge.event.emit("overlay_esc", ""))
+        self.overlay_esc.start()
+        self._ov_pids = {}; self._ov_last = 0
+
+    def overlay_tick(self):
+        run = self.svc.running
+        pids = set()
+        for aid, (p, _t) in list(run.items()):
+            if aid == "ex-creator-studio":
+                continue
+            try:
+                pids |= xov.process_tree(p.pid)
+            except Exception:
+                pass
+        self.overlay_esc.pids = pids
+        if not pids and self.overlay.isVisible():
+            self.overlay.hide()
+
+    def overlay_toggle(self):
+        if self.overlay.isVisible():
+            self.overlay.hide(); return
+        run = [(t, aid) for aid, (p, t) in self.svc.running.items() if aid != "ex-creator-studio"]
+        if run:
+            self.overlay.show_for(max(run)[1])
+
     def on_tick(self):
+        self.overlay_tick()
+        self.chat_tick()
         self.update_gu_badge()          # 3.2: keep the Updates (n) count current (it only refreshed on a few events before and could stay blank)
         if self.svc.running:
             self.refresh_light()
@@ -2266,7 +3130,7 @@ class Main(QMainWindow):
         self.profile_dialog.open()
 
     def on_profile_saved(self):
-        self.update_avatar_btn(); self.pages["profile"].refresh(); self.show_toast("Profile saved")
+        self.update_avatar_btn(); self.pages["profile"].refresh(); self.show_toast("EX ACCOUNT saved")
 
     def show_toast(self, text, ms=2600):
         t = getattr(self, "_toast", None)
@@ -2343,11 +3207,24 @@ class Main(QMainWindow):
         p.move(min(g.x(), self.mapToGlobal(self.rect().topRight()).x() - p.width() - 10), g.y() + 6)
         p.show(); self.gu_panel = p
 
+    def update_badge_progress(self, f):
+        """3.9: top-bar download ring while the store update downloads in the background (None hides it)"""
+        if f is None:
+            return self.updicon.hide()
+        self.updicon.show(); self.updicon.set_progress(f)
+
+    def update_badge_ready(self):
+        self.updicon.show(); self.updicon.set_done()
+        if self.upd_ready:
+            self.selfupd.setText("Restart to update"); self.selfupd.show()
+
     def update_self_badge(self):
         lj = self.svc.self_latest
+        if self.upd_ready:
+            return self.update_badge_ready()
         if lj and xc.vtuple(lj.get("version")) > xc.vtuple(APP_VERSION):
             self.selfupd.setText("\u2B06  Update to %s" % lj["version"]); self.selfupd.show()
-            self.pages["settings"].ust.setText("Version %s is available. %s" % (lj["version"], lj.get("notes", "")))
+            self.pages["settings"].ust.setText("HYPERION UPDATER: version %s is available. %s" % (lj["version"], lj.get("notes", "")))
         else:
             self.selfupd.hide()
             if lj:
@@ -2381,10 +3258,20 @@ class Main(QMainWindow):
         self.on_self_checked(manual=True)
 
     def do_self_update(self):
+        if self.upd_ready and self.update_dialog:      # 3.9: update already downloaded -> show the panel with "Restart to update"
+            self.update_dialog.show(); self.update_dialog.raise_(); self.update_dialog.activateWindow(); return
         self.on_self_checked(manual=True)
 
     def closeEvent(self, e):
-        self.svc.save(); e.accept()
+        self.svc.save()
+        r = self.upd_ready
+        if r and r.get("kind") == "delta" and xd.install_dir() and not os.environ.get("HDX_UPDATE_DRYRUN"):
+            try:   # 3.9: a downloaded delta update is applied when the store closes (the helper relaunches it only if asked; here just apply)
+                cmd = xd.helper_script(r["stage"], sys.executable, os.getpid(), relaunch=False)
+                xd.launch_helper(cmd, r["stage"])
+            except Exception:
+                pass
+        e.accept()
 
 
 def smoke(win, out_dir, phase):
