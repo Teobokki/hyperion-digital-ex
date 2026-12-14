@@ -1,10 +1,10 @@
 {
-  "version": "3.5",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.5",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Setup.3.5.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Setup.3.5.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "3a6e9da574a101cd7655c6ad2d301e9960a0e9c4158c6563ef7a27831898c32d",
+  "version": "3.6",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.6",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.6/HYPERION.DIGITAL.EX.Setup.3.6.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.6/HYPERION.DIGITAL.EX.Setup.3.6.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.6/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "4a9bd9a77ab59289bad4755c12c0897998f358cbdc76dc7aff52711823dfba17",
   "released": "2026-12-14",
-  "notes": "Wider product-page info box so the DEVELOPER and PUBLISHER names fit on one line; long values such as LICENSE and SOURCE fit too, and anything still too long wraps instead of being cut off."
+  "notes": "Product page info box: new RELEASE DATE row right below PUBLISHER for titles whose catalog entry has release_date (Emblade Starheart: 06.12.2026)."
 }
