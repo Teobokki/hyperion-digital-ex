@@ -1080,6 +1080,9 @@ class ProductPage(QWidget):
         lic = (a.get("license") or "").strip() if isinstance(a.get("license"), str) else ""
         if lic and not ((a.get("developer") or a.get("publisher")) and "HYPERION" in lic.upper()):
             rows.insert(-2, ("LICENSE", lic))
+        rd = a.get("release_date")
+        if isinstance(rd, str) and rd.strip():   # 3.6: RELEASE DATE row right below PUBLISHER, only when the catalog entry has release_date
+            rows.insert([k for k, _ in rows].index("PUBLISHER") + 1, ("RELEASE DATE", rd.strip()))
         for r, (k, val) in enumerate(rows):
             g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val, None, True); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
         info.setFixedWidth(440); g.setColumnStretch(1, 1); side.addWidget(info); side.addStretch(1)   # 3.5: wider info box so DEVELOPER / PUBLISHER (and LICENSE / SOURCE) fit on one line; values wrap instead of being cut
