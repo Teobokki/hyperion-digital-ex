@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 157,
+ "catalog_version": 158,
  "featured": [
   "emblade-starheart"
  ],
@@ -270,7 +270,7 @@
     "FIREOUT SHINE.exe",
     "FIREOUT-SHINE-Portable.exe"
    ],
-   "version": "1.0.5.5",
+   "version": "1.0.5.6",
    "app_id": "{7E3A91C4-2B6D-4F18-A5C9-3D8E1F0B6A72}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/fireout-shine/main/latest.json",
    "art": {
@@ -1948,7 +1948,7 @@
   "EX_SUDO_TERMINAL.zip": 13609861,
   "FIREOUT-SHINE-Setup-1.0.1.exe": 137226943,
   "FIREOUT-SHINE-1.0.1-Windows-x64.zip": 163677077,
-  "FIREOUT-SHINE-Portable.exe": 163032983,
+  "FIREOUT-SHINE-Portable.exe": 288414621,
   "EX-SPORTS-SFC27-Setup-1.0.0.exe": 30014857,
   "EX-SPORTS-SFC27-1.0.0-Windows-x64.zip": 44052043,
   "EX-SPORTS-SFC27-Portable.exe": 43955016,
@@ -2067,9 +2067,10 @@
   "DREAM.VINE.Portable.exe": 81177849,
   "PIKNOTT.CELESTIKA.Setup.1.0.2.exe": 30083319,
   "PIKNOTT.CELESTIKA.Portable.exe": 43789573,
-  "PIKNOTT.SAPPHIRE.Setup.1.0.1.exe": 30697292
+  "PIKNOTT.SAPPHIRE.Setup.1.0.1.exe": 30697292,
+  "FIREOUT-SHINE-Setup-1.0.5.6.exe": 228559995
  },
- "updated": "2026-12-14T19:22:59Z",
+ "updated": "2026-12-14T19:23:42Z",
  "rows": [
   {
    "id": "GAMES",
