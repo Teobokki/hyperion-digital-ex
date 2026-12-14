@@ -1041,7 +1041,7 @@ class UpcomingDlcPanel(QFrame):
         img.setFixedSize(self.ART, self.ART); img.setAlignment(Qt.AlignCenter); img.setStyleSheet("background:#000;border-radius:6px")
         h.addWidget(img, 0, Qt.AlignTop)
         v = QVBoxLayout(); v.setSpacing(6); v.addStretch(1)
-        k = lbl("UPCOMING CONTENT", "small"); k.setStyleSheet("color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
+        k = lbl(ud.get("label") or "UPCOMING DLC", "small"); k.setStyleSheet("color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
         t = lbl(ud["title"], None, True); t.setStyleSheet("font-size:22px;font-weight:900;color:%s" % FG); v.addWidget(t)
         if ud.get("available"):
             d = lbl(ud["available"], None, True); d.setStyleSheet("font-size:15px;font-weight:800;color:%s;letter-spacing:1px" % ORANGE); v.addWidget(d)

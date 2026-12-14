@@ -176,6 +176,8 @@ def validate_title(t, rows=None):
     ud = t.get("upcoming_dlc")           # 3.7 (optional): {"title", "available", "image"} -> upcoming-content / wishlist panel on the product page; older stores ignore it
     if isinstance(ud, dict) and all(isinstance(ud.get(k), str) and 0 < len(ud[k].strip()) <= n for k, n in (("title", 120), ("available", 80), ("image", 50))) and RE_ART.match(ud["image"]):
         out["upcoming_dlc"] = {k: ud[k].strip() for k in ("title", "available", "image")}
+        if isinstance(ud.get("label"), str) and 0 < len(ud["label"].strip()) <= 40:
+            out["upcoming_dlc"]["label"] = ud["label"].strip()   # 3.8 (optional): small panel label, default "UPCOMING DLC"
     art = t.get("art", {})
     if not isinstance(art, dict):
         raise ValueError("art")
