@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 154,
+ "catalog_version": 155,
  "featured": [
   "emblade-starheart"
  ],
@@ -29,7 +29,7 @@
     "DREAM VINE.exe",
     "DREAM.VINE.Portable.exe"
    ],
-   "version": "1.4.0",
+   "version": "1.4.1",
    "app_id": "{7D1E5A92-3C4B-4F6E-A8D1-2B9C0E7F4A63}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/dream-vine/main/latest.json",
    "art": {
@@ -2062,9 +2062,11 @@
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
   "EX-SAFARIA-Portable-1.7.exe": 3525632,
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
-  "EX-SAFARIA-Portable-1.7.1.exe": 3525632
+  "EX-SAFARIA-Portable-1.7.1.exe": 3525632,
+  "DREAM.VINE.Setup.1.4.1.exe": 58792897,
+  "DREAM.VINE.Portable.exe": 81177849
  },
- "updated": "2026-12-14T17:54:48Z",
+ "updated": "2026-12-14T19:03:24Z",
  "rows": [
   {
    "id": "GAMES",
