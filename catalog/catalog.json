@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 158,
+ "catalog_version": 159,
  "featured": [
   "emblade-starheart"
  ],
@@ -361,9 +361,10 @@
    "exe": "FIREOUT ONLINE.exe",
    "folder": "FIREOUT ONLINE",
    "portable": [
-    "FIREOUT ONLINE.exe"
+    "FIREOUT ONLINE.exe",
+    "FIREOUT-ONLINE-Portable.exe"
    ],
-   "version": "1.0.0",
+   "version": "1.0.1",
    "app_id": "{EB2E0F1F-3094-46A7-A749-4D754A5D3244}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/fireout-online/main/latest.json",
    "art": {
@@ -2068,9 +2069,11 @@
   "PIKNOTT.CELESTIKA.Setup.1.0.2.exe": 30083319,
   "PIKNOTT.CELESTIKA.Portable.exe": 43789573,
   "PIKNOTT.SAPPHIRE.Setup.1.0.1.exe": 30697292,
-  "FIREOUT-SHINE-Setup-1.0.5.6.exe": 228559995
+  "FIREOUT-SHINE-Setup-1.0.5.6.exe": 228559995,
+  "FIREOUT-ONLINE-Setup-1.0.1.exe": 231315962,
+  "FIREOUT-ONLINE-Portable.exe": 291336691
  },
- "updated": "2026-12-14T19:23:42Z",
+ "updated": "2026-12-14T19:24:28Z",
  "rows": [
   {
    "id": "GAMES",
