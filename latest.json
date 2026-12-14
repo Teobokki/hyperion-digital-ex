@@ -1,10 +1,10 @@
 {
-  "version": "3.4",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.4",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Setup.3.4.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Setup.3.4.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.4/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "7c4adb8f8421cae13bac6971d6a3b7448f4c193c2d73812852b5c28a45099868",
-  "released": "2026-12-13",
-  "notes": "New HYPERION DIGITAL EX app icon: the orange square with the black slanted H and TM, used for the exe, Setup, window and taskbar, top-bar logo and shortcuts."
+  "version": "3.5",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.5",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Setup.3.5.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Setup.3.5.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.5/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "3a6e9da574a101cd7655c6ad2d301e9960a0e9c4158c6563ef7a27831898c32d",
+  "released": "2026-12-14",
+  "notes": "Wider product-page info box so the DEVELOPER and PUBLISHER names fit on one line; long values such as LICENSE and SOURCE fit too, and anything still too long wraps instead of being cut off."
 }
