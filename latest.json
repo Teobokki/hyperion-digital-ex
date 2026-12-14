@@ -1,10 +1,10 @@
 {
-  "version": "3.7",
-  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.7",
-  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.7/HYPERION.DIGITAL.EX.Setup.3.7.exe",
-  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.7/HYPERION.DIGITAL.EX.Setup.3.7.exe",
-  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.7/HYPERION.DIGITAL.EX.Portable.exe",
-  "sha256": "effba2012c28091925458cc96626b71c0f74f865c3d859b1edf8fbbbcb13b09b",
+  "version": "3.8",
+  "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.8",
+  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Setup.3.8.exe",
+  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Setup.3.8.exe",
+  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.8/HYPERION.DIGITAL.EX.Portable.exe",
+  "sha256": "c2f3c9ad549d652a3d03f7419232a9f305bc83c0670c025997cdd683a15e1636",
   "released": "2026-12-14",
-  "notes": "Product page: new upcoming-content panel (catalog upcoming_dlc) with artwork, title, availability and a WISHLIST NOW button saved on this PC. Emblade Starheart: DRIFT AND GLOW, AVAILABLE JANUARY 25TH 2027."
+  "notes": "Upcoming DLC panel: the small green label now reads UPCOMING DLC (optional catalog field upcoming_dlc.label)."
 }
