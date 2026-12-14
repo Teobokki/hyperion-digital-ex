@@ -1081,8 +1081,8 @@ class ProductPage(QWidget):
         if lic and not ((a.get("developer") or a.get("publisher")) and "HYPERION" in lic.upper()):
             rows.insert(-2, ("LICENSE", lic))
         for r, (k, val) in enumerate(rows):
-            g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
-        info.setFixedWidth(300); side.addWidget(info); side.addStretch(1)
+            g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val, None, True); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
+        info.setFixedWidth(440); g.setColumnStretch(1, 1); side.addWidget(info); side.addStretch(1)   # 3.5: wider info box so DEVELOPER / PUBLISHER (and LICENSE / SOURCE) fit on one line; values wrap instead of being cut
         body.addLayout(side); body.addStretch(1)
         self.v.addLayout(body)
         # buy box
