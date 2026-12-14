@@ -1231,8 +1231,13 @@ class ProductHero(QFrame):
         qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing); qp.setRenderHint(QPainter.SmoothPixmapTransform)
         w, h = self.width(), self.height()
         path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), 8, 8); qp.setClipPath(path)
-        qp.drawPixmap(0, 0, console_backdrop(self.aid, w, h))
-        g = QLinearGradient(0, 0, w, 0); g.setColorAt(0, QColor(8, 9, 8, 190)); g.setColorAt(0.6, QColor(8, 9, 8, 60)); g.setColorAt(1, QColor(8, 9, 8, 0))
+        # 3.9.1: the shared console backdrop darkens almost to black towards the bottom, which hid the header art.
+        # Product header: same blurred art, lighter darkening, plus a left shade so the title stays readable.
+        pm = hero_pix(self.aid, max(w // 12, 8), max(h // 12, 8)).scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+        qp.fillRect(0, 0, w, h, QColor(BG)); qp.drawPixmap(0, 0, pm)
+        gd = QLinearGradient(0, 0, 0, h); gd.setColorAt(0, QColor(10, 11, 10, 50)); gd.setColorAt(1, QColor(11, 12, 11, 120))
+        qp.fillRect(0, 0, w, h, gd)
+        g = QLinearGradient(0, 0, w, 0); g.setColorAt(0, QColor(8, 9, 8, 200)); g.setColorAt(0.55, QColor(8, 9, 8, 70)); g.setColorAt(1, QColor(8, 9, 8, 0))
         qp.fillRect(0, 0, w, h, g)
         qp.setClipping(False); qp.setPen(QPen(QColor("#2a302a"), 1)); qp.setBrush(Qt.NoBrush); qp.drawRoundedRect(QRectF(0.5, 0.5, w - 1, h - 1), 8, 8)
 
@@ -1447,7 +1452,8 @@ class LibraryPage(QWidget):
             ids = [a["id"] for a in self.ui.svc.catalog.values() if self.ui.svc.row_of(a["id"])["id"] == row["id"] and q in a["name"].lower()]
             if not ids and self.kind == "ALL" and row["id"] not in ("GAMES", "APPS"):
                 continue
-            pins = self.ui.svc.library_pinned(); ids.sort(key=lambda x: (0 if x in pins else 1, pins.index(x) if x in pins else 0))
+            pins = ["emblade-starheart"] + [x for x in self.ui.svc.library_pinned() if x != "emblade-starheart"]   # 3.9.1: Emblade Starheart™ always first in LIBRARY
+            ids.sort(key=lambda x: (0 if x in pins else 1, pins.index(x) if x in pins else 0))
             hdr = QListWidgetItem("%s  (%d)" % (title, len(ids))); hdr.setFlags(Qt.NoItemFlags); f = hdr.font(); f.setBold(True); f.setPointSize(8); hdr.setFont(f)
             hdr.setForeground(QColor("#7d847d")); self.list.addItem(hdr)
             for aid in ids:
@@ -2600,6 +2606,52 @@ class DashTile(QFrame):
         self.dash.focus(self.aid)
 
 
+class FeaturedCard(QFrame):
+    """3.9.1 HOME: prominent FEATURED / RECOMMENDED square card for the catalog's featured title (Emblade Starheart™).
+    Clicking the card opens its product page; the button does GET / INSTALL / PLAY depending on state."""
+    S = 210
+
+    def __init__(self, dash, ui, aid):
+        super().__init__()
+        self.dash, self.ui, self.aid = dash, ui, aid
+        self.setObjectName("featcard"); self.setCursor(Qt.PointingHandCursor)
+        self.setStyleSheet("QFrame#featcard{background:rgba(10,12,10,170);border:1px solid #3a4a36;border-radius:8px}"
+                           "QFrame#featcard:hover{border:1px solid #ffffff}")
+        h = QHBoxLayout(self); h.setContentsMargins(12, 12, 22, 12); h.setSpacing(18)
+        self.img = QLabel(); self.img.setPixmap(square_pix(aid, self.S)); self.img.setFixedSize(self.S, self.S); h.addWidget(self.img, 0, Qt.AlignVCenter)
+        col = QVBoxLayout(); col.setSpacing(6); col.addStretch(1)
+        self.kicker = lbl("FEATURED / RECOMMENDED"); self.kicker.setStyleSheet("background:transparent;color:%s;font-weight:900;font-size:12px;letter-spacing:2px" % GREEN); col.addWidget(self.kicker)
+        a = ui.svc.catalog[aid]
+        nm = lbl(a["name"], None, True); nm.setStyleSheet("background:transparent;color:#ffffff;font-weight:900;font-size:28px"); col.addWidget(nm)
+        if a.get("tagline"):
+            tg = lbl(a["tagline"], None, True); tg.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); tg.setMaximumWidth(520); col.addWidget(tg)
+        self.btn = QPushButton(); self.btn.setObjectName("primary"); self.btn.setCursor(Qt.PointingHandCursor)
+        self.btn.setMinimumWidth(180); self.btn.setMinimumHeight(38); self.btn.clicked.connect(self.action)
+        col.addSpacing(6); col.addWidget(self.btn, 0, Qt.AlignLeft); col.addStretch(1)
+        h.addLayout(col, 1)
+        self.setMaximumWidth(860)
+        self.refresh()
+
+    def refresh(self):
+        st = self.ui.svc.status(self.aid)
+        txt = {"install": "GET", "play": "\u25B6  PLAY", "update": "\u25B2  UPDATE", "playing": "PLAYING"}.get(st, st.upper())
+        self.btn.setText(txt); self.btn.setEnabled(st not in ("playing", "queued", "downloading", "verifying", "installing"))
+
+    def action(self):
+        st = self.ui.svc.status(self.aid)
+        if st in ("play", "update"):
+            self.ui.svc.play(self.aid)
+        elif st == "install":
+            self.ui.svc.install(self.aid)
+        self.refresh()
+        for t in self.dash.tiles.values():
+            t.refresh()
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self.ui.open_product(self.aid)
+
+
 class HomeDashboard(QWidget):
     """3.9: Xbox Series-style HOME dashboard - top row of large square tiles (most recent first), focused tile bigger,
     hero background follows the focused tile, one-click PLAY/INSTALL, QUICK RESUME-style recent label, rows below, FRIENDS column."""
@@ -2617,6 +2669,8 @@ class HomeDashboard(QWidget):
         for a in feat + self.installed_ids() + list(ui.svc.catalog):
             if a not in top:
                 top.append(a)
+        if "emblade-starheart" in ui.svc.catalog:   # 3.9.1: Emblade Starheart™ always the first HOME tile, above recently played
+            top = ["emblade-starheart"] + [a for a in top if a != "emblade-starheart"]
         self.recent_set = set(recent)
         v.addWidget(lbl("HOME", "h2"))
         rowl = QHBoxLayout(); rowl.setSpacing(12); rowl.setContentsMargins(4, 8, 4, 8)
@@ -2630,6 +2684,12 @@ class HomeDashboard(QWidget):
         v.addWidget(sa)
         self.focus_id = top[0] if top else (feat[0] if feat else None)
         self.caption = lbl("", None, True); self.caption.setStyleSheet("background:transparent;color:#e2e5e2;font-size:12px"); v.addWidget(self.caption)
+        # 3.9.1: FEATURED / RECOMMENDED card (catalog featured entry, Emblade Starheart™)
+        self.featured_card = None
+        fid = feat[0] if feat else ("emblade-starheart" if "emblade-starheart" in ui.svc.catalog else None)
+        if fid:
+            self.featured_card = FeaturedCard(self, ui, fid)
+            v.addWidget(self.featured_card, 0, Qt.AlignLeft)
         for row in ui.svc.rows():
             rids = [a["id"] for a in ui.svc.catalog.values() if ui.svc.row_of(a["id"])["id"] == row["id"]]
             if not rids:
@@ -2689,6 +2749,8 @@ class HomeDashboard(QWidget):
     def refresh(self):
         for t in self.tiles.values():
             t.refresh()
+        if getattr(self, "featured_card", None) is not None:
+            self.featured_card.refresh()
 
     def paintEvent(self, e):
         qp = QPainter(self)
@@ -3070,7 +3132,7 @@ class Main(QMainWindow):
         self.update_footer()
 
     def refresh_all(self):
-        for k in ("store", "product", "library", "downloads", "connect", "soon", "profile", "updates"):
+        for k in ("home", "store", "product", "library", "downloads", "connect", "soon", "profile", "updates"):
             try:
                 self.pages[k].refresh()
             except RuntimeError:

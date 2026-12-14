@@ -56,6 +56,8 @@ T = {
 "Connecting…": ("Conectando…", "接続中…", "连接中…", "연결 중…", "Se conectează…", "Bağlanıyor…", "Միանում է…", "Verbindung wird hergestellt…"),
 "FEATURED & RECOMMENDED": ("DESTACADOS Y RECOMENDADOS", "注目＆おすすめ", "精选与推荐", "추천 및 인기", "RECOMANDATE", "ÖNE ÇIKANLAR VE ÖNERİLENLER", "ԸՆՏՐՎԱԾ ԵՎ ԱՌԱՋԱՐԿՎՈՂ", "EMPFOHLEN"),
 "FEATURED": ("DESTACADO", "注目", "精选", "추천", "RECOMANDAT", "ÖNE ÇIKAN", "ԸՆՏՐՎԱԾ", "EMPFOHLEN"),
+"GET": ("OBTENER", "入手", "获取", "받기", "OBȚINE", "AL", "ՍՏԱՆԱԼ", "HOLEN"),
+"FEATURED / RECOMMENDED": ("DESTACADO / RECOMENDADO", "注目 / おすすめ", "精选 / 推荐", "추천 / 인기", "RECOMANDAT / RECOMANDAT", "ÖNE ÇIKAN / ÖNERİLEN", "ԸՆՏՐՎԱԾ / ԱՌԱՋԱՐԿՎՈՂ", "EMPFOHLEN / EMPFOHLEN"),
 "SPOTLIGHT": ("EN FOCO", "スポットライト", "焦点", "스포트라이트", "ÎN PRIM-PLAN", "ÖNE ÇIKAN", "ՈՒՇԱԴՐՈՒԹՅԱՆ ԿԵՆՏՐՈՆՈՒՄ", "SPOTLIGHT"),
 "INSTALL": ("INSTALAR", "インストール", "安装", "설치", "INSTALEAZĂ", "YÜKLE", "ՏԵՂԱԴՐԵԼ", "INSTALLIEREN"),
 "Install": ("Instalar", "インストール", "安装", "설치", "Instalează", "Yükle", "Տեղադրել", "Installieren"),
