@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 153,
+ "catalog_version": 154,
  "featured": [
   "emblade-starheart"
  ],
@@ -1927,7 +1927,8 @@
    "upcoming_dlc": {
     "title": "Emblade Starheart™ DRIFT AND GLOW",
     "available": "AVAILABLE JANUARY 25TH 2027",
-    "image": "drift_and_glow.jpg"
+    "image": "drift_and_glow.jpg",
+    "label": "UPCOMING DLC"
    }
   }
  ],
@@ -2063,7 +2064,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-14T17:46:34Z",
+ "updated": "2026-12-14T17:54:48Z",
  "rows": [
   {
    "id": "GAMES",
