@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 159,
+ "catalog_version": 160,
  "featured": [
   "emblade-starheart"
  ],
@@ -444,7 +444,7 @@
     "EX SPORTS SFC 27.exe",
     "EX-SPORTS-SFC27-Portable.exe"
    ],
-   "version": "1.0.0.5",
+   "version": "1.0.0.6",
    "app_id": "{B3C5E2A1-7D4F-4E61-9A27-5F0C8D2E1B27}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-sports-sfc27/main/latest.json",
    "art": {
@@ -1952,7 +1952,7 @@
   "FIREOUT-SHINE-Portable.exe": 288414621,
   "EX-SPORTS-SFC27-Setup-1.0.0.exe": 30014857,
   "EX-SPORTS-SFC27-1.0.0-Windows-x64.zip": 44052043,
-  "EX-SPORTS-SFC27-Portable.exe": 43955016,
+  "EX-SPORTS-SFC27-Portable.exe": 76043656,
   "THE-ANULMENT-Setup-1.0.0.exe": 158224328,
   "THE-ANULMENT-1.0.0-Windows-x64.zip": 184610333,
   "THE-ANULMENT-Portable.exe": 184200266,
@@ -2071,9 +2071,10 @@
   "PIKNOTT.SAPPHIRE.Setup.1.0.1.exe": 30697292,
   "FIREOUT-SHINE-Setup-1.0.5.6.exe": 228559995,
   "FIREOUT-ONLINE-Setup-1.0.1.exe": 231315962,
-  "FIREOUT-ONLINE-Portable.exe": 291336691
+  "FIREOUT-ONLINE-Portable.exe": 291336691,
+  "EX-SPORTS-SFC27-Setup-1.0.0.6.exe": 53487403
  },
- "updated": "2026-12-14T19:24:28Z",
+ "updated": "2026-12-14T19:24:59Z",
  "rows": [
   {
    "id": "GAMES",
