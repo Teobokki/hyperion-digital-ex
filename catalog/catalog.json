@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 147,
+ "catalog_version": 148,
  "featured": [
   "age-of-chics",
   "ex-safaria"
@@ -1840,6 +1840,7 @@
     "Per-user install, no admin needed, plus a portable exe"
    ],
    "publisher": "EX Inc./HYPERION DIGITAL",
+   "release_date": "06.12.2026",
    "developer": "EX Inc./STUDIO GHIBLI INC.",
    "release": "2026",
    "license": "©2026 EX INC./STUDIO GHIBLI INC. 2026 LIMITED",
@@ -2054,7 +2055,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-14T15:48:12Z",
+ "updated": "2026-12-14T15:58:53Z",
  "rows": [
   {
    "id": "GAMES",
