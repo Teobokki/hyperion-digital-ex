@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 150,
+ "catalog_version": 151,
  "featured": [
   "emblade-starheart"
  ],
@@ -2054,7 +2054,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-14T16:19:20Z",
+ "updated": "2026-12-14T16:28:50Z",
  "rows": [
   {
    "id": "GAMES",
