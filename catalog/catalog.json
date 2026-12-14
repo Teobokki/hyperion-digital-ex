@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 155,
+ "catalog_version": 156,
  "featured": [
   "emblade-starheart"
  ],
@@ -102,7 +102,7 @@
     "PIKNOTT CELESTIKA.exe",
     "PIKNOTT.CELESTIKA.Portable.exe"
    ],
-   "version": "1.0.1",
+   "version": "1.0.2",
    "app_id": "{B4C2E7A1-5D3F-4A9B-9E61-7C0D2F8A3B54}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/piknott-celestika/main/latest.json",
    "art": {
@@ -2064,9 +2064,11 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632,
   "DREAM.VINE.Setup.1.4.1.exe": 58792897,
-  "DREAM.VINE.Portable.exe": 81177849
+  "DREAM.VINE.Portable.exe": 81177849,
+  "PIKNOTT.CELESTIKA.Setup.1.0.2.exe": 30083319,
+  "PIKNOTT.CELESTIKA.Portable.exe": 43789573
  },
- "updated": "2026-12-14T19:03:24Z",
+ "updated": "2026-12-14T19:22:27Z",
  "rows": [
   {
    "id": "GAMES",
