@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 152,
+ "catalog_version": 153,
  "featured": [
   "emblade-starheart"
  ],
@@ -1920,8 +1920,8 @@
      "sha256": "2432053182b09f30b3f7ed0c27eed307e29cc94dd355e6edd5f1f169850a1253"
     },
     "drift_and_glow.jpg": {
-     "size": 113139,
-     "sha256": "eb671e31b4584fb8c315cc7d830f098392e06d4417ce2f71ec779615e46e5003"
+     "size": 91543,
+     "sha256": "1880bc8fa4bb5fe9f28c313a3e2633ab3441c1c20ba9fa8f16e951817cd970ff"
     }
    },
    "upcoming_dlc": {
@@ -2063,7 +2063,7 @@
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
   "EX-SAFARIA-Portable-1.7.1.exe": 3525632
  },
- "updated": "2026-12-14T16:40:50Z",
+ "updated": "2026-12-14T17:46:34Z",
  "rows": [
   {
    "id": "GAMES",
