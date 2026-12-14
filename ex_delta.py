@@ -219,30 +219,30 @@ def helper_script(stage, exe, pid, relaunch=True):
     w = lambda rel: rel.replace("/", "\\")
     L = ["@echo off", "rem " + HELPER_MARK, "setlocal EnableExtensions",
          'set "ROOT=%s"' % root, 'set "STAGE=%s"' % files, 'set "BACK=%s"' % back, 'set "LOG=%s"' % log,
-         'echo [%date% %time%] applying %s > "%LOG%"' % plan["version"]]
+         'echo [%date% %time%] applying ' + str(plan["version"]) + ' > "%LOG%"']
     # wait (max ~60 s) until the store process has exited: its exe can be renamed afterwards
     L += ['set /a N=0', ':wait',
-          'move /y "%s" "%s.hde_locktest" >nul 2>&1 && goto exited' % (exe, exe),
+          'move /y "' + exe + '" "' + exe + '.hde_locktest" >nul 2>&1 && goto exited',
           'set /a N+=1', 'if %N% GEQ 120 goto exited', 'ping 127.0.0.1 -n 2 >nul', 'goto wait',
-          ':exited', 'if exist "%s.hde_locktest" move /y "%s.hde_locktest" "%s" >nul' % (exe, exe, exe),
+          ':exited', 'if exist "' + exe + '.hde_locktest" move /y "' + exe + '.hde_locktest" "' + exe + '" >nul',
           'if exist "%BACK%" rmdir /s /q "%BACK%"', 'mkdir "%BACK%" 2>nul']
     for i, rel in enumerate(plan["files"]):
         r = w(rel); d = os.path.dirname(r)
         if d:
-            L.append('if not exist "%ROOT%\\%s" mkdir "%ROOT%\\%s"' % (d, d))
-            L.append('if not exist "%BACK%\\%s" mkdir "%BACK%\\%s"' % (d, d))
-        L += ['if exist "%ROOT%\\%s" move /y "%ROOT%\\%s" "%BACK%\\%s" >nul || goto fail' % (r, r, r),
-              'copy /y "%STAGE%\\%s" "%ROOT%\\%s" >nul || goto fail' % (r, r)]
+            L.append('if not exist "%ROOT%\\' + d + '" mkdir "%ROOT%\\' + d + '"')
+            L.append('if not exist "%BACK%\\' + d + '" mkdir "%BACK%\\' + d + '"')
+        L += ['if exist "%ROOT%\\' + r + '" move /y "%ROOT%\\' + r + '" "%BACK%\\' + r + '" >nul || goto fail',
+              'copy /y "%STAGE%\\' + r + '" "%ROOT%\\' + r + '" >nul || goto fail']
     for rel in plan.get("removed", []):
         r = w(rel); d = os.path.dirname(r)
         if d:
-            L.append('if not exist "%BACK%\\%s" mkdir "%BACK%\\%s"' % (d, d))
-        L.append('if exist "%ROOT%\\%s" move /y "%ROOT%\\%s" "%BACK%\\%s" >nul' % (r, r, r))
+            L.append('if not exist "%BACK%\\' + d + '" mkdir "%BACK%\\' + d + '"')
+        L.append('if exist "%ROOT%\\' + r + '" move /y "%ROOT%\\' + r + '" "%BACK%\\' + r + '" >nul')
     L += ['echo applied ok >> "%LOG%"', 'goto launch',
           ':fail', 'echo apply failed, rolling back >> "%LOG%"']
     for rel in plan["files"] + plan.get("removed", []):
         r = w(rel)
-        L.append('if exist "%BACK%\\%s" move /y "%BACK%\\%s" "%ROOT%\\%s" >nul' % (r, r, r))
+        L.append('if exist "%BACK%\\' + r + '" move /y "%BACK%\\' + r + '" "%ROOT%\\' + r + '" >nul')
     L += [':launch'] + (['start "" "%s"' % exe] if relaunch else []) + ['del "%~f0"', 'exit /b 0']
     p = os.path.join(stage, "apply_update.cmd")
     with open(p, "w", encoding="mbcs" if os.name == "nt" else "utf-8", newline="\r\n") as f:

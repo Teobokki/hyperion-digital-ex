@@ -134,6 +134,12 @@ T = {
 "Open recordings": ("Abrir grabaciones", "録画を開く", "打开录制内容", "녹화 파일 열기", "Deschide înregistrările", "Kayıtları aç", "Բացել ձայնագրությունները", "Aufnahmen öffnen"),
 "Close": ("Cerrar", "閉じる", "关闭", "닫기", "Închide", "Kapat", "Փակել", "Schließen"),
 "Esc opens and closes this overlay": ("Esc abre y cierra esta superposición", "Esc でこのオーバーレイを開閉します", "按 Esc 打开和关闭此叠加层", "Esc로 이 오버레이를 열고 닫습니다", "Esc deschide și închide această suprapunere", "Esc bu kaplamayı açar ve kapatır", "Esc-ը բացում և փակում է այս օվերլեյը", "Esc öffnet und schließt dieses Overlay"),
+"RECORD": ("GRABAR", "録画", "录制", "녹화", "ÎNREGISTREAZĂ", "KAYDET", "ՁԱՅՆԱԳՐԵԼ", "AUFNEHMEN"),
+"STOP RECORDING": ("DETENER GRABACIÓN", "録画を停止", "停止录制", "녹화 중지", "OPREȘTE ÎNREGISTRAREA", "KAYDI DURDUR", "ԴԱԴԱՐԵՑՆԵԼ ՁԱՅՆԱԳՐՈՒԹՅՈՒՆԸ", "AUFNAHME STOPPEN"),
+"Update EX CREATOR STUDIO": ("Actualizar EX CREATOR STUDIO", "EX CREATOR STUDIO を更新", "更新 EX CREATOR STUDIO", "EX CREATOR STUDIO 업데이트", "Actualizează EX CREATOR STUDIO", "EX CREATOR STUDIO'yu güncelle", "Թարմացնել EX CREATOR STUDIO-ն", "EX CREATOR STUDIO aktualisieren"),
+"Recording with EX CREATOR STUDIO": ("Grabando con EX CREATOR STUDIO", "EX CREATOR STUDIO で録画中", "正在用 EX CREATOR STUDIO 录制", "EX CREATOR STUDIO로 녹화 중", "Se înregistrează cu EX CREATOR STUDIO", "EX CREATOR STUDIO ile kaydediliyor", "Ձայնագրվում է EX CREATOR STUDIO-ով", "Aufnahme mit EX CREATOR STUDIO"),
+"Screen recording with EX CREATOR STUDIO": ("Grabación de pantalla con EX CREATOR STUDIO", "EX CREATOR STUDIO で画面録画", "使用 EX CREATOR STUDIO 进行屏幕录制", "EX CREATOR STUDIO로 화면 녹화", "Înregistrare de ecran cu EX CREATOR STUDIO", "EX CREATOR STUDIO ile ekran kaydı", "Էկրանի ձայնագրում EX CREATOR STUDIO-ով", "Bildschirmaufnahme mit EX CREATOR STUDIO"),
+"Recording from this overlay needs EX CREATOR STUDIO 1.6.4 or newer.": ("Grabar desde esta superposición requiere EX CREATOR STUDIO 1.6.4 o posterior.", "このオーバーレイからの録画には EX CREATOR STUDIO 1.6.4 以降が必要です。", "从此叠加层录制需要 EX CREATOR STUDIO 1.6.4 或更高版本。", "이 오버레이에서 녹화하려면 EX CREATOR STUDIO 1.6.4 이상이 필요합니다.", "Înregistrarea din această suprapunere necesită EX CREATOR STUDIO 1.6.4 sau mai nou.", "Bu kaplamadan kayıt için EX CREATOR STUDIO 1.6.4 veya yenisi gerekir.", "Այս օվերլեյից ձայնագրելու համար անհրաժեշտ է EX CREATOR STUDIO 1.6.4 կամ ավելի նոր տարբերակ։", "Aufnehmen aus diesem Overlay erfordert EX CREATOR STUDIO 1.6.4 oder neuer."),
 }
 _IDX = {c: i for i, (c, _n) in enumerate(LANGS)}
 

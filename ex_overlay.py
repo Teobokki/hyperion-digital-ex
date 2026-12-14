@@ -1,6 +1,6 @@
 """3.9: in-game overlay for games launched from HYPERION DIGITAL EX. Esc (low-level keyboard hook, key is NOT swallowed)
 toggles a topmost overlay while an HDE-launched game window is in the foreground. No DLL injection."""
-import os, sys, ctypes, threading, time
+import os, sys, re, json, ctypes, threading, time, subprocess
 from ctypes import wintypes
 
 WH_KEYBOARD_LL = 13
@@ -101,13 +101,90 @@ def process_tree(root_pid):
     return pids
 
 
+def _ver(v):
+    try:
+        return tuple(int(x) for x in re.findall(r"\d+", str(v))[:3])
+    except Exception:
+        return ()
+
+
 def ecs_exe():
-    """installed EX CREATOR STUDIO exe, or None"""
+    """installed EX CREATOR STUDIO exe (per-user Inno path, or InstallLocation from its uninstall key), or None"""
+    cands = []
     local = os.environ.get("LOCALAPPDATA", "")
-    for p in (os.path.join(local, "Programs", "EX CREATOR STUDIO", "EX CREATOR STUDIO.exe"),):
-        if p and os.path.isfile(p):
+    if local:
+        cands.append(os.path.join(local, "Programs", "EX CREATOR STUDIO", "EX CREATOR STUDIO.exe"))
+    if os.name == "nt":
+        try:
+            import winreg
+            for root, flag in ((winreg.HKEY_CURRENT_USER, 0), (winreg.HKEY_LOCAL_MACHINE, winreg.KEY_WOW64_64KEY), (winreg.HKEY_LOCAL_MACHINE, winreg.KEY_WOW64_32KEY)):
+                try:
+                    k = winreg.OpenKey(root, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}_is1", 0, winreg.KEY_READ | flag)
+                    loc = winreg.QueryValueEx(k, "InstallLocation")[0]
+                    if loc:
+                        cands.append(os.path.join(loc, "EX CREATOR STUDIO.exe"))
+                except OSError:
+                    pass
+        except Exception:
+            pass
+    for p in cands:
+        if os.path.isfile(p):
             return p
     return None
+
+
+def status_path():
+    return os.path.join(os.environ.get("LOCALAPPDATA", ""), "EX Creator Studio", "recorder_status.json")
+
+
+def read_status():
+    try:
+        with open(status_path(), encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else None
+    except Exception:
+        return None
+
+
+def ecs_supports_overlay(exe):
+    """EX CREATOR STUDIO 1.6.4+: exe file version >= 1.6.4, or a status file written by 1.6.4+"""
+    st = read_status()
+    if st and _ver(st.get("version")) >= (1, 6, 4):
+        return True
+    v = None
+    try:
+        import ex_connect as xc
+        v = xc.file_version(exe)
+    except Exception:
+        v = None
+    if not v and os.name == "nt":
+        try:
+            import winreg
+            k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}_is1")
+            v = winreg.QueryValueEx(k, "DisplayVersion")[0]
+        except Exception:
+            v = None
+    return bool(v) and _ver(v) >= (1, 6, 4)
+
+
+def ecs_command(exe, *args):
+    subprocess.Popen([exe] + list(args), cwd=os.path.dirname(exe), close_fds=True,
+                     creationflags=0x08000000 if os.name == "nt" else 0)
+
+
+def recording_seconds(st):
+    try:
+        t = st.get("started_at")
+        if not t:
+            return 0
+        import datetime
+        t = t.replace("Z", "+00:00")
+        dt = datetime.datetime.fromisoformat(t)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return max(0, int((datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds()))
+    except Exception:
+        return 0
 
 
 def recordings_dir():

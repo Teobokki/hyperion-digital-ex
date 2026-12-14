@@ -2319,31 +2319,78 @@ class GameOverlay(QWidget):
             xl_retranslate()
         self.show(); self.raise_()
 
+    def state(self):
+        exe = xov.ecs_exe()
+        if not exe:
+            return "missing", None
+        if not xov.ecs_supports_overlay(exe):
+            return "old", exe
+        return "ok", exe
+
     def refresh(self):
-        if xov.ecs_exe():
-            self.rec.setText("Open EX CREATOR STUDIO")
-            self.note.setText("Recording from this overlay needs an EX CREATOR STUDIO update. Open EX CREATOR STUDIO and record with Ctrl+Shift+R.")
+        st, _exe = self.state()
+        rst = xov.read_status() or {}
+        if st == "ok":
+            self.rec.setText("STOP RECORDING" if rst.get("recording") else "RECORD")
+            self.rec.setEnabled(True)
+            self.note.setText("Recording with EX CREATOR STUDIO" if rst.get("recording") else "Screen recording with EX CREATOR STUDIO")
+        elif st == "old":
+            self.rec.setText("Update EX CREATOR STUDIO"); self.note.setText("Recording from this overlay needs EX CREATOR STUDIO 1.6.4 or newer.")
         else:
-            self.rec.setText("Get EX CREATOR STUDIO")
-            self.note.setText("EX CREATOR STUDIO is not installed.")
+            self.rec.setText("Get EX CREATOR STUDIO"); self.note.setText("EX CREATOR STUDIO is not installed.")
 
     def record(self):
-        exe = xov.ecs_exe()
-        if exe:
-            try:
-                subprocess.Popen([exe], cwd=os.path.dirname(exe))
-            except Exception:
-                pass
-        else:
-            self.hide(); self.ui.showNormal(); self.ui.raise_(); self.ui.activateWindow(); self.ui.open_product("ex-creator-studio")
+        st, exe = self.state()
+        if st != "ok":
+            self.hide(); self.ui.showNormal(); self.ui.raise_(); self.ui.activateWindow(); self.ui.open_product("ex-creator-studio"); return
+        rst = xov.read_status() or {}
+        try:
+            if rst.get("recording"):
+                xov.ecs_command(exe, "--record-stop")
+            else:
+                xov.ecs_command(exe, "--record-start")
+        except Exception:
+            pass
+        QTimer.singleShot(800, self.ui.overlay_status_tick)
 
     def open_recordings(self):
-        d = xov.recordings_dir()
+        rst = xov.read_status() or {}
+        f = rst.get("file")
+        d = os.path.dirname(f) if isinstance(f, str) and f else ""
+        if not d or not os.path.isdir(d):
+            d = xov.recordings_dir()
         try:
             os.makedirs(d, exist_ok=True)
         except Exception:
             pass
         QDesktopServices.openUrl(QUrl.fromLocalFile(d))
+
+
+class RecordingBadge(QWidget):
+    """3.9: small red dot + recording timer in the top-right corner while EX CREATOR STUDIO records."""
+
+    def __init__(self):
+        super().__init__(None, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus)
+        self.setAttribute(Qt.WA_TranslucentBackground); self.setAttribute(Qt.WA_ShowWithoutActivating); self.setFixedSize(118, 34)
+        self.text = "00:00"
+
+    def set_seconds(self, n):
+        self.text = "%02d:%02d" % (n // 60, n % 60) if n < 3600 else "%d:%02d:%02d" % (n // 3600, (n // 60) % 60, n % 60)
+        self.update()
+
+    def show_corner(self):
+        scr = QApplication.primaryScreen().geometry()
+        self.move(scr.right() - self.width() - 18, scr.top() + 18)
+        if not self.isVisible():
+            self.show()
+        self.raise_()
+
+    def paintEvent(self, e):
+        qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing)
+        qp.setPen(Qt.NoPen); qp.setBrush(QColor(10, 11, 10, 215)); qp.drawRoundedRect(QRectF(0, 0, self.width(), self.height()), 8, 8)
+        qp.setBrush(QColor("#e53935")); qp.drawEllipse(QRectF(12, 11, 12, 12))
+        qp.setPen(QColor("#ffffff")); f = qp.font(); f.setBold(True); f.setPointSize(11); qp.setFont(f)
+        qp.drawText(QRectF(32, 0, self.width() - 38, self.height()), Qt.AlignVCenter | Qt.AlignLeft, self.text)
 
 
 class FriendsPage(QWidget):
@@ -3084,6 +3131,7 @@ class Main(QMainWindow):
     # ---- 3.9 in-game overlay ----
     def overlay_setup(self):
         self.overlay = GameOverlay(self)
+        self.rec_badge = RecordingBadge()
         self.overlay_esc = xov.EscWatcher(lambda: self.bridge.event.emit("overlay_esc", ""))
         self.overlay_esc.start()
         self._ov_pids = {}; self._ov_last = 0
@@ -3101,6 +3149,19 @@ class Main(QMainWindow):
         self.overlay_esc.pids = pids
         if not pids and self.overlay.isVisible():
             self.overlay.hide()
+        self.overlay_status_tick()
+
+    def overlay_status_tick(self):
+        rst = xov.read_status() or {}
+        rec = bool(rst.get("recording"))
+        if rec:
+            self.rec_badge.set_seconds(xov.recording_seconds(rst)); self.rec_badge.show_corner()
+        elif self.rec_badge.isVisible():
+            self.rec_badge.hide()
+        if self.overlay.isVisible():
+            self.overlay.tick(); self.overlay.refresh()
+            if xl.CURRENT != "en":
+                xl_retranslate()
 
     def overlay_toggle(self):
         if self.overlay.isVisible():
