@@ -173,6 +173,9 @@ def validate_title(t, rows=None):
             clean_nt = {k: nt[k] for k in ("en", "ro") if isinstance(nt.get(k), str) and 0 < len(nt[k].strip()) <= 4000}
             if clean_nt:
                 out["age_rating"]["notice"] = clean_nt
+    ud = t.get("upcoming_dlc")           # 3.7 (optional): {"title", "available", "image"} -> upcoming-content / wishlist panel on the product page; older stores ignore it
+    if isinstance(ud, dict) and all(isinstance(ud.get(k), str) and 0 < len(ud[k].strip()) <= n for k, n in (("title", 120), ("available", 80), ("image", 50))) and RE_ART.match(ud["image"]):
+        out["upcoming_dlc"] = {k: ud[k].strip() for k in ("title", "available", "image")}
     art = t.get("art", {})
     if not isinstance(art, dict):
         raise ValueError("art")

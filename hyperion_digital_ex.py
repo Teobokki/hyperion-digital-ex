@@ -1025,6 +1025,57 @@ class SearchPage(QWidget):
         self.v.addStretch(1)
 
 
+class UpcomingDlcPanel(QFrame):
+    """3.7: upcoming expansion / DLC panel on a product page: artwork shown whole (square, uncropped), title, availability line and a
+    WISHLIST NOW toggle saved locally in state.json ("dlc_wishlist"), so it survives restarts."""
+    ART = 200
+
+    def __init__(self, ui, aid, ud):
+        super().__init__()
+        self.ui, self.key = ui, "%s/%s" % (aid, ud["image"])
+        self.setObjectName("panel"); self.setMaximumWidth(1160)
+        h = QHBoxLayout(self); h.setContentsMargins(14, 12, 14, 12); h.setSpacing(18)
+        img = QLabel(); pm = pix(art(aid, ud["image"]))
+        if not pm.isNull():
+            img.setPixmap(pm.scaled(self.ART, self.ART, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        img.setFixedSize(self.ART, self.ART); img.setAlignment(Qt.AlignCenter); img.setStyleSheet("background:#000;border-radius:6px")
+        h.addWidget(img, 0, Qt.AlignTop)
+        v = QVBoxLayout(); v.setSpacing(6); v.addStretch(1)
+        k = lbl("UPCOMING CONTENT", "small"); k.setStyleSheet("color:%s;font-weight:800;letter-spacing:2px;font-size:11px" % ACCENT); v.addWidget(k)
+        t = lbl(ud["title"], None, True); t.setStyleSheet("font-size:22px;font-weight:900;color:%s" % FG); v.addWidget(t)
+        if ud.get("available"):
+            d = lbl(ud["available"], None, True); d.setStyleSheet("font-size:15px;font-weight:800;color:%s;letter-spacing:1px" % ORANGE); v.addWidget(d)
+        v.addSpacing(6)
+        self.btn = QPushButton(); self.btn.setCursor(Qt.PointingHandCursor); self.btn.setFixedHeight(36); self.btn.setMinimumWidth(190)
+        self.btn.clicked.connect(self.toggle)
+        br = QHBoxLayout(); br.addWidget(self.btn); br.addStretch(1); v.addLayout(br)
+        v.addStretch(1)
+        h.addLayout(v, 1)
+        self.refresh()
+
+    def wished(self):
+        w = self.ui.svc.state.get("dlc_wishlist")
+        return isinstance(w, list) and self.key in w
+
+    def toggle(self):
+        w = self.ui.svc.state.get("dlc_wishlist")
+        w = list(w) if isinstance(w, list) else []
+        if self.key in w:
+            w.remove(self.key)
+        else:
+            w.append(self.key)
+        self.ui.svc.state["dlc_wishlist"] = w; self.ui.svc.save(); self.refresh()
+
+    def refresh(self):
+        if self.wished():
+            self.btn.setText("\u2713 WISHLISTED")
+            self.btn.setStyleSheet("QPushButton{background:%s;border:1px solid %s;border-radius:5px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:%s}" % (PANEL2, ACCENT, ACCENT))
+        else:
+            self.btn.setText("WISHLIST NOW")
+            self.btn.setStyleSheet("QPushButton{background:%s;border:none;border-radius:5px;font-size:14px;font-weight:800;letter-spacing:1px;padding:6px 22px;color:#0e0f0e} QPushButton:hover{background:#6cc94a}" % GREEN)
+        self.btn.setToolTip("Remove from your wishlist" if self.wished() else "Add to your wishlist")
+
+
 class ProductPage(QWidget):
     def __init__(self, ui):
         super().__init__()
@@ -1094,6 +1145,9 @@ class ProductPage(QWidget):
         bl.addWidget(lbl("%s %s" % (verb, a["name"]), None)); box.findChildren(QLabel)[0].setStyleSheet("font-size:14px;font-weight:800")
         self.bar = ActionBar(self.ui, aid, editions=True); bl.addWidget(self.bar); box.setMaximumWidth(1160)
         self.v.addWidget(box)
+        ud = a.get("upcoming_dlc")      # 3.7: upcoming-content panel (catalog "upcoming_dlc"), only for titles that have it
+        if isinstance(ud, dict) and ud.get("title") and ud.get("image"):
+            self.v.addWidget(UpcomingDlcPanel(self.ui, aid, ud))
         # about
         about = QFrame(); about.setObjectName("panel"); al = QVBoxLayout(about); al.setContentsMargins(14, 10, 14, 10); al.setSpacing(4)
         al.addWidget(lbl("ABOUT THIS " + (row.get("noun") or ("GAME" if a["category"] == GAMES else "APP")), "h2"))
