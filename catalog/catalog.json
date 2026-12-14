@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 160,
+ "catalog_version": 161,
  "featured": [
   "emblade-starheart"
  ],
@@ -538,7 +538,7 @@
     "THE ANULMENT.exe",
     "THE-ANULMENT-Portable.exe"
    ],
-   "version": "1.0.0.4",
+   "version": "1.0.0.5",
    "app_id": "{B4D27E19-6A3C-4F85-9E1D-52A7C0F3D861}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/the-anulment/main/latest.json",
    "art": {
@@ -1955,7 +1955,7 @@
   "EX-SPORTS-SFC27-Portable.exe": 76043656,
   "THE-ANULMENT-Setup-1.0.0.exe": 158224328,
   "THE-ANULMENT-1.0.0-Windows-x64.zip": 184610333,
-  "THE-ANULMENT-Portable.exe": 184200266,
+  "THE-ANULMENT-Portable.exe": 188107257,
   "DREAM.VINE.LAUNCHER.Setup.1.0.2.exe": 13957793,
   "DREAM.VINE.LAUNCHER.1.0.2.Windows.x64.zip": 17697430,
   "learn.japanese.easy.Setup.1.0.0.exe": 27129881,
@@ -2072,9 +2072,10 @@
   "FIREOUT-SHINE-Setup-1.0.5.6.exe": 228559995,
   "FIREOUT-ONLINE-Setup-1.0.1.exe": 231315962,
   "FIREOUT-ONLINE-Portable.exe": 291336691,
-  "EX-SPORTS-SFC27-Setup-1.0.0.6.exe": 53487403
+  "EX-SPORTS-SFC27-Setup-1.0.0.6.exe": 53487403,
+  "THE-ANULMENT-Setup-1.0.0.5.exe": 162150182
  },
- "updated": "2026-12-14T19:24:59Z",
+ "updated": "2026-12-14T19:25:34Z",
  "rows": [
   {
    "id": "GAMES",
