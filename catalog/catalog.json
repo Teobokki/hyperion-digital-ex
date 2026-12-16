@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 166,
+ "catalog_version": 167,
  "featured": [
   "emblade-starheart"
  ],
@@ -1931,6 +1931,103 @@
     "image": "drift_and_glow.jpg",
     "label": "UPCOMING DLC"
    }
+  },
+  {
+   "id": "emblade-stargaze",
+   "row": "GAMES",
+   "name": "EMBLADE STARGAZE",
+   "repo": "emblade-stargaze",
+   "genre": "Open world · Action · Online",
+   "tagline": "Sunny New York-style Manhattan. Play LEVSKI in STARGAZE STORY MODE or create your own character in STARGAZE ONLINE EX.",
+   "description": "EMBLADE STARGAZE is an open-world game set in a sunny New York-style Manhattan full of skyscrapers, yellow taxis, pedestrians and traffic, with a day/night cycle. Play LEVSKI in STARGAZE STORY MODE, or build your own character in STARGAZE ONLINE EX and walk out of prison in your ORANGE JUMPSUIT, then play with up to 8 friends using a STARGAZE-XXXX-XXXX join code. Raise your wanted level to 7 stars, poke and smack with the SAMURAI CHOPSTICK, call KIMS CABBIES on your EX IX G7 phone, or WALK INTO PRISON to ponder in the lunchroom and prank the guards. Developer: EX Inc. Publisher: EX Inc./HYPERION DIGITAL. ©2026 EX Inc./HYPERION DIGITAL ©2026.",
+   "features": [
+    "STARGAZE STORY MODE (LEVSKI) and STARGAZE ONLINE EX, switchable from the main menu and pause menu",
+    "Character creator: male/female, face, skin, hair, body, custom name and a wide wardrobe (default ORANGE JUMPSUIT), with a prison walk-out intro",
+    "Join-code multiplayer (STARGAZE-XXXX-XXXX), up to 8 players",
+    "Wanted system up to 7 stars with scaling POLICE response; arrests and deaths show CAPITULATED",
+    "SAMURAI CHOPSTICK default weapon: POKE and SMACK (first smack is a warning)",
+    "WALK INTO PRISON: lunchroom PONDER, PRANK MENU with 15+ jokes, RANDOM JOKE and THROW PAPER BAG",
+    "EX IX G7 phone with the KIMS CABBIES taxi app; persistent U character wheel and TAB weapon wheel",
+    "Sunny New York-style city, day/night cycle, LOW-ULTRA graphics (HIGH default), rotating minimap and full map",
+    "E pauses, Esc is left for the HYPERION DIGITAL EX overlay; on-screen buttons and gamepad support",
+    "Per-user install, no admin needed, plus a portable exe"
+   ],
+   "publisher": "EX Inc./HYPERION DIGITAL",
+   "developer": "EX Inc.",
+   "release": "2026",
+   "release_date": "16.12.2026",
+   "reg": "{B5D27E6A-91F3-4C0E-8A47-2E6F9D13C5B8}_is1",
+   "exe": "EMBLADE STARGAZE.exe",
+   "folder": "EMBLADE STARGAZE",
+   "portable": [
+    "EMBLADE STARGAZE.exe",
+    "EMBLADE-STARGAZE-Portable.exe"
+   ],
+   "version": "1.0.0",
+   "app_id": "{B5D27E6A-91F3-4C0E-8A47-2E6F9D13C5B8}",
+   "latest_url": "https://raw.githubusercontent.com/Teobokki/emblade-stargaze/main/latest.json",
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
+   },
+   "art": {
+    "capsule.jpg": {
+     "size": 80000,
+     "sha256": "c1ec052de502a6c07021c3d5879833c31745cbceab3d79cccac295f22ca0516d"
+    },
+    "cover.jpg": {
+     "size": 647357,
+     "sha256": "f93a17f9724e235ee82b902460d5e09875ead63149a451a823097e034eb11014"
+    },
+    "hero.jpg": {
+     "size": 252795,
+     "sha256": "5878c9897ed080a6ef669ceca692cf16dd00ef9079ee1e611ff8e49c0c1240a0"
+    },
+    "hero_bg.jpg": {
+     "size": 43804,
+     "sha256": "7d8720df2ede6bfd892f8c91675649504dca17d4ab2114c35f0c32ab68fd6d13"
+    },
+    "icon.png": {
+     "size": 142462,
+     "sha256": "0f0d652a76b867efd493964a3fb682c699982c29210a2b1bb2aec6a8be5c7117"
+    },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
+    "shot0.jpg": {
+     "size": 117930,
+     "sha256": "612b69fb9b3ca8441aef5546d10f7fdc3fa9c54f97ec76b70bb93c4420736f1d"
+    },
+    "shot1.jpg": {
+     "size": 115839,
+     "sha256": "24379759fb5c6d78ca5cd2a78fa25b35e195a7c29be707fd931d92809dc62485"
+    },
+    "shot2.jpg": {
+     "size": 104400,
+     "sha256": "dfa93f0780ec877b2e9c20cd63103948df47c52edbf9ad8dec94b01132d005c5"
+    },
+    "shot3.jpg": {
+     "size": 103932,
+     "sha256": "07bd80305a290f068c111e8239a7d83131bf26dc1c60938ad78da99157941667"
+    },
+    "shot4.jpg": {
+     "size": 120110,
+     "sha256": "5310894bf391ef4ac7bb2ef85226970837b120b20d8e63bade7881a802df8986"
+    },
+    "shot5.jpg": {
+     "size": 78304,
+     "sha256": "6e4357ef983840687f81ff61098845abbb4de2158891167cef798e8d54714081"
+    },
+    "shot6.jpg": {
+     "size": 114607,
+     "sha256": "2d090113e008af9b2aa89e7d4d39c0e2277daaa43138490fcbf39969b9dcd18c"
+    },
+    "shot7.jpg": {
+     "size": 90979,
+     "sha256": "1d2ad3ce363a526b26660e43eb2b71e5beee585072d0e1f53f5d45e763784ed7"
+    }
+   }
   }
  ],
  "known_sizes": {
@@ -2077,9 +2174,11 @@
   "EX-SPORTS-SFC27-Setup-1.0.0.6.exe": 53487403,
   "THE-ANULMENT-Setup-1.0.0.5.exe": 162150182,
   "COKA-Setup-1.0.0.6.exe": 33051665,
-  "MIYOYAZU-DASH-Setup-1.0.3.exe": 31193186
+  "MIYOYAZU-DASH-Setup-1.0.3.exe": 31193186,
+  "EMBLADE-STARGAZE-Setup-1.0.0.exe": 219216325,
+  "EMBLADE-STARGAZE-Portable.exe": 268422329
  },
- "updated": "2026-12-14T21:08:39Z",
+ "updated": "2026-12-16T23:38:54Z",
  "rows": [
   {
    "id": "GAMES",
