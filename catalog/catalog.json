@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 172,
+ "catalog_version": 173,
  "featured": [
   "emblade-starheart"
  ],
@@ -2178,7 +2178,7 @@
   "EMBLADE-STARGAZE-Setup-1.0.0.exe": 219216325,
   "EMBLADE-STARGAZE-Portable.exe": 268422329
  },
- "updated": "2026-12-17T19:50:13Z",
+ "updated": "2026-12-17T19:52:09Z",
  "rows": [
   {
    "id": "GAMES",
