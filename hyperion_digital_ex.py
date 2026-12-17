@@ -11,7 +11,6 @@ import ex_connect as xc
 import ex_delta as xd   # 3.9: delta self-updates
 import ex_chat as xchat   # 3.9: FRIENDS / HYPERION CHAT
 import ex_lang as xl   # 3.9: LANGUAGE switch
-import ex_overlay as xov   # 3.9: in-game overlay
 
 # 3.9 LANGUAGE: remember the English source of every text set on a widget, and show the translation for the current language.
 _I18N = []   # (widget, kind, setter name, source)
@@ -2285,120 +2284,6 @@ class UpdateDialog(QDialog):
             self.failed.emit("Could not start the update: %s" % e)
 
 
-class GameOverlay(QWidget):
-    """3.9 in-game overlay (Esc toggles it while an HDE-launched game is focused). Recording is done by EX CREATOR STUDIO."""
-
-    def __init__(self, ui):
-        super().__init__(None, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
-        self.ui = ui; self.aid = None
-        self.setAttribute(Qt.WA_TranslucentBackground); self.setFixedSize(460, 330)
-        outer = QVBoxLayout(self); outer.setContentsMargins(0, 0, 0, 0)
-        panel = QFrame(); panel.setObjectName("ovpanel")
-        panel.setStyleSheet("QFrame#ovpanel{background:rgba(14,16,14,0.94);border:1px solid rgba(80,175,50,0.75);border-radius:10px}")
-        outer.addWidget(panel)
-        v = QVBoxLayout(panel); v.setContentsMargins(22, 16, 22, 18); v.setSpacing(8)
-        top = QHBoxLayout(); k = lbl("IN-GAME OVERLAY", "small"); k.setStyleSheet("background:transparent;color:%s;font-weight:800;letter-spacing:2px" % ACCENT)
-        top.addWidget(k); top.addStretch(1)
-        self.clock = lbl("", None); self.clock.setStyleSheet("background:transparent;color:#d3d7d3;font-weight:700"); top.addWidget(self.clock); v.addLayout(top)
-        self.title = lbl("", None, True); self.title.setStyleSheet("background:transparent;color:#ffffff;font-size:24px;font-weight:900"); v.addWidget(self.title)
-        self.rec = QPushButton(); self.rec.setObjectName("primary"); self.rec.setCursor(Qt.PointingHandCursor); self.rec.setMinimumHeight(52)
-        f = self.rec.font(); f.setPointSize(13); self.rec.setFont(f); self.rec.clicked.connect(self.record); v.addWidget(self.rec)
-        self.note = lbl("", "muted", True); self.note.setStyleSheet("background:transparent;color:#b9beb9;font-size:11px"); v.addWidget(self.note)
-        row = QHBoxLayout()
-        self.openb = QPushButton("Open recordings"); self.openb.setCursor(Qt.PointingHandCursor); self.openb.clicked.connect(self.open_recordings); row.addWidget(self.openb)
-        row.addStretch(1)
-        cb = QPushButton("Close"); cb.setCursor(Qt.PointingHandCursor); cb.clicked.connect(self.hide); row.addWidget(cb)
-        v.addStretch(1); v.addLayout(row)
-        hint = lbl("Esc opens and closes this overlay", "small"); hint.setStyleSheet("background:transparent"); v.addWidget(hint)
-        self.timer = QTimer(self, interval=1000, timeout=self.tick)
-
-    def tick(self):
-        self.clock.setText(time.strftime("%H:%M"))
-
-    def show_for(self, aid):
-        self.aid = aid
-        self.title.setText((self.ui.svc.catalog.get(aid) or {}).get("name", ""))
-        self.refresh(); self.tick(); self.timer.start()
-        scr = QApplication.primaryScreen().availableGeometry()
-        self.move(scr.center().x() - self.width() // 2, scr.center().y() - self.height() // 2)
-        if xl.CURRENT != "en":
-            xl_retranslate()
-        self.show(); self.raise_()
-
-    def state(self):
-        exe = xov.ecs_exe()
-        if not exe:
-            return "missing", None
-        if not xov.ecs_supports_overlay(exe):
-            return "old", exe
-        return "ok", exe
-
-    def refresh(self):
-        st, _exe = self.state()
-        rst = xov.read_status() or {}
-        if st == "ok":
-            self.rec.setText("STOP RECORDING" if rst.get("recording") else "RECORD")
-            self.rec.setEnabled(True)
-            self.note.setText("Recording with EX CREATOR STUDIO" if rst.get("recording") else "Screen recording with EX CREATOR STUDIO")
-        elif st == "old":
-            self.rec.setText("Update EX CREATOR STUDIO"); self.note.setText("Recording from this overlay needs EX CREATOR STUDIO 1.6.4 or newer.")
-        else:
-            self.rec.setText("Get EX CREATOR STUDIO"); self.note.setText("EX CREATOR STUDIO is not installed.")
-
-    def record(self):
-        st, exe = self.state()
-        if st != "ok":
-            self.hide(); self.ui.showNormal(); self.ui.raise_(); self.ui.activateWindow(); self.ui.open_product("ex-creator-studio"); return
-        rst = xov.read_status() or {}
-        try:
-            if rst.get("recording"):
-                xov.ecs_command(exe, "--record-stop")
-            else:
-                xov.ecs_command(exe, "--record-start")
-        except Exception:
-            pass
-        QTimer.singleShot(800, self.ui.overlay_status_tick)
-
-    def open_recordings(self):
-        rst = xov.read_status() or {}
-        f = rst.get("file")
-        d = os.path.dirname(f) if isinstance(f, str) and f else ""
-        if not d or not os.path.isdir(d):
-            d = xov.recordings_dir()
-        try:
-            os.makedirs(d, exist_ok=True)
-        except Exception:
-            pass
-        QDesktopServices.openUrl(QUrl.fromLocalFile(d))
-
-
-class RecordingBadge(QWidget):
-    """3.9: small red dot + recording timer in the top-right corner while EX CREATOR STUDIO records."""
-
-    def __init__(self):
-        super().__init__(None, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus)
-        self.setAttribute(Qt.WA_TranslucentBackground); self.setAttribute(Qt.WA_ShowWithoutActivating); self.setFixedSize(118, 34)
-        self.text = "00:00"
-
-    def set_seconds(self, n):
-        self.text = "%02d:%02d" % (n // 60, n % 60) if n < 3600 else "%d:%02d:%02d" % (n // 3600, (n // 60) % 60, n % 60)
-        self.update()
-
-    def show_corner(self):
-        scr = QApplication.primaryScreen().geometry()
-        self.move(scr.right() - self.width() - 18, scr.top() + 18)
-        if not self.isVisible():
-            self.show()
-        self.raise_()
-
-    def paintEvent(self, e):
-        qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing)
-        qp.setPen(Qt.NoPen); qp.setBrush(QColor(10, 11, 10, 215)); qp.drawRoundedRect(QRectF(0, 0, self.width(), self.height()), 8, 8)
-        qp.setBrush(QColor("#e53935")); qp.drawEllipse(QRectF(12, 11, 12, 12))
-        qp.setPen(QColor("#ffffff")); f = qp.font(); f.setBold(True); f.setPointSize(11); qp.setFont(f)
-        qp.drawText(QRectF(32, 0, self.width() - 38, self.height()), Qt.AlignVCenter | Qt.AlignLeft, self.text)
-
-
 class FriendsPage(QWidget):
     """3.9: FRIENDS - friend code (from the EX PROFILE identity key), friends list with online status, and 1:1 HYPERION CHAT.
     Messages vanish 24 hours after they were sent."""
@@ -2836,7 +2721,6 @@ class Main(QMainWindow):
         QShortcut(QKeySequence("Esc"), self, activated=lambda: self.exit_fullscreen() if self._fs else None)
         if self.svc.state.get("fullscreen") is True:   # 3.9: remember last mode; any problem -> stay windowed
             QTimer.singleShot(0, lambda: self.enter_fullscreen(remember=False))
-        self.overlay_setup()
         self.tick = QTimer(self, interval=1000, timeout=self.on_tick); self.tick.start()
         self._last_prog = 0
         self.svc.refresh()
@@ -3065,8 +2949,6 @@ class Main(QMainWindow):
             self.go("store")
 
     def on_event(self, ev, aid):
-        if ev == "overlay_esc":
-            self.overlay_toggle(); return
         if ev == "progress":
             now = time.time()
             if now - self._last_prog < 0.2:
@@ -3190,50 +3072,7 @@ class Main(QMainWindow):
             y = hl.mapTo(st.sc.widget(), QPointF(0, 0).toPoint()).y()
             st.sc.verticalScrollBar().setValue(max(0, y - 12))
 
-    # ---- 3.9 in-game overlay ----
-    def overlay_setup(self):
-        self.overlay = GameOverlay(self)
-        self.rec_badge = RecordingBadge()
-        self.overlay_esc = xov.EscWatcher(lambda: self.bridge.event.emit("overlay_esc", ""))
-        self.overlay_esc.start()
-        self._ov_pids = {}; self._ov_last = 0
-
-    def overlay_tick(self):
-        run = self.svc.running
-        pids = set()
-        for aid, (p, _t) in list(run.items()):
-            if aid == "ex-creator-studio":
-                continue
-            try:
-                pids |= xov.process_tree(p.pid)
-            except Exception:
-                pass
-        self.overlay_esc.pids = pids
-        if not pids and self.overlay.isVisible():
-            self.overlay.hide()
-        self.overlay_status_tick()
-
-    def overlay_status_tick(self):
-        rst = xov.read_status() or {}
-        rec = bool(rst.get("recording"))
-        if rec:
-            self.rec_badge.set_seconds(xov.recording_seconds(rst)); self.rec_badge.show_corner()
-        elif self.rec_badge.isVisible():
-            self.rec_badge.hide()
-        if self.overlay.isVisible():
-            self.overlay.tick(); self.overlay.refresh()
-            if xl.CURRENT != "en":
-                xl_retranslate()
-
-    def overlay_toggle(self):
-        if self.overlay.isVisible():
-            self.overlay.hide(); return
-        run = [(t, aid) for aid, (p, t) in self.svc.running.items() if aid != "ex-creator-studio"]
-        if run:
-            self.overlay.show_for(max(run)[1])
-
     def on_tick(self):
-        self.overlay_tick()
         self.chat_tick()
         self.update_gu_badge()          # 3.2: keep the Updates (n) count current (it only refreshed on a few events before and could stay blank)
         if self.svc.running:
