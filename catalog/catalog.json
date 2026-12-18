@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 176,
+ "catalog_version": 177,
  "featured": [
   "emblade-starheart"
  ],
@@ -2049,7 +2049,7 @@
     "Per-user install, no admin needed, plus a portable exe (no zip)"
    ],
    "publisher": "EX INC. EDUCATION LTD",
-   "developer": "EX INC. EDUCATION LTD",
+   "developer": "EX ROMANIA",
    "release": "2026",
    "release_date": "18.12.2026",
    "reg": "{6F8B1C42-9A3E-4D7F-B2E1-5C90A7D43E18}_is1",
@@ -2102,6 +2102,10 @@
     "shot4.jpg": {
      "size": 102783,
      "sha256": "90319dcaa807dde400425241f0546a35f892121d6f2993dd4f29c4d152215d9b"
+    },
+    "shot5.jpg": {
+     "size": 110746,
+     "sha256": "c9315de43bd9d82c070d2211f1f83cd5cd3e060a0cd2043179ee54e55aa7a676"
     }
    },
    "age_rating": {
@@ -2261,7 +2265,7 @@
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
   "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-18T14:41:28Z",
+ "updated": "2026-12-18T14:43:38Z",
  "rows": [
   {
    "id": "GAMES",
