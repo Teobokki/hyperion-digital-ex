@@ -691,7 +691,8 @@ class FeaturedCarousel(QWidget):
 
     def resizeEvent(self, e):
         h = int(min(400, max(300, self.width() * 0.28)))   # 3.9: large PS/MS Store-style hero banner
-        self.stack.setFixedHeight(h); self.banner.setFixedHeight(h)
+        st = bool(self.split) and getattr(self.split, "stacked", False)
+        self.stack.setFixedHeight(h * 2 + 2 if st else h); self.banner.setFixedHeight(h)   # 3.9.4: stacked Emblade Starheart / JP DOKAI featured cards need double height
         for g in self.games:
             g.setFixedHeight(h)
         if self.split:
