@@ -1,18 +1,18 @@
 {
- "version": "3.9.4",
- "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.4",
+ "version": "3.9.5",
+ "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.5",
  "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Setup.3.9.4.exe",
  "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Setup.3.9.4.exe",
  "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Portable.exe",
  "sha256": "7f91727aefc25edd2f1e3ca1757905e56d73ed049848ed4eb14af268d888e812",
  "portable_sha256": "b937a2b779cd31d145a02338204f1ae894b25bbbe790cdedc988558378b97717",
  "released": "2026-12-18",
- "notes": "Featured & Recommended: JP DOKAI card directly under the Emblade Starheart™ card. Clear, unblurred banners/covers; JP DOKAI rows \"release date 18.12.2026\" and \"PRODUS DE EX ROMANIA\".",
+ "notes": "Delta update: clear, unblurred banners and covers on every listing (blurred hero_bg.jpg backgrounds replaced with sharp art from each listing's own cover).",
  "notes_list": [
-  "Featured & Recommended: JP DOKAI card directly under the Emblade Starheart™ card; Emblade Starheart™ stays first",
-  "Clear, unblurred banners and covers: product-page banners and the Home/Store background art are drawn sharp",
-  "JP DOKAI store page only: rows \"release date 18.12.2026\" and \"PRODUS DE EX ROMANIA\""
+  "Clear, unblurred banners and covers on every listing: blurred background images replaced by sharp art from each listing's own cover",
+  "Square tiles no longer show a blurred copy of the art behind it",
+  "Delivered by HYPERION UPDATER as a delta update: only HYPERION DIGITAL EX.exe and 19 hero_bg.jpg files are replaced"
  ],
- "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/hde-manifest-3.9.4.json",
- "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/hde-files-3.9.4.zip"
+ "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.5/hde-manifest-3.9.5.json",
+ "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.5/hde-files-3.9.5.zip"
 }

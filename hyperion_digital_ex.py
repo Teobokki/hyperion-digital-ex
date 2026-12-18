@@ -134,7 +134,7 @@ def hero_pix(aid, w, h):
     cv = art(aid, "cover.jpg")
     if not os.path.exists(cv):
         return cover_pix(pix(art(aid, "hero.jpg")), w, h)
-    out = cover_pix(pix(art(aid, "hero_bg.jpg")), w, h)
+    out = cover_pix(pix(cv), w, h)   # 3.9.5: sharp fill of the listing's own cover.jpg (no blurred hero_bg.jpg)
     c = pix(cv)
     if not c.isNull():
         s = min(h, w); sc = c.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation)
@@ -149,9 +149,11 @@ def capsule_pix(aid, w, h, radius=0):
         return cover_pix(pix(art(aid, "capsule.jpg")), w, h, radius)
     c = pix(cv)
     if not c.isNull():
-        bg = cover_pix(pix(art(aid, "hero_bg.jpg")), w, h); s = min(w, h)
+        bg = cover_pix(c, w, h); s = min(w, h)   # 3.9.5: sharp fill of the listing's own cover.jpg (no blurred hero_bg.jpg)
         sc = c.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         qp = QPainter(bg); qp.drawPixmap((w - s) // 2, (h - s) // 2, sc); qp.end()
+    else:
+        bg = cover_pix(c, w, h)
     if not radius:
         return bg
     return cover_pix(bg, w, h, radius)
@@ -181,10 +183,8 @@ def spotlight_pix(aid, w, h):
         return out
     s = p.scaled(w, h, Qt.KeepAspectRatio, Qt.SmoothTransformation)
     qp = QPainter(out); qp.setRenderHint(QPainter.SmoothPixmapTransform)
-    if s.width() < w - 2:           # 3.2: compact card is wider than the art - fill the bars with a soft, dimmed blur of the same art (flat, no glow)
-        tiny = cover_pix(p, max(16, w // 30), max(8, h // 30))
-        qp.drawPixmap(0, 0, tiny.scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
-        qp.fillRect(0, 0, w, h, QColor(14, 15, 14, 110))
+    if s.width() < w - 2:           # 3.9.5: side bars are a sharp fill of the same art (no blur)
+        qp.drawPixmap(0, 0, cover_pix(p, w, h))
     qp.drawPixmap((w - s.width()) // 2, (h - s.height()) // 2, s); qp.end()
     return out
 
@@ -2444,8 +2444,7 @@ def _square_pix(aid, s, radius=6):
             if not src.isNull():
                 out = QPixmap(s, s); out.fill(QColor(PANEL))
                 qp = QPainter(out); qp.setRenderHint(QPainter.SmoothPixmapTransform)
-                bg = cover_pix(src, s, s).scaled(max(s // 10, 4), max(s // 10, 4), Qt.IgnoreAspectRatio, Qt.SmoothTransformation).scaled(s, s, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
-                qp.drawPixmap(0, 0, bg); qp.fillRect(0, 0, s, s, QColor(0, 0, 0, 70))
+                qp.drawPixmap(0, 0, cover_pix(src, s, s))   # 3.9.5: sharp fill of the same art (no 1/10 blur)
                 fg = src.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation)
                 qp.drawPixmap((s - fg.width()) // 2, (s - fg.height()) // 2, fg); qp.end()
                 return out

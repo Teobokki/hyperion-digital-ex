@@ -3,10 +3,10 @@ VSVersionInfo(
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('CompanyName', 'EX Inc./HYPERION DIGITAL'),
     StringStruct('FileDescription', 'HYPERION DIGITAL EX'),
-    StringStruct('FileVersion', '3.9.4'),
+    StringStruct('FileVersion', '3.9.5'),
     StringStruct('InternalName', 'HYPERION DIGITAL EX'),
     StringStruct('LegalCopyright', '©2026 EX Inc./HYPERION DIGITAL ©2026'),
     StringStruct('OriginalFilename', 'HYPERION DIGITAL EX.exe'),
     StringStruct('ProductName', 'HYPERION DIGITAL EX'),
-    StringStruct('ProductVersion', '3.9.4')])]),
+    StringStruct('ProductVersion', '3.9.5')])]),
   VarFileInfo([VarStruct('Translation', [1033, 1200])])])

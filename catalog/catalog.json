@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 178,
+ "catalog_version": 179,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -154,6 +154,10 @@
     "shot6.jpg": {
      "size": 112822,
      "sha256": "63dd1d19a68d7244c7bf3337332bca9ae5e2727c33866810a07bc00eca0a5ca4"
+    },
+    "hero_bg.jpg": {
+     "size": 329071,
+     "sha256": "b5f5edbced58fe9b8fc6098e3679ea7d178ba759d6a5f4c2ae7920b0699ca29d"
     }
    },
    "age_rating": {
@@ -236,6 +240,10 @@
     "shot6.jpg": {
      "size": 226488,
      "sha256": "bd5b8ad4146656dcaeee17b8bc22aac5f768aec436ba9c61f6b1f3673533922a"
+    },
+    "hero_bg.jpg": {
+     "size": 276780,
+     "sha256": "463cc9994f0f1f6e1aa82cf3497c962e9983ae22632425b3cb44fc92c277f653"
     }
    },
    "age_rating": {
@@ -288,8 +296,8 @@
      "sha256": "08e1a886327fbfe4b794d986060add72c78c7213aad56fe7eb677c03adeffd6d"
     },
     "hero_bg.jpg": {
-     "size": 43646,
-     "sha256": "5e2fca4e81df223d296e7864687cd1dc47fd1df8118a7c43f48a00ff25939bfa"
+     "size": 370050,
+     "sha256": "364f22a04ea0d9809943d0577d13f12c50ae5225fcc07a025c6f1f4144455176"
     },
     "icon.png": {
      "size": 139947,
@@ -412,6 +420,10 @@
     "shot5.jpg": {
      "size": 127719,
      "sha256": "340b76a42d5d385f55c41c9f220e7344453d438732a9a00c9dd5ff73b7095b8b"
+    },
+    "hero_bg.jpg": {
+     "size": 197564,
+     "sha256": "33ceff434c6930475d8804818ac7b9409b1f10e4ed2fc9e3e3fa7c625030d6e4"
     }
    },
    "age_rating": {
@@ -462,8 +474,8 @@
      "sha256": "178ba0c84f19675f04254602a8d7efea82e394e16b495027a9e2d7894bf4465a"
     },
     "hero_bg.jpg": {
-     "size": 53493,
-     "sha256": "c742c616a61dd9d67c028acfbe4261ff6b077fe0df8ed1e817e0b58b96e70766"
+     "size": 232135,
+     "sha256": "0bb0c24fc46edaeb3c6aa2d491f11d54fa9ffce44897bbb88ad2dd2bd079d627"
     },
     "icon.png": {
      "size": 132753,
@@ -556,8 +568,8 @@
      "sha256": "819089e474d932e39131791ccb5919b964e55401edeb8a97201f326ea715c888"
     },
     "hero_bg.jpg": {
-     "size": 39965,
-     "sha256": "cb787a859ba556ce7e5992cbf81ae6835980a52231bcd9211b5b7f9ba025f867"
+     "size": 277783,
+     "sha256": "9b2e6e1c4d23172b9c14f1cac7c9f555f847dda684cd97ed59890f9558f993e0"
     },
     "icon.png": {
      "size": 110391,
@@ -635,8 +647,8 @@
      "sha256": "3e8996a4a40e75e8c9d77b7d9cb54b7c978ad28c3c96282eaffef4b2c8431566"
     },
     "hero_bg.jpg": {
-     "size": 49027,
-     "sha256": "13098cfde5008e62288f3b45319794650e9ddbbcb20f0c184a4fbbbdd2b621b9"
+     "size": 338796,
+     "sha256": "fcf572e6c10f29d28505844a91fae851d4fd0e4fd23eae8f1d00b81430fddbbc"
     },
     "icon.png": {
      "size": 155369,
@@ -726,8 +738,8 @@
      "sha256": "b5f76b25ce6df79249d862a33a5597a698ba61fe8e7b6443ff012c7acadba538"
     },
     "hero_bg.jpg": {
-     "size": 279680,
-     "sha256": "528db513f0b6859c221c0ad712bb91090d12cab211e08ab5af35a53bc35440da"
+     "size": 317456,
+     "sha256": "2a0451650e7e5c136b8c6988b8ab68ca8e361ae9eda495d0bdde09f3d8999f28"
     },
     "icon.png": {
      "size": 139489,
@@ -817,8 +829,8 @@
      "sha256": "f6ca074f591eb252e2df280868ead4fc5c954d240e0029258a71691a06ab1bde"
     },
     "hero_bg.jpg": {
-     "size": 60088,
-     "sha256": "cd0b8aed90ed5e653b8c17ef89a88548e95a13665f51f84f45311ef0f8bf106d"
+     "size": 84654,
+     "sha256": "f8f2f58f32e12735ddc4f11bc1988b05035b106f465d8230d5377f813b11c16e"
     },
     "icon.png": {
      "size": 55675,
@@ -884,8 +896,8 @@
      "sha256": "faf6f433b88bc891301069d89533349c2b76b149e264030b6e8721d71a06e005"
     },
     "hero_bg.jpg": {
-     "size": 33675,
-     "sha256": "bfecdcdff5c206f0fbcfbf8e06f3c3109c48660a6d497cf275ef3f607e6007ee"
+     "size": 284226,
+     "sha256": "6ca318d34297853d78495df0d612163ce47f345fe21f7a40d48af4b1a89017ca"
     },
     "icon.png": {
      "size": 86349,
@@ -1400,6 +1412,10 @@
     "shot2.jpg": {
      "size": 135746,
      "sha256": "cec921a9797b82f02d40da5dd20861d7b6735cc2f2aba46dbe03909f11127436"
+    },
+    "hero_bg.jpg": {
+     "size": 151589,
+     "sha256": "ba23f223f068cc00f8b8948c669e14fc79839a8674697fea4fec182e20f54f49"
     }
    },
    "age_rating": {
@@ -1474,6 +1490,10 @@
     "shot2.jpg": {
      "size": 76272,
      "sha256": "405085cd732708825a4337f54b31726e0ff4711226c958aa85725e66e20b256a"
+    },
+    "hero_bg.jpg": {
+     "size": 59072,
+     "sha256": "9b5953d12a2d5ed8b8ef48eb4eb70cedeb76971522e46c4d3a92a671c5ca11ff"
     }
    },
    "age_rating": {
@@ -1525,8 +1545,8 @@
      "sha256": "33c677e4ab60572dc584938199189d584af1c8d711f7b0a30319da489fa5b850"
     },
     "hero_bg.jpg": {
-     "size": 27932,
-     "sha256": "7c85dfefb23e29e8c6b2fed49ab98abf7eb5ae88942f246d557186c80ec50a0e"
+     "size": 67540,
+     "sha256": "16e538ba139918ced26593b561d45824d6cb1e2e659cc2d9235e02060748ac0b"
     },
     "icon.png": {
      "size": 39703,
@@ -1622,8 +1642,8 @@
      "sha256": "a05c2ebf4c59d71d06b65d25629d0b8477b74b4212720b085e0edcadab0ee0d4"
     },
     "hero_bg.jpg": {
-     "size": 20581,
-     "sha256": "1ba78e96721b2716ea0ce031577602888b703845dd2b87f119d7311552051496"
+     "size": 70703,
+     "sha256": "44c70533ad19a444ff7fb8ee7f828adcfedb6c0a325baff9f2f32f73ba9ca8bd"
     },
     "icon.png": {
      "size": 41758,
@@ -1699,8 +1719,8 @@
      "sha256": "09f8cd5bcd143df808a00ffe5ae861298d9c5c3de668227319140eeb983d9108"
     },
     "hero_bg.jpg": {
-     "size": 34800,
-     "sha256": "08e396efe07ad9da30c712b4e6256604e522c25e03e70bcc608047685d246934"
+     "size": 66298,
+     "sha256": "a134d47629ec0c93e7592f7928a86f235766dac435528f5db62c1747fc9e9d0b"
     },
     "icon.png": {
      "size": 4619,
@@ -1780,8 +1800,8 @@
      "sha256": "35c225f2f584fac560b85d97cbb96a40c0b920b50917982fcd24deae71099d38"
     },
     "hero_bg.jpg": {
-     "size": 18097,
-     "sha256": "7c93372eddc9f4b2f1e11aa9d2af50cdecb5f8bfd961b8c024da99efdeefaa1d"
+     "size": 142700,
+     "sha256": "7b949de0866f74c480283588cb9b57aa289f0b33b26c24d8a664a45dba81da0c"
     },
     "icon.png": {
      "size": 84254,
@@ -1874,8 +1894,8 @@
      "sha256": "e0d108c75939497fe3518e1cca2267d08d307ece8c2020960969e2680606f00f"
     },
     "hero_bg.jpg": {
-     "size": 37242,
-     "sha256": "9f60a4b2b356365e750ca3e7264d5c3df5d8d180d5c6250e0bb956e35e1f150b"
+     "size": 298987,
+     "sha256": "9a9c7cc89053a0df9ee092d3a9ab3bbb07de4cd0cf114b4327719705f3e613cf"
     },
     "icon.png": {
      "size": 131893,
@@ -1985,8 +2005,8 @@
      "sha256": "5878c9897ed080a6ef669ceca692cf16dd00ef9079ee1e611ff8e49c0c1240a0"
     },
     "hero_bg.jpg": {
-     "size": 43804,
-     "sha256": "7d8720df2ede6bfd892f8c91675649504dca17d4ab2114c35f0c32ab68fd6d13"
+     "size": 338005,
+     "sha256": "467630f53d3a7d9e0f199516cf16594ba125fd72e349bea12a1f627f210cc7b1"
     },
     "icon.png": {
      "size": 142462,
@@ -2107,6 +2127,10 @@
     "shot5.jpg": {
      "size": 110746,
      "sha256": "c9315de43bd9d82c070d2211f1f83cd5cd3e060a0cd2043179ee54e55aa7a676"
+    },
+    "hero_bg.jpg": {
+     "size": 232905,
+     "sha256": "0a4e9e07a382223533c3d974c8336b1999757c3a4c9b204eb40dbe0fc4c0af40"
     }
    },
    "age_rating": {
@@ -2266,7 +2290,7 @@
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
   "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-18T14:55:03Z",
+ "updated": "2026-12-18T15:19:47Z",
  "rows": [
   {
    "id": "GAMES",
