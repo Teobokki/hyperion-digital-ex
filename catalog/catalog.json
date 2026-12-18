@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 175,
+ "catalog_version": 176,
  "featured": [
   "emblade-starheart"
  ],
@@ -2028,6 +2028,87 @@
      "sha256": "1d2ad3ce363a526b26660e43eb2b71e5beee585072d0e1f53f5d45e763784ed7"
     }
    }
+  },
+  {
+   "id": "jp-dokai",
+   "row": "APPS",
+   "name": "JP DOKAI",
+   "repo": "jp-dokai",
+   "genre": "Education · Japanese",
+   "tagline": "An app that helps you learn Japanese easily, made for the Japanese fans out there.",
+   "description": "An app that helps you learn Japanese easily, made for the Japanese fans out there.",
+   "features": [
+    "Endless Japanese lessons: keep going until you click \"END LESSON レッスンの終了\"",
+    "A \"Words:\" line shows each Japanese word with its English meaning",
+    "Exercise types: multiple choice, typing, word bank arranging and matching",
+    "Japanese audio: Listen and Slow buttons, Auto-Audio, Readings on/off",
+    "Daily streak, XP and levels, plus the undivided Japanese path",
+    "Inbox with the message \"HELLO SAMURAI\"",
+    "Daily reminder",
+    "Local delta updates for the installed copy",
+    "Per-user install, no admin needed, plus a portable exe (no zip)"
+   ],
+   "publisher": "EX INC. EDUCATION LTD",
+   "developer": "EX INC. EDUCATION LTD",
+   "release": "2026",
+   "release_date": "18.12.2026",
+   "reg": "{6F8B1C42-9A3E-4D7F-B2E1-5C90A7D43E18}_is1",
+   "app_id": "{6F8B1C42-9A3E-4D7F-B2E1-5C90A7D43E18}",
+   "exe": "JP DOKAI.exe",
+   "folder": "JP DOKAI",
+   "portable": [
+    "JP DOKAI.exe",
+    "JP.DOKAI.Portable.1.0.1.exe"
+   ],
+   "version": "1.0.1",
+   "latest_url": "https://raw.githubusercontent.com/Teobokki/jp-dokai/main/latest.json",
+   "art": {
+    "capsule.jpg": {
+     "size": 37823,
+     "sha256": "5c9c5a341b7a4746a1f9a5548bd1aaa121c3e897bf48eebf8ec08c85b8c3f922"
+    },
+    "cover.jpg": {
+     "size": 504272,
+     "sha256": "f6f8614d1a3f359d672de9fb2a520db405de8349c6c8dfa586e15c9e99e77257"
+    },
+    "hero.jpg": {
+     "size": 95739,
+     "sha256": "d2131027e9c52fe424c8ec87c66513fa70a79edba2f2b746e1e68a904688be03"
+    },
+    "icon.png": {
+     "size": 131703,
+     "sha256": "1adcb682ea983da4d11b9dcdda1a019b609d29c3ce137b91deea8f6986dda80d"
+    },
+    "rating_pear12.png": {
+     "size": 13618,
+     "sha256": "8d860ec92d2903d89dbcc7e381fe2be6a0c2f426d1257d65cb97bda8e97e487a"
+    },
+    "shot0.jpg": {
+     "size": 91424,
+     "sha256": "485594e2b5d2dc3ebfbd0d20d54d515bde643778bfd2fc5ff787d08796d55314"
+    },
+    "shot1.jpg": {
+     "size": 124721,
+     "sha256": "ff65dbeb305d5f9bd77317ae1378bcff232d5bd744c68ec5929ceb380d82eb61"
+    },
+    "shot2.jpg": {
+     "size": 155847,
+     "sha256": "92eda140e3e6fd41a8dda2632dc4810deaa93d0f08779bed36a8c6393312d3d6"
+    },
+    "shot3.jpg": {
+     "size": 60898,
+     "sha256": "b1f1f92ad60278e1f7f185cdf2225dfae8179f0ff55963d3abed3f03faa2f44c"
+    },
+    "shot4.jpg": {
+     "size": 102783,
+     "sha256": "90319dcaa807dde400425241f0546a35f892121d6f2993dd4f29c4d152215d9b"
+    }
+   },
+   "age_rating": {
+    "label": "PEAR 12",
+    "image": "rating_pear12.png"
+   },
+   "license": "© EX INC. EDUCATION LTD"
   }
  ],
  "known_sizes": {
@@ -2176,9 +2257,11 @@
   "COKA-Setup-1.0.0.6.exe": 33051665,
   "MIYOYAZU-DASH-Setup-1.0.3.exe": 31193186,
   "EMBLADE-STARGAZE-Setup-1.0.0.exe": 219216325,
-  "EMBLADE-STARGAZE-Portable.exe": 268422329
+  "EMBLADE-STARGAZE-Portable.exe": 268422329,
+  "JP.DOKAI.Setup.1.0.1.exe": 19927938,
+  "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-17T20:18:30Z",
+ "updated": "2026-12-18T14:41:28Z",
  "rows": [
   {
    "id": "GAMES",
