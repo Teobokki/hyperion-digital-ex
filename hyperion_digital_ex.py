@@ -616,9 +616,15 @@ class SplitFeaturedCard(QWidget):
         self.games = [self.left, self.right]
         for g in self.games:
             g.clicked.connect(self.clicked)
-        row = QHBoxLayout(self); row.setContentsMargins(0, 0, 0, 0); row.setSpacing(0)
+        self.stacked = [left_id, right_id] == ["emblade-starheart", "jp-dokai"]   # 3.9.3: JP DOKAI card directly UNDER the Emblade Starheart card
+        row = (QVBoxLayout if self.stacked else QHBoxLayout)(self); row.setContentsMargins(0, 0, 0, 0); row.setSpacing(0)
         row.addWidget(self.left, 1)
-        div = QFrame(); div.setFixedWidth(2); div.setStyleSheet("background:%s;" % ACCENT)
+        div = QFrame()
+        if self.stacked:
+            div.setFixedHeight(2)
+        else:
+            div.setFixedWidth(2)
+        div.setStyleSheet("background:%s;" % ACCENT)
         row.addWidget(div)
         row.addWidget(self.right, 1)
 
@@ -689,7 +695,7 @@ class FeaturedCarousel(QWidget):
         for g in self.games:
             g.setFixedHeight(h)
         if self.split:
-            self.split.setFixedHeight(h)
+            self.split.setFixedHeight(h * 2 + 2 if getattr(self.split, "stacked", False) else h)
 
     def go(self, n):
         if self.stack.count() == 0:
@@ -1023,7 +1029,7 @@ def console_backdrop(aid, w, h):
 
 def _console_backdrop(aid, w, h):
     """3.9 console look: full-width hero backdrop from a title's existing art, blurred (downscale/upscale) and darkened."""
-    pm = hero_pix(aid, max(w // 12, 8), max(h // 12, 8)).scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+    pm = hero_pix(aid, w, h)   # 3.9.3: sharp banner/cover art (no 1/12 downscale blur)
     out = QPixmap(w, h); out.fill(QColor(BG))
     qp = QPainter(out); qp.drawPixmap(0, 0, pm)
     g = QLinearGradient(0, 0, 0, h)
@@ -1232,7 +1238,7 @@ class ProductHero(QFrame):
         path = QPainterPath(); path.addRoundedRect(QRectF(0, 0, w, h), 8, 8); qp.setClipPath(path)
         # 3.9.1: the shared console backdrop darkens almost to black towards the bottom, which hid the header art.
         # Product header: same blurred art, lighter darkening, plus a left shade so the title stays readable.
-        pm = hero_pix(self.aid, max(w // 12, 8), max(h // 12, 8)).scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+        pm = hero_pix(self.aid, w, h)   # 3.9.3: sharp product-page banner (no 1/12 downscale blur)
         qp.fillRect(0, 0, w, h, QColor(BG)); qp.drawPixmap(0, 0, pm)
         gd = QLinearGradient(0, 0, 0, h); gd.setColorAt(0, QColor(10, 11, 10, 50)); gd.setColorAt(1, QColor(11, 12, 11, 120))
         qp.fillRect(0, 0, w, h, gd)
@@ -1299,8 +1305,13 @@ class ProductPage(QWidget):
         rd = a.get("release_date")
         if isinstance(rd, str) and rd.strip():   # 3.6: RELEASE DATE row right below PUBLISHER, only when the catalog entry has release_date
             rows.insert([k for k, _ in rows].index("PUBLISHER") + 1, ("RELEASE DATE", rd.strip()))
+        rr = 0
         for r, (k, val) in enumerate(rows):
-            g.addWidget(lbl(k, "small"), r, 0); vv = lbl(val, None, True); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, r, 1)
+            if aid == "jp-dokai" and k == "RELEASE DATE":   # JP DOKAI only: one row reading exactly "release date 18.12.2026"
+                jd = lbl("release date " + val, "small"); jd.setStyleSheet("font-size:11px"); g.addWidget(jd, rr, 0, 1, 2); rr += 1
+                pd = lbl("PRODUS DE EX ROMANIA", "small"); pd.setStyleSheet("font-size:11px"); g.addWidget(pd, rr, 0, 1, 2); rr += 1   # JP DOKAI only
+                continue
+            g.addWidget(lbl(k, "small"), rr, 0); vv = lbl(val, None, True); vv.setStyleSheet("color:%s;font-size:11px" % ACCENT if k == "SOURCE" else "font-size:11px"); g.addWidget(vv, rr, 1); rr += 1
         info.setFixedWidth(440); g.setColumnStretch(1, 1); side.addWidget(info); side.addStretch(1)   # 3.5: wider info box so DEVELOPER / PUBLISHER (and LICENSE / SOURCE) fit on one line; values wrap instead of being cut
         body.addStretch(1)
         # 3.9 PS Store-style product page: header, prominent GET/INSTALL/PLAY box, info rows, UPCOMING DLC, About, then the gallery

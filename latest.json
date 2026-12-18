@@ -1,16 +1,18 @@
 {
- "version": "3.9.2",
- "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.2",
- "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.2/HYPERION.DIGITAL.EX.Setup.3.9.2.exe",
- "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.2/HYPERION.DIGITAL.EX.Setup.3.9.2.exe",
- "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.2/HYPERION.DIGITAL.EX.Portable.exe",
- "sha256": "e6d74cc26e271ccba915b702d9629dd30ba497f18884c62a88b2cf9afa274cfe",
- "released": "2026-12-17",
- "notes": "Removed the in-game overlay screen recorder (Esc overlay and recording badge).",
+ "version": "3.9.3",
+ "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.3",
+ "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.3/HYPERION.DIGITAL.EX.Setup.3.9.3.exe",
+ "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.3/HYPERION.DIGITAL.EX.Setup.3.9.3.exe",
+ "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.3/HYPERION.DIGITAL.EX.Portable.exe",
+ "sha256": "26634a5696ecc47f33b9f538e29bcf1c2023e9f4c7fa7fd81c5417bb123cd40c",
+ "portable_sha256": "9e73214527126447aba8b5c38522276ed86d7918fde5f5dd662a4f4e37e1b03c",
+ "released": "2026-12-18",
+ "notes": "Clear, unblurred banners/covers on all listings; JP DOKAI page rows \"release date 18.12.2026\" and \"PRODUS DE EX ROMANIA\"; JP DOKAI card under Emblade Starheart™ in Featured & Recommended.",
  "notes_list": [
-  "Removed the in-game overlay screen recorder: Esc no longer opens an overlay in games launched from HYPERION DIGITAL EX, and the recording badge no longer appears",
-  "EX CREATOR STUDIO and its own built-in screen recorder are not changed"
+  "Clear, unblurred banners and covers: product-page banners and the Home/Store background art are drawn sharp",
+  "JP DOKAI store page only: rows \"release date 18.12.2026\" and \"PRODUS DE EX ROMANIA\"",
+  "Featured & Recommended: JP DOKAI card directly under the Emblade Starheart™ card; Emblade Starheart™ stays first"
  ],
- "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.2/hde-manifest-3.9.2.json",
- "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.2/hde-files-3.9.2.zip"
+ "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.3/hde-manifest-3.9.3.json",
+ "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.3/hde-files-3.9.3.zip"
 }
