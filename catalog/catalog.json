@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 179,
+ "catalog_version": 180,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -1005,7 +1005,7 @@
    "exe": "EX CREATOR STUDIO.exe",
    "folder": "EX CREATOR STUDIO",
    "portable": [],
-   "version": "1.6.4",
+   "version": "1.6.5",
    "app_id": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-creator-studio/main/latest.json",
    "art": {
@@ -2269,6 +2269,8 @@
   "EX.CREATOR.STUDIO.Portable.1.6.3.exe": 107720623,
   "EX.CREATOR.STUDIO.Setup.1.6.4.exe": 74861475,
   "EX.CREATOR.STUDIO.Portable.1.6.4.exe": 107743689,
+  "EX.CREATOR.STUDIO.Setup.1.6.5.exe": 74846789,
+  "EX.CREATOR.STUDIO.Portable.1.6.5.exe": 107744493,
   "EX-SAFARIA-Setup-1.7.exe": 6421201,
   "EX-SAFARIA-Portable-1.7.exe": 3525632,
   "EX-SAFARIA-Setup-1.7.1.exe": 6421151,
@@ -2290,7 +2292,7 @@
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
   "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-18T15:19:47Z",
+ "updated": "2026-12-21T18:44:13Z",
  "rows": [
   {
    "id": "GAMES",
