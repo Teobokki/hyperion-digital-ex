@@ -1,18 +1,21 @@
 {
- "version": "3.9.5",
- "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.5",
- "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Setup.3.9.4.exe",
- "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Setup.3.9.4.exe",
- "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.4/HYPERION.DIGITAL.EX.Portable.exe",
- "sha256": "7f91727aefc25edd2f1e3ca1757905e56d73ed049848ed4eb14af268d888e812",
- "portable_sha256": "b937a2b779cd31d145a02338204f1ae894b25bbbe790cdedc988558378b97717",
- "released": "2026-12-18",
- "notes": "Delta update: clear, unblurred banners and covers on every listing (blurred hero_bg.jpg backgrounds replaced with sharp art from each listing's own cover).",
+ "version": "3.9.6",
+ "release_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/tag/v3.9.6",
+ "url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.6/HYPERION.DIGITAL.EX.Setup.3.9.6.exe",
+ "installer_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.6/HYPERION.DIGITAL.EX.Setup.3.9.6.exe",
+ "portable_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.6/HYPERION.DIGITAL.EX.Portable.exe",
+ "sha256": "2c1c1570b3de18d615e86f621a84f8a3c419ac2c3773d28fb02403c60472daa4",
+ "portable_sha256": "db869c508a0b02b484454d04aecdef02fb8702ad58d9f94b9dc65ccf1b587915",
+ "released": "2026-12-21",
+ "notes": "Delta update: AGE OF CHICS™ BY HYPERION card added beside the Emblade Starheart™ card on STORE (Featured & Recommended) and HOME.",
  "notes_list": [
-  "Clear, unblurred banners and covers on every listing: blurred background images replaced by sharp art from each listing's own cover",
-  "Square tiles no longer show a blurred copy of the art behind it",
-  "Delivered by HYPERION UPDATER as a delta update: only HYPERION DIGITAL EX.exe and 19 hero_bg.jpg files are replaced"
+  "STORE: Featured & Recommended shows the AGE OF CHICS™ BY HYPERION card beside the Emblade Starheart™ card; JP DOKAI stays directly under Emblade Starheart™",
+  "HOME: an AGE OF CHICS™ BY HYPERION FEATURED / RECOMMENDED card sits beside the Emblade Starheart™ card",
+  "Clicking the AGE OF CHICS™ BY HYPERION card opens its store page; it uses its existing official cover art",
+  "Emblade Starheart™ stays first in Featured & Recommended and at the top of the Library",
+  "Delivered by HYPERION UPDATER as a delta update: only HYPERION DIGITAL EX.exe is replaced (1 of 473 files)",
+  "Everything from 3.9.3-3.9.5 kept: sharp banners/covers, JP DOKAI rows and featured placement"
  ],
- "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.5/hde-manifest-3.9.5.json",
- "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.5/hde-files-3.9.5.zip"
+ "manifest_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.6/hde-manifest-3.9.6.json",
+ "files_url": "https://github.com/Teobokki/hyperion-digital-ex/releases/download/v3.9.6/hde-files-3.9.6.zip"
 }
