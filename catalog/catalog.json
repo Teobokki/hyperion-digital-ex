@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 180,
+ "catalog_version": 181,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -2292,7 +2292,7 @@
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
   "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-21T18:44:13Z",
+ "updated": "2026-12-21T18:46:30Z",
  "rows": [
   {
    "id": "GAMES",
