@@ -617,7 +617,8 @@ class SplitFeaturedCard(QWidget):
         for g in self.games:
             g.clicked.connect(self.clicked)
         self.stacked = [left_id, right_id] == ["emblade-starheart", "jp-dokai"]   # 3.9.3: JP DOKAI card directly UNDER the Emblade Starheart card
-        row = (QVBoxLayout if self.stacked else QHBoxLayout)(self); row.setContentsMargins(0, 0, 0, 0); row.setSpacing(0)
+        self.beside = self.stacked and "age-of-chics" in ui.svc.catalog   # 3.9.6: AGE OF CHICS™ BY HYPERION beside Emblade Starheart
+        row = (QVBoxLayout if self.stacked else QHBoxLayout)(None if self.beside else self); row.setContentsMargins(0, 0, 0, 0); row.setSpacing(0)
         row.addWidget(self.left, 1)
         div = QFrame()
         if self.stacked:
@@ -627,9 +628,23 @@ class SplitFeaturedCard(QWidget):
         div.setStyleSheet("background:%s;" % ACCENT)
         row.addWidget(div)
         row.addWidget(self.right, 1)
+        # 3.9.6: AGE OF CHICS™ BY HYPERION card BESIDE the Emblade Starheart card (right column, full height of the
+        # stacked Emblade Starheart / JP DOKAI pair). JP DOKAI stays directly under Emblade Starheart.
+        self.side = None
+        if self.beside:
+            leftcol = QWidget(); leftcol.setLayout(row)
+            self.side = HalfFeaturedCard(ui, "age-of-chics")
+            self.side.clicked.connect(self.clicked)
+            outer = QHBoxLayout(self); outer.setContentsMargins(0, 0, 0, 0); outer.setSpacing(0)
+            outer.addWidget(leftcol, 3)
+            sdiv = QFrame(); sdiv.setFixedWidth(2); sdiv.setStyleSheet("background:%s;" % ACCENT)
+            outer.addWidget(sdiv)
+            outer.addWidget(self.side, 2)
 
     def refresh(self):
         self.left.refresh(); self.right.refresh()
+        if getattr(self, "side", None) is not None:
+            self.side.refresh()
 
     def paintEvent(self, e):
         qp = QPainter(self); qp.setRenderHint(QPainter.Antialiasing)
@@ -2585,7 +2600,17 @@ class HomeDashboard(QWidget):
         fid = feat[0] if feat else ("emblade-starheart" if "emblade-starheart" in ui.svc.catalog else None)
         if fid:
             self.featured_card = FeaturedCard(self, ui, fid)
-            v.addWidget(self.featured_card, 0, Qt.AlignLeft)
+            # 3.9.6: AGE OF CHICS™ BY HYPERION FEATURED / RECOMMENDED card beside the Emblade Starheart card
+            self.featured_card_side = None
+            if fid == "emblade-starheart" and "age-of-chics" in ui.svc.catalog:
+                frow = QHBoxLayout(); frow.setContentsMargins(0, 0, 0, 0); frow.setSpacing(14)
+                self.featured_card_side = FeaturedCard(self, ui, "age-of-chics")
+                for c in (self.featured_card, self.featured_card_side):
+                    c.setMaximumWidth(16777215); c.img.setFixedSize(170, 170); c.img.setPixmap(square_pix(c.aid, 170))
+                    frow.addWidget(c, 1)
+                v.addLayout(frow)
+            else:
+                v.addWidget(self.featured_card, 0, Qt.AlignLeft)
         for row in ui.svc.rows():
             rids = [a["id"] for a in ui.svc.catalog.values() if ui.svc.row_of(a["id"])["id"] == row["id"]]
             if not rids:
@@ -2647,6 +2672,8 @@ class HomeDashboard(QWidget):
             t.refresh()
         if getattr(self, "featured_card", None) is not None:
             self.featured_card.refresh()
+        if getattr(self, "featured_card_side", None) is not None:
+            self.featured_card_side.refresh()
 
     def paintEvent(self, e):
         qp = QPainter(self)
