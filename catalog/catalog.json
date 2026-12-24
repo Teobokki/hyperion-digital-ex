@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 182,
+ "catalog_version": 183,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -1763,6 +1763,7 @@
    "features": [
     "Bundled AGE OF CHICS presentation (7 slides)",
     "START opens the Emblade Starheart-style scene board: unlimited scenes, online sync, scene navigation and fullscreen mode, plus owner-only EX DEV ONLY CONTROLS",
+    "START scene board default deck: the 74-slide AGE OF CHICS deck (2.7.1); View > Slides keeps the 7-slide main deck",
     "AOC™ DLC 2026 button beside START: a 26-slide DLC in the same viewer, delivered as protected slide images",
     "Open your own PowerPoint or PDF files from your PC",
     "Remembers the last file and reloads it on the next launch so your edits show up",
@@ -1784,7 +1785,7 @@
     "AGE OF CHICS.exe",
     "AGE OF CHICS Portable.exe"
    ],
-   "version": "2.7.0",
+   "version": "2.7.1",
    "app_id": "{91B2B294-5897-4C19-BCAB-2DE8943F2CB8}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/age-of-chics/main/latest.json",
    "art": {
@@ -2291,9 +2292,11 @@
   "EMBLADE-STARGAZE-Setup-1.0.0.exe": 219216325,
   "EMBLADE-STARGAZE-Portable.exe": 268422329,
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
-  "JP.DOKAI.Portable.1.0.1.exe": 21431133
+  "JP.DOKAI.Portable.1.0.1.exe": 21431133,
+  "AGE-OF-CHICS-Setup-2.7.1.exe": 130503267,
+  "AGE-OF-CHICS-Portable-2.7.1.exe": 141277940
  },
- "updated": "2026-12-24T16:40:54Z",
+ "updated": "2026-12-24T22:27:14Z",
  "rows": [
   {
    "id": "GAMES",
