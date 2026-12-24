@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 181,
+ "catalog_version": 182,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -1762,6 +1762,7 @@
    "description": "AGE OF CHICS™ BY HYPERION is a standalone presentation of the AGE OF CHICS deck. Open the title screen, step through the slides, present fullscreen, or export a PDF. You can also open your own PowerPoint or PDF files from your PC; the last file is remembered and reloaded from disk so your edits show up. The original deck can be opened in your default app. Checks for updates on startup. Per-user install, no admin needed, plus a portable exe. ©2026 EX Inc./HYPERION DIGITAL ©2026",
    "features": [
     "Bundled AGE OF CHICS presentation (7 slides)",
+    "START opens the Emblade Starheart-style scene board: unlimited scenes, online sync, scene navigation and fullscreen mode, plus owner-only EX DEV ONLY CONTROLS",
     "AOC™ DLC 2026 button beside START: a 26-slide DLC in the same viewer, delivered as protected slide images",
     "Open your own PowerPoint or PDF files from your PC",
     "Remembers the last file and reloads it on the next launch so your edits show up",
@@ -1783,7 +1784,7 @@
     "AGE OF CHICS.exe",
     "AGE OF CHICS Portable.exe"
    ],
-   "version": "2.6.0",
+   "version": "2.7.0",
    "app_id": "{91B2B294-5897-4C19-BCAB-2DE8943F2CB8}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/age-of-chics/main/latest.json",
    "art": {
@@ -2292,7 +2293,7 @@
   "JP.DOKAI.Setup.1.0.1.exe": 19927938,
   "JP.DOKAI.Portable.1.0.1.exe": 21431133
  },
- "updated": "2026-12-21T18:46:30Z",
+ "updated": "2026-12-24T16:40:54Z",
  "rows": [
   {
    "id": "GAMES",
