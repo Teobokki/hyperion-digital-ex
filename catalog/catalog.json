@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 184,
+ "catalog_version": 185,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -1766,6 +1766,7 @@
     "START scene board default deck: the 74-slide AGE OF CHICS deck (2.7.1); View > Slides keeps the 7-slide main deck",
     "Home button START renamed AGE OF CHICS™ (2.7.2)",
     "Owner PC: START powered by PowerPoint, follows the linked .pptx and updates when it is saved; LINK PPTX / UNLINK PPTX are inside EX DEV ONLY CONTROLS; PowerPoint slides and added pictures are published to everyone with AOC ADAUGA (2.7.2)",
+    "Owner PC: EX DEV ONLY CONTROLS shows when owner.json is present and sits right beside AGE OF CHICS™ BY HYPERION FULLSCREEN MODE under the scene board; AOC ADAUGA uses the GitHub CLI from Emblade Starheart owner tools (2.7.3)",
     "AOC™ DLC 2026 button beside START: a 26-slide DLC in the same viewer, delivered as protected slide images",
     "Open your own PowerPoint or PDF files from your PC",
     "Remembers the last file and reloads it on the next launch so your edits show up",
@@ -1787,7 +1788,7 @@
     "AGE OF CHICS.exe",
     "AGE OF CHICS Portable.exe"
    ],
-   "version": "2.7.2",
+   "version": "2.7.3",
    "app_id": "{91B2B294-5897-4C19-BCAB-2DE8943F2CB8}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/age-of-chics/main/latest.json",
    "art": {
@@ -2298,9 +2299,11 @@
   "AGE-OF-CHICS-Setup-2.7.1.exe": 130503267,
   "AGE-OF-CHICS-Portable-2.7.1.exe": 141277940,
   "AGE-OF-CHICS-Setup-2.7.2.exe": 130519614,
-  "AGE-OF-CHICS-Portable-2.7.2.exe": 141290258
+  "AGE-OF-CHICS-Portable-2.7.2.exe": 141290258,
+  "AGE-OF-CHICS-Setup-2.7.3.exe": 130520784,
+  "AGE-OF-CHICS-Portable-2.7.3.exe": 141291493
  },
- "updated": "2026-12-26T17:07:58Z",
+ "updated": "2026-12-26T17:24:29Z",
  "rows": [
   {
    "id": "GAMES",
