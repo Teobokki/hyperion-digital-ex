@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "catalog_version": 188,
+ "catalog_version": 189,
  "featured": [
   "emblade-starheart",
   "jp-dokai"
@@ -984,11 +984,12 @@
    "repo": "ex-creator-studio",
    "genre": "Creative · Lip-sync · Art · Animation · Video",
    "tagline": "One board. Any character. Type a line and watch it talk, then download it as an MP4.",
-   "description": "Upload any character or art to the REX BOARD and type what it should say. EX CREATOR STUDIO speaks it with an offline Windows voice and lip-syncs the character's mouth to it, then renders the result as an MP4. REX ANIMATE turns stickman drawings into video, frame by frame, with editable titles, an audio track and MP4 export. EX ART is a layered image editor for drawings, thumbnails and screenshots, and EX STUDIO and EX SCREEN RECORDER 2026 record your screen. Emblade Starheart Studio™ is a scene-based image board with no lip sync: add scenes like PDF pages, reuse images from an archive, auto-collage them, narrate each scene with English text-to-speech, and download all scenes as one MP4.",
+   "description": "Upload any character or art to the REX BOARD and type what it should say. EX CREATOR STUDIO speaks it with a natural neural voice and lip-syncs the character's mouth to it, then renders the result as an MP4. REX ANIMATE turns stickman drawings into video, frame by frame, with editable titles, an audio track and MP4 export. EX ART is a layered image editor for drawings, thumbnails and screenshots, and EX STUDIO and EX SCREEN RECORDER 2026 record your screen. Emblade Starheart Studio™ is a scene-based image board with no lip sync: add scenes like PDF pages, reuse images from an archive, auto-collage them, narrate each scene with English text-to-speech, and download all scenes as one MP4.",
    "features": [
     "Auto character detection with face landmarks, so the lip sync sits on the lips and turns with tilted heads (photos, 3D, anime, cartoons, stickmen and emoji)",
     "Drag or resize the mouth spot if needed; it is remembered per picture. Set mouth by clicking or dragging a box, so any character can talk",
-    "Offline SAPI5 text-to-speech with your installed Windows voices and a speed setting",
+    "Text-to-speech with a voice picker and a speed setting (natural neural voices since 1.6.6; installed Windows voices as the offline fallback)",
+    "Natural voices (1.6.6): REX BOARD and EX STUDIO lip sync speak with natural Microsoft neural voices (Ava natural by default; Andrew, Emma, Brian, Aria, Guy, Jenny, UK Sonia and Ryan, Korean SunHi, Japanese Nanami and Keita), with natural sentence pauses; the installed Windows voices stay as the offline fallback",
     "Pin screenshots onto the board, drag and resize them",
     "Download renders an H.264/AAC MP4 to your Downloads folder",
     "EX STUDIO screen recorder",
@@ -1005,7 +1006,7 @@
    "exe": "EX CREATOR STUDIO.exe",
    "folder": "EX CREATOR STUDIO",
    "portable": [],
-   "version": "1.6.5",
+   "version": "1.6.6",
    "app_id": "{C3E7A1D4-5B2F-4E8A-9C61-0A1B2C3D4E5F}",
    "latest_url": "https://raw.githubusercontent.com/Teobokki/ex-creator-studio/main/latest.json",
    "art": {
