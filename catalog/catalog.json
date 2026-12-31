@@ -1,11 +1,69 @@
 {
  "schema": 1,
- "catalog_version": 189,
+ "catalog_version": 190,
  "featured": [
+  "chatus",
   "emblade-starheart",
   "jp-dokai"
  ],
  "titles": [
+  {
+   "id": "chatus",
+   "row": "APPS",
+   "name": "CHATUS",
+   "repo": "chatus",
+   "genre": "Productivity · AI",
+   "tagline": "THE FIRST TRUE AI BY EX",
+   "description": "THE FIRST TRUE AI BY EX. PRODUCTIVITY THE RIGHT WAY.\nCHATUS brings the CHATUS AI chat (chatus.onhercules.app) into its own desktop window on Windows, with a REFRESH button, and comes as a Setup installer plus a portable exe. It checks for updates on startup.\n©2026 EX INC.\nRELEASE DATE: 31.12.2026",
+   "features": [
+    "CHATUS AI chat in its own desktop window, using the Microsoft Edge WebView2 Runtime (Evergreen)",
+    "REFRESH button in the top bar reloads CHATUS; F5 and Ctrl+R do the same",
+    "Remembers the window size",
+    "Keeps your sign-in and site data between launches",
+    "Microphone, camera and clipboard permission prompts from the site are shown",
+    "Links to other websites open in your default browser",
+    "Friendly retry screen when offline",
+    "Checks for updates on startup; future fixes can ship as delta updates",
+    "Per-user install, no admin needed, plus a standalone portable exe (no zip)"
+   ],
+   "publisher": "EX Inc.",
+   "developer": "EX UK",
+   "release": "2026",
+   "release_date": "31.12.2026",
+   "reg": "{7A4C2E91-3D58-4B6F-A0E2-9C1D5F83B247}_is1",
+   "app_id": "{7A4C2E91-3D58-4B6F-A0E2-9C1D5F83B247}",
+   "exe": "CHATUS.exe",
+   "folder": "CHATUS",
+   "portable": [
+    "CHATUS.exe",
+    "CHATUS-Portable-1.0.0.exe"
+   ],
+   "version": "1.0.0",
+   "latest_url": "https://raw.githubusercontent.com/Teobokki/chatus/main/latest.json",
+   "license": "©2026 EX INC.",
+   "art": {
+    "capsule.jpg": {
+     "size": 12638,
+     "sha256": "7cae11813140608562618b4a81213309a55b29933720cef3830a30d3444ae013"
+    },
+    "cover.jpg": {
+     "size": 93284,
+     "sha256": "44377ab2a7e0f0adddf536a9f35da9a2ee51dd5fff7da9377b57f8c1e0f8cd2f"
+    },
+    "hero.jpg": {
+     "size": 34596,
+     "sha256": "0d48c9b054e29b60d23f49c6bfe5311c5d184c4e8c3a5abb16b5ebe857341f3e"
+    },
+    "hero_bg.jpg": {
+     "size": 34596,
+     "sha256": "0d48c9b054e29b60d23f49c6bfe5311c5d184c4e8c3a5abb16b5ebe857341f3e"
+    },
+    "icon.png": {
+     "size": 52403,
+     "sha256": "c42e2e65b74ed2d77fc22000a9a6241101b67f471188ed948559ddf15a03aaf2"
+    }
+   }
+  },
   {
    "id": "dream-vine",
    "row": "GAMES",
@@ -2305,9 +2363,11 @@
   "AGE-OF-CHICS-Setup-2.7.3.exe": 130520784,
   "AGE-OF-CHICS-Portable-2.7.3.exe": 141291493,
   "AGE-OF-CHICS-Setup-2.7.4.exe": 130532066,
-  "AGE-OF-CHICS-Portable-2.7.4.exe": 141303283
+  "AGE-OF-CHICS-Portable-2.7.4.exe": 141303283,
+  "CHATUS-Setup-1.0.0.exe": 16125192,
+  "CHATUS-Portable-1.0.0.exe": 17389343
  },
- "updated": "2026-12-27T13:26:00Z",
+ "updated": "2026-12-31T22:17:41Z",
  "rows": [
   {
    "id": "GAMES",
@@ -2343,7 +2403,7 @@
  "library_pinned": [
   "age-of-chics"
  ],
- "spotlight": null,
+ "spotlight": "chatus",
  "announcement": {
   "text": "CHECK OUT THE EVER EVOLVING STORE",
   "above": "emblade-starheart"
